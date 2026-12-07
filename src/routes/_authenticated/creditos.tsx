@@ -2,7 +2,16 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Tile } from "@/components/Tile";
-import { Check, Loader2, ShieldCheck } from "lucide-react";
+import {
+  Check,
+  FileText,
+  Loader2,
+  Megaphone,
+  RotateCcw,
+  ShieldCheck,
+  Timer,
+  Wallet,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { confirmarPago, crearOrden, type Checkout } from "@/lib/pagos.functions";
@@ -58,10 +67,37 @@ function cargarBold(): Promise<void> {
   });
 }
 
-const AHORRO: Record<string, string> = {
-  cinco: "USD 9,80 por informe",
-  diez: "USD 8,90 por informe",
+// Para quién es cada paquete y qué lo hace distinto. Lo que tienen en común va en INCLUYE, una sola vez.
+const PERFIL: Record<string, { para: string; usos: string[] }> = {
+  uno: {
+    para: "Para probar con un competidor",
+    usos: ["Una marca, hasta 3 meses", "Sin compromiso: compras más solo si te sirve"],
+  },
+  cinco: {
+    para: "Para seguir a tus competidores directos",
+    usos: [
+      "Cinco marcas, o la misma marca en cinco temporadas",
+      "Compara quién invirtió más y en qué canal",
+    ],
+  },
+  diez: {
+    para: "Para agencias o varios clientes",
+    usos: [
+      "Diez marcas o temporadas, para repartir entre clientes",
+      "Arma el panorama completo de una categoría",
+    ],
+  },
 };
+
+const INCLUYE = [
+  { icono: Megaphone, t: "Anuncios de Meta, Instagram, descuentos y búsquedas" },
+  { icono: Wallet, t: "Gasto estimado en pesos colombianos" },
+  { icono: FileText, t: "Informe en español, en la web y en PDF" },
+  { icono: Timer, t: "Los créditos no vencen" },
+  { icono: RotateCcw, t: "Si un informe falla, el crédito vuelve" },
+];
+
+const usd = (n: number) => `USD ${Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")}`;
 
 function Creditos() {
   const search = Route.useSearch();
@@ -117,6 +153,8 @@ function Creditos() {
   }
 
   const c = cuenta.data;
+  const lista = paquetes.data ?? [];
+  const base = lista.find((p) => p.informes === 1)?.precio_usd ?? null; // precio de un informe suelto
   return (
     <div className="space-y-10">
       <div className="rise space-y-4">
@@ -186,8 +224,12 @@ function Creditos() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3 md:items-stretch">
-        {(paquetes.data ?? []).map((p, i) => {
+        {lista.map((p, i) => {
           const destacado = p.id === "cinco";
+          const perfil = PERFIL[p.id];
+          const porInforme = Math.round((p.precio_usd / p.informes) * 100) / 100;
+          const ahorro = base && p.informes > 1 ? base * p.informes - p.precio_usd : 0;
+          const pct = ahorro > 0 && base ? Math.round((ahorro / (base * p.informes)) * 100) : 0;
           return (
             <Tile
               key={p.id}
@@ -205,28 +247,35 @@ function Creditos() {
               )}
               <div>
                 <h2 className="text-lg font-semibold">{p.nombre}</h2>
-                <p className="mt-3 flex items-baseline gap-1.5">
+                {perfil && <p className="mt-1 text-sm text-muted-foreground">{perfil.para}</p>}
+                <p className="mt-5 flex items-baseline gap-1.5">
                   <span className="text-sm text-muted-foreground">USD</span>
                   <span className="font-display text-5xl font-semibold tabular-nums">
                     {p.precio_usd}
                   </span>
                 </p>
-                <p className="mt-2 text-sm text-muted-foreground">{AHORRO[p.id] ?? "Pago único"}</p>
+                <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+                  <span className="text-muted-foreground">
+                    {p.informes === 1 ? "Pago único" : `${usd(porInforme)} por informe`}
+                  </span>
+                  {ahorro > 0 && (
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                      Ahorras {usd(ahorro)} ({pct}%)
+                    </span>
+                  )}
+                </p>
               </div>
               <ul className="space-y-2.5 border-t pt-5 text-sm">
-                <li className="flex gap-2">
+                <li className="flex gap-2 font-medium">
                   <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                  {p.informes} {p.informes === 1 ? "informe completo" : "informes completos"}, web y
-                  PDF
+                  {p.informes} {p.informes === 1 ? "informe completo" : "informes completos"}
                 </li>
-                <li className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                  Los créditos no vencen
-                </li>
-                <li className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                  Si un informe falla, el crédito vuelve
-                </li>
+                {(perfil?.usos ?? []).map((u) => (
+                  <li key={u} className="flex gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    {u}
+                  </li>
+                ))}
               </ul>
               <Button
                 className="mt-auto"
@@ -247,6 +296,18 @@ function Creditos() {
           [0, 1, 2].map((i) => (
             <div key={i} className="h-80 animate-pulse rounded-2xl border bg-card" />
           ))}
+      </div>
+
+      <div className="rounded-2xl border bg-card p-6">
+        <h2 className="text-base font-semibold">Todos los paquetes incluyen</h2>
+        <ul className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          {INCLUYE.map(({ icono: Icono, t }) => (
+            <li key={t} className="flex items-start gap-2.5">
+              <Icono className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">

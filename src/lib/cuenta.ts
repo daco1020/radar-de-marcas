@@ -55,7 +55,11 @@ export function usePaquetes() {
         .select("id, nombre, informes, precio_usd, orden")
         .order("orden");
       if (error) throw error;
-      return (data ?? []) as Paquete[];
+      return ((data ?? []) as Paquete[]).map((p) => ({
+        ...p,
+        informes: Number(p.informes),
+        precio_usd: Number(p.precio_usd),
+      }));
     },
     staleTime: 300_000,
   });
