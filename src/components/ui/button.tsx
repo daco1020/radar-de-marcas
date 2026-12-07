@@ -10,13 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Como el botón principal de la landing: claro sobre fondo oscuro.
-        default: "bg-foreground text-background hover:bg-white",
-        accent: "bg-primary text-primary-foreground hover:bg-[#4be3ab]",
+        default: "bg-foreground text-background hover:bg-foreground/85",
+        accent: "bg-primary text-primary-foreground hover:bg-[#0b7651]",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-input bg-white/[.02] text-foreground hover:border-white/30 hover:bg-white/[.05]",
+          "border border-input bg-foreground/[.02] text-foreground hover:border-foreground/30 hover:bg-foreground/[.05]",
         secondary: "bg-secondary text-secondary-foreground hover:bg-accent",
-        ghost: "text-muted-foreground hover:bg-white/[.05] hover:text-foreground",
+        ghost: "text-muted-foreground hover:bg-foreground/[.05] hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

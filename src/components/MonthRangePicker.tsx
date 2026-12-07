@@ -85,8 +85,8 @@ export function MonthRangePicker({
             className={cn(
               "inline-flex h-8 items-center rounded-full border px-3 text-[13px] transition-colors",
               value === x.p
-                ? "border-white/20 bg-white/[.08] text-foreground"
-                : "text-muted-foreground hover:border-white/20 hover:text-foreground",
+                ? "border-foreground/20 bg-foreground/[.08] text-foreground"
+                : "text-muted-foreground hover:border-foreground/20 hover:text-foreground",
             )}
           >
             {x.t}
@@ -115,13 +115,14 @@ export function MonthRangePicker({
               aria-label={`${MESES[i]} ${ANIO}${futuro ? " (todavía no empieza)" : ""}`}
               className={cn(
                 "h-11 rounded-[10px] border text-sm capitalize transition-[background-color,border-color,color,transform] duration-200 active:scale-[.97]",
-                futuro && "cursor-not-allowed border-dashed border-white/10 text-white/25",
+                futuro &&
+                  "cursor-not-allowed border-dashed border-foreground/10 text-foreground/25",
                 !futuro &&
                   !dentro &&
-                  "bg-white/[.02] text-muted-foreground hover:border-white/25 hover:text-foreground",
+                  "bg-foreground/[.02] text-muted-foreground hover:border-foreground/25 hover:text-foreground",
                 dentro && !borde && "border-primary/25 bg-primary/[.12] text-foreground",
                 borde && "border-primary bg-primary font-semibold text-primary-foreground",
-                ancla === m && "shadow-[0_0_0_4px_rgb(53_212_154_/_0.18)]",
+                ancla === m && "shadow-[0_0_0_4px_rgb(14_138_95_/_0.18)]",
               )}
             >
               {corto}
@@ -129,7 +130,7 @@ export function MonthRangePicker({
           );
         })}
       </div>
-      <div className="rounded-xl border bg-white/[.02] px-4 py-3 text-sm" aria-live="polite">
+      <div className="rounded-xl border bg-foreground/[.02] px-4 py-3 text-sm" aria-live="polite">
         {ancla != null ? (
           <span className="text-muted-foreground">
             Ahora elige el último mes (máximo {MAX_MESES}), o deja solo{" "}

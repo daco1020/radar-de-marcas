@@ -195,7 +195,7 @@ function Creditos() {
               className={cn(
                 "rise flex flex-col gap-6 p-7",
                 destacado &&
-                  "border-primary/50 shadow-[0_30px_80px_-40px_rgb(53_212_154_/_0.45)] hover:border-primary/70",
+                  "border-primary/50 shadow-[0_30px_80px_-40px_rgb(14_138_95_/_0.45)] hover:border-primary/70",
               )}
             >
               {destacado && (

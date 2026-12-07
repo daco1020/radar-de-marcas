@@ -37,31 +37,31 @@
 }
 
 :root {
-  /* Mismo mundo que la landing: casi negro, texto claro, verde #35d49a. */
-  color-scheme: dark;
+  /* Tema claro: fondo blanco hueso, texto casi negro y el verde de la marca con contraste para leerse bien. */
+  color-scheme: light;
   --radius: 12px;
-  --background: #08090a;
-  --foreground: #f2f3f5;
-  --card: #0e0f11;
-  --card-foreground: #f2f3f5;
-  --popover: #121417;
-  --popover-foreground: #f2f3f5;
-  --primary: #35d49a;
-  --primary-foreground: #04140d;
-  --secondary: #16181b;
-  --secondary-foreground: #f2f3f5;
-  --muted: #16181b;
-  --muted-foreground: #9399a3;
-  --accent: #1a1d21;
-  --accent-foreground: #f2f3f5;
-  --destructive: #f07a6a;
-  --destructive-foreground: #1a0603;
-  --progress: #e9a56a;
-  --success: #35d49a;
-  --pending: #4a4f57;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.14);
-  --ring: #35d49a;
+  --background: #f7f8f6;
+  --foreground: #14171a;
+  --card: #ffffff;
+  --card-foreground: #14171a;
+  --popover: #ffffff;
+  --popover-foreground: #14171a;
+  --primary: #0e8a5f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef0ed;
+  --secondary-foreground: #14171a;
+  --muted: #eef0ed;
+  --muted-foreground: #5b626b;
+  --accent: #e9f6f0;
+  --accent-foreground: #14171a;
+  --destructive: #c4392a;
+  --destructive-foreground: #ffffff;
+  --progress: #b8651f;
+  --success: #0e8a5f;
+  --pending: #9aa1a9;
+  --border: #e3e6e2;
+  --input: #d3d8d2;
+  --ring: #0e8a5f;
 }
 
 @layer base {
@@ -83,18 +83,18 @@
     text-wrap: balance;
   }
   ::selection {
-    background: rgb(53 212 154 / 0.32);
-    color: #fff;
+    background: rgb(14 138 95 / 0.18);
+    color: inherit;
   }
   :focus-visible {
     outline: 2px solid var(--color-ring);
     outline-offset: 3px;
   }
   input::placeholder {
-    color: #6b717b;
+    color: #8a9098;
   }
   html {
-    scrollbar-color: #2a2e33 transparent;
+    scrollbar-color: #c9cec8 transparent;
   }
 }
 
@@ -142,8 +142,8 @@
 /* Fondo con el mismo resplandor de la landing. */
 @utility sky {
   background:
-    radial-gradient(60% 520px at 50% -140px, rgb(53 212 154 / 0.13), transparent 70%),
-    radial-gradient(35% 360px at 85% -60px, rgb(233 165 106 / 0.06), transparent 70%);
+    radial-gradient(60% 520px at 50% -140px, rgb(14 138 95 / 0.09), transparent 70%),
+    radial-gradient(35% 360px at 85% -60px, rgb(233 165 106 / 0.08), transparent 70%);
 }
 
 /* Tarjeta con brillo que sigue al mouse (igual que los bloques de la landing). */
@@ -164,12 +164,13 @@
     transition: opacity 0.3s;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(53 212 154 / 0.09),
+      rgb(14 138 95 / 0.06),
       transparent 60%
     );
   }
+  box-shadow: 0 1px 2px rgb(20 23 26 / 0.04);
   &:hover {
-    border-color: rgb(255 255 255 / 0.14);
+    border-color: #cfd5ce;
   }
   &:hover::before {
     opacity: 1;

@@ -2,7 +2,7 @@ import { STATUS_LABEL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const STYLE: Record<string, [string, string]> = {
-  queued: ["border-white/12 text-muted-foreground", "bg-[#6b717b]"],
+  queued: ["border-foreground/12 text-muted-foreground", "bg-[#9aa1a9]"],
   running: ["border-progress/30 bg-progress/10 text-progress", "bg-progress pulse-soft"],
   done: ["border-primary/30 bg-primary/10 text-primary", "bg-primary"],
   error: ["border-destructive/30 bg-destructive/10 text-destructive", "bg-destructive"],

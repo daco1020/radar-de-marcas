@@ -67,7 +67,7 @@ function Layout() {
       <header
         className={cn(
           "sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300",
-          scrolled && "border-border bg-[#08090a]/75 backdrop-blur-[14px] backdrop-saturate-150",
+          scrolled && "border-border bg-background/80 backdrop-blur-[14px] backdrop-saturate-150",
         )}
       >
         <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-5">
@@ -87,7 +87,7 @@ function Layout() {
                     className={cn(
                       "rounded-lg px-3 py-1.5 text-sm transition-colors",
                       on
-                        ? "bg-white/[.07] text-foreground"
+                        ? "bg-foreground/[.07] text-foreground"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -105,7 +105,7 @@ function Layout() {
                   "inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[13px] transition-colors",
                   !c.ilimitado && n === 0
                     ? "border-primary/50 bg-primary/10 text-primary hover:bg-primary/15"
-                    : "border-border text-muted-foreground hover:border-white/25 hover:text-foreground",
+                    : "border-border text-muted-foreground hover:border-foreground/25 hover:text-foreground",
                 )}
               >
                 <span className="size-1.5 rounded-full bg-primary" aria-hidden />
@@ -121,7 +121,7 @@ function Layout() {
             </span>
             <button
               onClick={salir}
-              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-white/[.06] hover:text-foreground"
+              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[.06] hover:text-foreground"
               aria-label="Cerrar sesión"
               title="Cerrar sesión"
             >
@@ -142,7 +142,7 @@ function Layout() {
                 aria-current={on ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-3 py-1.5 text-sm",
-                  on ? "bg-white/[.07] text-foreground" : "text-muted-foreground",
+                  on ? "bg-foreground/[.07] text-foreground" : "text-muted-foreground",
                 )}
               >
                 {x.t}

@@ -290,8 +290,8 @@ function Panel() {
                   className={cn(
                     "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] transition-colors",
                     estado === v
-                      ? "border-white/20 bg-white/[.08] text-foreground"
-                      : "text-muted-foreground hover:border-white/20 hover:text-foreground",
+                      ? "border-foreground/20 bg-foreground/[.08] text-foreground"
+                      : "text-muted-foreground hover:border-foreground/20 hover:text-foreground",
                   )}
                 >
                   {t} <span className="tabular-nums opacity-60">{n}</span>
@@ -308,7 +308,7 @@ function Panel() {
             ))}
           </div>
         ) : !reports?.length ? (
-          <div className="rounded-2xl border border-dashed border-white/15 px-6 py-14 text-center">
+          <div className="rounded-2xl border border-dashed border-foreground/15 px-6 py-14 text-center">
             <p className="font-display text-lg font-semibold">Aún no tienes informes</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
               Tu primero es gratis. Escribe una marca arriba y en menos de media hora lo tienes
@@ -347,7 +347,7 @@ function Panel() {
                   {lista.map((r, i) => (
                     <tr
                       key={r.id}
-                      className="rise border-t transition-colors hover:bg-white/[.025]"
+                      className="rise border-t transition-colors hover:bg-foreground/[.025]"
                       style={{ "--d": `${Math.min(i, 8) * 40}ms` } as CSSProperties}
                     >
                       <td className="px-5 py-3.5">
@@ -395,7 +395,7 @@ function Marca({ r }: { r: Report }) {
   return (
     <div className="flex items-center gap-3">
       <span
-        className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[.04] font-display font-semibold text-primary"
+        className="grid size-9 shrink-0 place-items-center rounded-xl border border-foreground/10 bg-foreground/[.04] font-display font-semibold text-primary"
         aria-hidden
       >
         {r.brand_name.charAt(0).toUpperCase()}
@@ -422,9 +422,9 @@ function Estado({ r }: { r: Report }) {
           {n}/{PASOS.length}
         </span>
       </div>
-      <div className="h-1 overflow-hidden rounded-full bg-white/[.08]">
+      <div className="h-1 overflow-hidden rounded-full bg-foreground/[.08]">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#1f9e6e] to-primary transition-all duration-700"
+          className="h-full rounded-full bg-gradient-to-r from-[#4cc796] to-primary transition-all duration-700"
           style={{ width: `${(n / PASOS.length) * 100}%` }}
         />
       </div>

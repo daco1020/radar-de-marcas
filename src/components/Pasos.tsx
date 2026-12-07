@@ -30,8 +30,8 @@ export function Pasos({ actual, className }: { actual: 1 | 2 | 3; className?: st
                 "grid size-6 place-items-center rounded-full border text-[11px] font-semibold transition-all duration-500",
                 hecho && "border-primary bg-primary/15 text-primary",
                 on &&
-                  "border-primary bg-primary text-primary-foreground shadow-[0_0_0_5px_rgb(53_212_154_/_0.12)]",
-                !hecho && !on && "border-white/15 text-muted-foreground",
+                  "border-primary bg-primary text-primary-foreground shadow-[0_0_0_5px_rgb(14_138_95_/_0.12)]",
+                !hecho && !on && "border-foreground/15 text-muted-foreground",
               )}
             >
               {hecho ? <Check className="size-3.5" aria-hidden /> : n}

@@ -151,7 +151,7 @@ function Confirmar() {
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-28 rounded-2xl bg-white/[.04]" />
+              <Skeleton key={i} className="h-28 rounded-2xl bg-foreground/[.04]" />
             ))}
           </div>
         </div>
@@ -177,8 +177,8 @@ function Confirmar() {
               className={cn(
                 "rise flex gap-3 rounded-2xl border bg-card p-5 text-left transition-[border-color,background-color,box-shadow] duration-300",
                 sel === c.page_id
-                  ? "border-primary/70 bg-primary/[.05] shadow-[0_0_0_4px_rgb(53_212_154_/_0.1)]"
-                  : "hover:border-white/20",
+                  ? "border-primary/70 bg-primary/[.05] shadow-[0_0_0_4px_rgb(14_138_95_/_0.1)]"
+                  : "hover:border-foreground/20",
                 c.coincide && sel !== c.page_id && "border-primary/30",
               )}
             >
@@ -187,7 +187,7 @@ function Confirmar() {
                   "mt-1 size-4 shrink-0 rounded-full border-2 transition-colors",
                   sel === c.page_id
                     ? "border-primary bg-primary shadow-[inset_0_0_0_3px_var(--color-card)]"
-                    : "border-white/25",
+                    : "border-foreground/25",
                 )}
               />
               <span className="min-w-0 flex-1 space-y-1">
@@ -223,7 +223,7 @@ function Confirmar() {
       {!q.isLoading && (
         <form
           onSubmit={agregar}
-          className="space-y-3 rounded-2xl border border-dashed border-white/15 p-5"
+          className="space-y-3 rounded-2xl border border-dashed border-foreground/15 p-5"
         >
           <label htmlFor="fb" className="text-sm font-medium">
             ¿No aparece? Pega el enlace de su página de Facebook

@@ -64,7 +64,7 @@ function Informe() {
   if (isLoading)
     return (
       <div className="space-y-4" aria-busy="true">
-        <div className="h-12 w-2/3 animate-pulse rounded-xl bg-white/[.04]" />
+        <div className="h-12 w-2/3 animate-pulse rounded-xl bg-foreground/[.04]" />
         <div className="h-40 animate-pulse rounded-2xl border bg-card" />
       </div>
     );
@@ -120,7 +120,7 @@ function Informe() {
       {listo && (
         <Tile className="rise overflow-hidden p-6 sm:p-8">
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(60%_100%_at_50%_0%,rgb(53_212_154_/_0.16),transparent)]"
+            className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(60%_100%_at_50%_0%,rgb(14_138_95_/_0.16),transparent)]"
             aria-hidden
           />
           <div className="relative flex flex-wrap items-center justify-between gap-6">
@@ -158,7 +158,7 @@ function Informe() {
             </span>
           </div>
           <div
-            className="h-1.5 overflow-hidden rounded-full bg-white/[.07]"
+            className="h-1.5 overflow-hidden rounded-full bg-foreground/[.07]"
             role="progressbar"
             aria-valuenow={pct}
             aria-valuemin={0}
@@ -168,7 +168,7 @@ function Informe() {
             <div
               className={cn(
                 "h-full rounded-full transition-[width] duration-700 ease-[cubic-bezier(.16,1,.3,1)]",
-                fallo ? "bg-destructive" : "bg-gradient-to-r from-[#1f9e6e] to-primary",
+                fallo ? "bg-destructive" : "bg-gradient-to-r from-[#4cc796] to-primary",
               )}
               style={{ width: `${Math.max(pct, 2)}%` }}
             />
@@ -220,7 +220,7 @@ function Informe() {
                     st === "done" && "border-primary/40 bg-primary/15 text-primary",
                     st === "running" && "border-progress/50 text-progress",
                     st === "error" && "border-destructive/50 text-destructive",
-                    st === "pending" && "border-white/12",
+                    st === "pending" && "border-foreground/12",
                   )}
                   aria-hidden
                 >

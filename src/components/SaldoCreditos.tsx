@@ -26,7 +26,7 @@ export function SaldoCreditos({ c }: { c: Cuenta }) {
       className={cn(
         "group flex min-w-[188px] items-center gap-3 rounded-2xl border px-4 py-3 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-px",
         vacio
-          ? "border-primary bg-primary text-primary-foreground hover:bg-[#4be3ab]"
+          ? "border-primary bg-primary text-primary-foreground hover:bg-[#0b7651]"
           : "border-primary/25 bg-primary/[.06] hover:border-primary/50",
       )}
     >
