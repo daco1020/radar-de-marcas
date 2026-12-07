@@ -56,3 +56,22 @@ Ver qué está haciendo el motor (SQL en la base):
 select status_code, left(content, 200), created from net._http_response order by created desc limit 10;
 select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_jobs j join reports r on r.id = j.report_id order by j.actualizado desc;
 ```
+
+## Informe gratis y créditos (Bold)
+
+- Cada cuenta tiene **1 informe gratis**. Desde el segundo, cada informe usa **1 crédito**; sin créditos, la base
+  de datos rechaza el informe (`SIN_CREDITOS`, trigger `cobrar_informe`) y la app lleva a `/creditos`.
+  Si un informe pagado termina en error, el crédito vuelve solo (`devolver_credito`).
+- Tablas: `paquetes` (precios en USD, editables sin tocar código), `creditos` (saldo; `ilimitado` para el equipo),
+  `pagos` (órdenes de Bold). La columna `reports.uso` dice si el informe fue `gratis`, `credito` o `ilimitado`.
+- Pago: `src/lib/pagos.functions.ts` crea la orden con la firma de integridad
+  (SHA-256 de orden + monto + moneda + llave secreta) y la app abre el checkout de Bold. Al volver, `confirmarPago`
+  consulta la venta en Bold; además el webhook `src/routes/api/public/bold-webhook.ts` verifica `x-bold-signature`
+  (HMAC-SHA256 de Base64 del cuerpo). Ambos acreditan con `acreditar_pago()`, que suma una sola vez por orden.
+
+Para activarlo:
+1. En Lovable → Cloud → Secrets: `BOLD_IDENTITY_KEY` (llave de identidad) y `BOLD_SECRET_KEY` (llave secreta).
+   Para probar, usa primero las llaves de prueba de Bold (tarjeta de prueba VISA 4111111111111111).
+2. En panel.bold.co → Integraciones → Webhooks: URL `https://radar-de-marcas-rea.lovable.app/api/public/bold-webhook`.
+3. Cambiar precios: `update paquetes set precio_usd = 15 where id = 'uno';`
+4. Dar acceso sin límite a una cuenta: `update creditos set ilimitado = true where user_id = '<id>';`

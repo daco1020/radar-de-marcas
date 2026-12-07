@@ -71,6 +71,10 @@ function Confirmar() {
       .select("id")
       .single();
     setSaving(false);
+    if (error?.message?.includes("SIN_CREDITOS")) {
+      navigate({ to: "/creditos", search: { motivo: "limite" } });
+      return;
+    }
     if (error || !data) {
       toast.error("No se pudo crear el informe.");
       return;

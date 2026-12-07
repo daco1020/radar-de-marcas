@@ -104,6 +104,10 @@ const FAQ = [
     a: "De 1 a 3 meses de 2026, hasta el mes en curso. Cada informe los compara con los mismos meses de 2025.",
   },
   {
+    q: "¿Cuánto cuesta?",
+    a: "Tu primer informe es gratis. Después compras créditos, que no vencen: USD 12 por 1 informe, USD 49 por 5 o USD 89 por 10. Se paga con Bold (tarjeta, PSE o Nequi) y, si un informe falla, el crédito vuelve a tu cuenta.",
+  },
+  {
     q: "¿En qué formato llega?",
     a: "Como página web interactiva y en PDF. Todo en español de Colombia y con los valores en pesos colombianos.",
   },
@@ -281,7 +285,7 @@ function Landing() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const destino = conSesion ? "/panel" : "/registro";
-  const textoCta = conSesion ? "Ir a mi panel" : "Crear mi cuenta y pedir un informe";
+  const textoCta = conSesion ? "Ir a mi panel" : "Crear mi cuenta y pedir mi informe gratis";
 
   return (
     <div ref={root} className="lp min-h-screen">
@@ -359,7 +363,8 @@ function Landing() {
             className="mt-5 flex items-center justify-center gap-2 text-[13.5px]"
           >
             <ShieldCheck className="size-4 shrink-0" style={{ color: "var(--acc)" }} aria-hidden />
-            Solo usamos datos públicos. Nunca pedimos acceso a las cuentas de nadie.
+            Tu primer informe es gratis. Solo usamos datos públicos y nunca pedimos acceso a las
+            cuentas de nadie.
           </p>
           <div className="stage mx-auto max-w-[1040px] text-left">
             <VentanaInforme />

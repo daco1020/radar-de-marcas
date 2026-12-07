@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -39,6 +39,9 @@ function Layout() {
             <Logo />
           </a>
           <div className="flex items-center gap-4 text-sm">
+            <Link to="/creditos" className="font-medium hover:text-primary">
+              Créditos
+            </Link>
             <span className="hidden text-muted-foreground sm:inline">{user.email}</span>
             <button onClick={salir} className="font-medium hover:text-primary">
               Salir

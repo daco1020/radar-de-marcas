@@ -12,6 +12,7 @@ import { nombreCorto, nombrePeriodo, periodoValido, ultimosMeses } from "@/lib/p
 import { PASOS } from "@/lib/pasos";
 import { abrirArchivo, abrirPdf } from "@/lib/archivos";
 import { cn } from "@/lib/utils";
+import { textoCuenta, useCuenta } from "@/lib/cuenta";
 
 export const Route = createFileRoute("/_authenticated/panel")({
   head: () => ({
@@ -86,12 +87,17 @@ function Panel() {
     };
   }, [qc]);
 
+  const acceso = useCuenta();
   const valido =
     name.trim().length >= 2 && limpiarDominio(domain).includes(".") && periodoValido(period);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!valido) return;
+    if (acceso.data && !acceso.data.puede) {
+      navigate({ to: "/creditos", search: { motivo: "limite" } });
+      return;
+    }
     navigate({
       to: "/confirmar",
       search: { name: name.trim(), domain: limpiarDominio(domain), period },
@@ -198,9 +204,24 @@ function Panel() {
               "Escribe la marca y su web para seguir."
             )}
           </p>
-          <Button type="submit" disabled={!valido}>
-            Buscar cuentas →
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            {acceso.data && (
+              <Link
+                to="/creditos"
+                className={cn(
+                  "text-sm",
+                  acceso.data.puede
+                    ? "text-muted-foreground hover:text-foreground"
+                    : "font-medium text-primary",
+                )}
+              >
+                {acceso.data.puede ? textoCuenta(acceso.data) : "Sin créditos · Comprar"}
+              </Link>
+            )}
+            <Button type="submit" disabled={!valido}>
+              {acceso.data && !acceso.data.puede ? "Comprar créditos →" : "Buscar cuentas →"}
+            </Button>
+          </div>
         </div>
       </form>
 

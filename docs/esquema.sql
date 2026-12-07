@@ -117,3 +117,7 @@ create table if not exists public.report_jobs (
 alter table public.report_jobs enable row level security;
 
 -- Disparador: pg_cron llama cada 30 s a /api/public/motor con el secreto WORKER_SECRET (ver docs/DESARROLLO.md).
+
+-- ---------- informe gratis y créditos (7 dic 2026) ----------
+-- Tablas paquetes, creditos y pagos; columna reports.uso; funciones cobrar_informe (trigger antes de insertar en
+-- reports), devolver_credito (trigger al pasar a error) y acreditar_pago (solo service_role). Ver docs/DESARROLLO.md.
