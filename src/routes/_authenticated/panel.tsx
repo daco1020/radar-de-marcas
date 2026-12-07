@@ -12,7 +12,8 @@ import { nombreCorto, nombrePeriodo, periodoValido, ultimosMeses } from "@/lib/p
 import { PASOS } from "@/lib/pasos";
 import { abrirArchivo, abrirPdf } from "@/lib/archivos";
 import { cn } from "@/lib/utils";
-import { textoCuenta, useCuenta } from "@/lib/cuenta";
+import { usoSiguiente, useCuenta } from "@/lib/cuenta";
+import { SaldoCreditos } from "@/components/SaldoCreditos";
 
 export const Route = createFileRoute("/_authenticated/panel")({
   head: () => ({
@@ -135,22 +136,25 @@ function Panel() {
             pesos.
           </p>
         </div>
-        {!!reports?.length && (
-          <dl className="grid grid-cols-3 gap-2 text-center">
-            {(
-              [
-                ["Informes", reports.length],
-                ["Listos", cuenta["done"] ?? 0],
-                ["En proceso", (cuenta["running"] ?? 0) + (cuenta["queued"] ?? 0)],
-              ] as const
-            ).map(([k, v]) => (
-              <div key={k} className="min-w-[88px] rounded-xl border bg-card px-3 py-2">
-                <dt className="eyebrow">{k}</dt>
-                <dd className="font-display text-2xl font-semibold">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <div className="flex flex-wrap items-stretch gap-2">
+          {acceso.data && <SaldoCreditos c={acceso.data} />}
+          {!!reports?.length && (
+            <dl className="grid grid-cols-3 gap-2 text-center">
+              {(
+                [
+                  ["Informes", reports.length],
+                  ["Listos", cuenta["done"] ?? 0],
+                  ["En proceso", (cuenta["running"] ?? 0) + (cuenta["queued"] ?? 0)],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k} className="min-w-[88px] rounded-xl border bg-card px-3 py-2">
+                  <dt className="eyebrow">{k}</dt>
+                  <dd className="font-display text-2xl font-semibold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
       </div>
 
       <form onSubmit={onSubmit} className="space-y-6 rounded-xl border bg-card p-6">
@@ -194,34 +198,44 @@ function Panel() {
           <Label>Meses del informe</Label>
           <MonthRangePicker value={period} onChange={setPeriod} />
         </div>
+        {acceso.data && !acceso.data.puede && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3">
+            <p className="text-sm">
+              <b>Ya usaste tu informe gratis.</b>{" "}
+              <span className="text-muted-foreground">
+                Compra un paquete de créditos para pedir el siguiente. Desde USD 12 por informe y
+                los créditos no vencen.
+              </span>
+            </p>
+            <Button asChild size="sm">
+              <Link to="/creditos">Ver paquetes →</Link>
+            </Button>
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <p className="text-sm text-muted-foreground">
-            {valido ? (
+            {acceso.data && !acceso.data.puede ? (
+              "Sin créditos disponibles."
+            ) : valido ? (
               <>
-                Listo para buscar las cuentas de <b className="text-foreground">{name.trim()}</b>.
+                Listo para buscar las cuentas de <b className="text-foreground">{name.trim()}</b>.{" "}
+                {acceso.data && usoSiguiente(acceso.data)}
               </>
             ) : (
               "Escribe la marca y su web para seguir."
             )}
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            {acceso.data && (
-              <Link
-                to="/creditos"
-                className={cn(
-                  "text-sm",
-                  acceso.data.puede
-                    ? "text-muted-foreground hover:text-foreground"
-                    : "font-medium text-primary",
-                )}
-              >
-                {acceso.data.puede ? textoCuenta(acceso.data) : "Sin créditos · Comprar"}
+          {acceso.data && !acceso.data.puede ? (
+            <Button asChild>
+              <Link to="/creditos" search={{ motivo: "limite" }}>
+                Comprar créditos →
               </Link>
-            )}
-            <Button type="submit" disabled={!valido}>
-              {acceso.data && !acceso.data.puede ? "Comprar créditos →" : "Buscar cuentas →"}
             </Button>
-          </div>
+          ) : (
+            <Button type="submit" disabled={!valido}>
+              Buscar cuentas →
+            </Button>
+          )}
         </div>
       </form>
 

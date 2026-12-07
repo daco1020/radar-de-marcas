@@ -61,6 +61,20 @@ export function usePaquetes() {
   });
 }
 
+/** Informes que la persona puede pedir ahora mismo (el gratis cuenta como uno). */
+export function disponibles(c: Cuenta): number {
+  return (c.gratis ? 1 : 0) + c.saldo;
+}
+
+/** Qué gasta el próximo informe. */
+export function usoSiguiente(c: Cuenta): string {
+  if (c.ilimitado) return "Tu cuenta no tiene límite de informes.";
+  if (c.gratis) return "Este informe usa tu informe gratis.";
+  if (c.saldo > 0)
+    return `Este informe usa 1 crédito. Te ${c.saldo === 1 ? "queda" : "quedan"} ${c.saldo}.`;
+  return "Ya usaste tu informe gratis. Compra créditos para pedir el siguiente.";
+}
+
 /** Texto corto del estado de la cuenta para el panel y el encabezado. */
 export function textoCuenta(c: Cuenta | undefined): string {
   if (!c) return "";
