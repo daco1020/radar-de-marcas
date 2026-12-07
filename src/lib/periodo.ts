@@ -90,9 +90,15 @@ export function nombreCorto(periodo: string | null | undefined): string {
     : `${MESES_CORTOS[r.desde - 1]}–${MESES_CORTOS[r.hasta - 1]} ${ANIO}`;
 }
 
-/** Atajos: los últimos n meses que ya se pueden elegir. */
+/** Último mes ya terminado de ANIO (0 si ninguno ha terminado). */
+export function ultimoMesCompleto(hoy: Date = new Date()): number {
+  if (hoy.getFullYear() > ANIO) return 12;
+  return ultimoMes(hoy) - 1;
+}
+
+/** Atajos: los últimos n meses completos, sin contar el mes en curso. */
 export function ultimosMeses(n: number, hoy: Date = new Date()): string | null {
-  const hasta = ultimoMes(hoy);
+  const hasta = ultimoMesCompleto(hoy);
   if (hasta < 1) return null;
   return aPeriodo(Math.max(1, hasta - n + 1), hasta);
 }

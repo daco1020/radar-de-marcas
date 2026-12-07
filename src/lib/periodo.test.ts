@@ -37,8 +37,11 @@ describe("periodo", () => {
 
   it("atajos y mes en curso", () => {
     expect(ultimoMes(HOY)).toBe(11);
-    expect(ultimosMeses(3, HOY)).toBe("2026-09_2026-11");
-    expect(ultimosMeses(3, new Date(2026, 0, 10))).toBe("2026-01_2026-01");
+    expect(ultimosMeses(3, HOY)).toBe("2026-08_2026-10");
+    expect(ultimosMeses(1, HOY)).toBe("2026-10_2026-10");
+    expect(ultimosMeses(3, new Date(2026, 1, 10))).toBe("2026-01_2026-01");
+    expect(ultimosMeses(3, new Date(2026, 0, 10))).toBeNull();
+    expect(ultimosMeses(2, new Date(2027, 2, 1))).toBe("2026-11_2026-12");
     expect(incluyeMesActual("2026-10_2026-11", HOY)).toBe(true);
     expect(incluyeMesActual("2026-03_2026-05", HOY)).toBe(false);
   });

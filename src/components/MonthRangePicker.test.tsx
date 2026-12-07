@@ -49,10 +49,20 @@ describe("MonthRangePicker", () => {
     expect((mes("noviembre") as HTMLButtonElement).disabled).toBe(false);
   });
 
-  it("los atajos eligen los últimos meses y avisa del mes en curso", () => {
+  it("los atajos eligen los últimos meses completos, sin el mes en curso", () => {
     render(<Harness inicial="2026-03_2026-03" />);
     fireEvent.click(screen.getByRole("button", { name: "Últimos 3 meses" }));
-    expect(valor()).toBe("2026-09_2026-11");
+    expect(valor()).toBe("2026-08_2026-10");
+    expect(screen.queryByText(/El mes en curso sale parcial/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Último mes" }));
+    expect(valor()).toBe("2026-10_2026-10");
+  });
+
+  it("avisa si se elige a mano el mes en curso", () => {
+    render(<Harness inicial="2026-03_2026-03" />);
+    fireEvent.click(mes("octubre"));
+    fireEvent.click(mes("noviembre"));
+    expect(valor()).toBe("2026-10_2026-11");
     expect(screen.getByText(/El mes en curso sale parcial/)).toBeTruthy();
   });
 });
