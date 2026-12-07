@@ -120,7 +120,7 @@ const CSS = `
 .lp :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 .lp .disp{font-family:"Schibsted Grotesk","Hanken Grotesk",sans-serif;letter-spacing:-.028em;text-wrap:balance}
 .lp .num{font-variant-numeric:tabular-nums}
-.lp .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.lp .wrap{max-width:1160px;margin-inline:auto;padding-inline:20px}
 .lp .sky{position:absolute;inset:0 0 auto 0;height:900px;pointer-events:none;
   background:radial-gradient(60% 50% at 50% 0%,rgba(53,212,154,.16),transparent 70%),radial-gradient(40% 35% at 80% 10%,rgba(233,165,106,.07),transparent 70%)}
 .lp .nav{position:sticky;top:0;z-index:40;transition:background-color .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
@@ -366,7 +366,7 @@ function Landing() {
           </div>
         </section>
 
-        <section className="mt-24" aria-label="Fuentes públicas">
+        <section className="mt-20 sm:mt-24" aria-label="Fuentes públicas">
           <p className="wrap text-center text-[13px]" style={{ color: "var(--mut2)" }}>
             El informe se arma con datos públicos de
           </p>
@@ -386,7 +386,7 @@ function Landing() {
           </div>
         </section>
 
-        <section className="wrap mt-32 grid gap-10 lg:grid-cols-[1fr_1.15fr]">
+        <section className="wrap mt-24 sm:mt-32 grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
             Hacerlo a mano te toma una tarde y queda a medias
           </h2>
@@ -407,7 +407,7 @@ function Landing() {
           </div>
         </section>
 
-        <section id="producto" className="wrap mt-32 scroll-mt-24">
+        <section id="producto" className="wrap mt-24 sm:mt-32 scroll-mt-24">
           <h2
             data-reveal
             className="disp max-w-[720px] text-[32px] font-semibold leading-[1.08] sm:text-[44px]"
@@ -471,7 +471,7 @@ function Landing() {
 
         <Pasos destino={destino} textoCta={textoCta} />
 
-        <section className="wrap mt-32">
+        <section className="wrap mt-24 sm:mt-32">
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
             Hecho para quien compite por el mismo cliente
           </h2>
@@ -492,7 +492,7 @@ function Landing() {
           </div>
         </section>
 
-        <section className="wrap mt-32">
+        <section className="wrap mt-24 sm:mt-32">
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
             Lo que el informe te dice y lo que no
           </h2>
@@ -532,18 +532,22 @@ function Landing() {
           </div>
         </section>
 
-        <section id="preguntas" className="wrap mt-32 max-w-[860px] scroll-mt-24">
+        <section
+          id="preguntas"
+          className="wrap mt-24 sm:mt-32 scroll-mt-24"
+          style={{ maxWidth: 860 }}
+        >
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
             Preguntas frecuentes
           </h2>
-          <div className="mt-10" style={{ borderBottom: "1px solid var(--line)" }}>
+          <div className="mt-12" style={{ borderBottom: "1px solid var(--line)" }}>
             {FAQ.map((f) => (
               <Pregunta key={f.q} q={f.q} a={f.a} />
             ))}
           </div>
         </section>
 
-        <section className="wrap mt-32 pb-28">
+        <section className="wrap mt-24 pb-24 sm:mt-32 sm:pb-32">
           <div
             className="relative overflow-hidden rounded-3xl px-6 py-20 text-center sm:px-12"
             style={{
@@ -772,7 +776,7 @@ function MiniGasto() {
   const mid = lo.map((v, i) => `${X(i)},${Y((v + hi[i]!) / 2)}`).join(" ");
   return (
     <svg
-      className="mt-8 h-40 w-full"
+      className="mt-6 h-40 w-full"
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
       role="img"
@@ -1004,11 +1008,11 @@ function Pasos({ destino, textoCta }: { destino: string; textoCta: string }) {
     };
   }, []);
   return (
-    <section id="como" className="wrap mt-32 scroll-mt-24">
+    <section id="como" className="wrap mt-24 sm:mt-32 scroll-mt-24">
       <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
         Tres pasos y no instalas nada
       </h2>
-      <div ref={ref} className="relative mt-14">
+      <div ref={ref} className="relative mt-12">
         <div className="rail hidden md:block" aria-hidden>
           <i style={{ "--p": p } as CSSProperties} />
         </div>
@@ -1029,7 +1033,7 @@ function Pasos({ destino, textoCta }: { destino: string; textoCta: string }) {
           ))}
         </ol>
       </div>
-      <div className="mt-14">
+      <div className="mt-12">
         <Link to={destino} className="btn btn-pri btn-lg">
           {textoCta} <ArrowRight className="arr size-4" aria-hidden />
         </Link>
