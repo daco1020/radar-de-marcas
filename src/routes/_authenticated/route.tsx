@@ -26,7 +26,8 @@ function Layout() {
   }, [navigate]);
 
   async function salir() {
-    await qc.cancelQueries(); qc.clear();
+    await qc.cancelQueries();
+    qc.clear();
     await supabase.auth.signOut();
     navigate({ to: "/login", replace: true });
   }
@@ -34,14 +35,20 @@ function Layout() {
     <div className="min-h-screen">
       <header className="border-b">
         <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4 px-4 py-4">
-          <a href="/"><Logo /></a>
+          <a href="/panel">
+            <Logo />
+          </a>
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden text-muted-foreground sm:inline">{user.email}</span>
-            <button onClick={salir} className="font-medium hover:text-primary">Salir</button>
+            <button onClick={salir} className="font-medium hover:text-primary">
+              Salir
+            </button>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-[1040px] px-4 py-10"><Outlet /></main>
+      <main className="mx-auto max-w-[1040px] px-4 py-10">
+        <Outlet />
+      </main>
     </div>
   );
 }

@@ -26,7 +26,7 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setLoading(false);
       if (error) return setErr(mensajeAuth(error, "Correo o contraseña incorrectos."));
-      navigate({ to: "/" });
+      navigate({ to: "/panel" });
     } else {
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -38,7 +38,7 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
       });
       setLoading(false);
       if (error) return setErr(mensajeAuth(error));
-      if (data.session) navigate({ to: "/" });
+      if (data.session) navigate({ to: "/panel" });
       else setMsg("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
     }
   }

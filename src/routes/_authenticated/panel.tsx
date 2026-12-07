@@ -13,7 +13,7 @@ import { PASOS } from "@/lib/pasos";
 import { abrirArchivo, abrirPdf } from "@/lib/archivos";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/")({
+export const Route = createFileRoute("/_authenticated/panel")({
   head: () => ({
     meta: [
       { title: "Panel · REA Marketing" },

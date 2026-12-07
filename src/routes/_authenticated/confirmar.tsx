@@ -229,7 +229,7 @@ function Confirmar() {
         <Button onClick={generar} disabled={!sel || saving || !periodoValido(period)}>
           {saving ? "Creando…" : "Generar informe"}
         </Button>
-        <Button variant="outline" onClick={() => navigate({ to: "/" })}>
+        <Button variant="outline" onClick={() => navigate({ to: "/panel" })}>
           Cancelar
         </Button>
       </div>

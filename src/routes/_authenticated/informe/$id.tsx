@@ -68,7 +68,7 @@ function Informe() {
     return (
       <p className="text-muted-foreground">
         No encontramos este informe.{" "}
-        <Link to="/" className="text-primary underline">
+        <Link to="/panel" className="text-primary underline">
           Volver
         </Link>
       </p>
@@ -175,7 +175,7 @@ function Informe() {
             {r.error ?? "Ocurrió un error."}
           </p>
           <Button variant="outline" asChild>
-            <Link to="/">Volver</Link>
+            <Link to="/panel">Volver</Link>
           </Button>
         </div>
       )}

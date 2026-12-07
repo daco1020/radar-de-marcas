@@ -9,15 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegistroRouteImport } from './routes/registro'
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedConfirmarRouteImport } from './routes/_authenticated/confirmar'
+import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
 import { Route as AuthenticatedInformeIdRouteImport } from './routes/_authenticated/informe/$id'
 import { Route as ApiPublicMotorRouteImport } from './routes/api/public/motor'
 import { Route as ApiPublicWorkerApiRouteImport } from './routes/api/public/worker-api'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -32,14 +38,14 @@ const RegistroRoute = RegistroRouteImport.update({
   path: '/registro',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedConfirmarRoute = AuthenticatedConfirmarRouteImport.update({
   id: '/confirmar',
   path: '/confirmar',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedInformeIdRoute = AuthenticatedInformeIdRouteImport.update({
@@ -59,30 +65,33 @@ const ApiPublicWorkerApiRoute = ApiPublicWorkerApiRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedIndexRoute
+  '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
   '/confirmar': typeof AuthenticatedConfirmarRoute
+  '/panel': typeof AuthenticatedPanelRoute
   '/informe/$id': typeof AuthenticatedInformeIdRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
   '/api/public/worker-api': typeof ApiPublicWorkerApiRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
   '/confirmar': typeof AuthenticatedConfirmarRoute
-  '/': typeof AuthenticatedIndexRoute
+  '/panel': typeof AuthenticatedPanelRoute
   '/informe/$id': typeof AuthenticatedInformeIdRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
   '/api/public/worker-api': typeof ApiPublicWorkerApiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
   '/_authenticated/confirmar': typeof AuthenticatedConfirmarRoute
-  '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/panel': typeof AuthenticatedPanelRoute
   '/_authenticated/informe/$id': typeof AuthenticatedInformeIdRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
   '/api/public/worker-api': typeof ApiPublicWorkerApiRoute
@@ -94,31 +103,35 @@ export interface FileRouteTypes {
     | '/login'
     | '/registro'
     | '/confirmar'
+    | '/panel'
     | '/informe/$id'
     | '/api/public/motor'
     | '/api/public/worker-api'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/login'
     | '/registro'
     | '/confirmar'
-    | '/'
+    | '/panel'
     | '/informe/$id'
     | '/api/public/motor'
     | '/api/public/worker-api'
   id:
     | '__root__'
+    | '/'
     | '/_authenticated'
     | '/login'
     | '/registro'
     | '/_authenticated/confirmar'
-    | '/_authenticated/'
+    | '/_authenticated/panel'
     | '/_authenticated/informe/$id'
     | '/api/public/motor'
     | '/api/public/worker-api'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegistroRoute: typeof RegistroRoute
@@ -128,6 +141,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -149,18 +169,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegistroRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/': {
-      id: '/_authenticated/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/confirmar': {
       id: '/_authenticated/confirmar'
       path: '/confirmar'
       fullPath: '/confirmar'
       preLoaderRoute: typeof AuthenticatedConfirmarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/panel': {
+      id: '/_authenticated/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof AuthenticatedPanelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/informe/$id': {
@@ -189,13 +209,13 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedConfirmarRoute: typeof AuthenticatedConfirmarRoute
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
   AuthenticatedInformeIdRoute: typeof AuthenticatedInformeIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedConfirmarRoute: AuthenticatedConfirmarRoute,
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedPanelRoute: AuthenticatedPanelRoute,
   AuthenticatedInformeIdRoute: AuthenticatedInformeIdRoute,
 }
 
@@ -203,6 +223,7 @@ const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   LoginRoute: LoginRoute,
   RegistroRoute: RegistroRoute,
