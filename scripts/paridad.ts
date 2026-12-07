@@ -1,6 +1,6 @@
 // Compara el motor TypeScript con el de Python sobre un informe ya generado en local.
 // Uso: bun scripts/paridad.ts <carpeta del informe> <clave>
-import { readFileSync, readdirSync, existsSync } from "fs";
+import { readFileSync, readdirSync, existsSync, writeFileSync } from "fs";
 import { join } from "path";
 import type { Almacen } from "../src/motor/almacen";
 import { calcular } from "../src/motor/calculo";
@@ -175,6 +175,8 @@ const html = armarInforme({
   ig: r.ig_owned,
   img: (n) => imgs.get(n) ?? "",
 });
+// PARIDAD_HTML=<ruta> guarda el informe del motor TS para verlo en el navegador.
+if (process.env.PARIDAD_HTML) writeFileSync(process.env.PARIDAD_HTML, html);
 const pyH = readFileSync(join(dir, "report.html"), "utf8");
 const texto = (h: string) =>
   h

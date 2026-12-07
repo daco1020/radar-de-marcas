@@ -83,10 +83,10 @@ export function MonthRangePicker({
               onChange(x.p!);
             }}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+              "inline-flex h-8 items-center rounded-full border px-3 text-[13px] transition-colors",
               value === x.p
-                ? "border-primary bg-primary text-primary-foreground"
-                : "bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                ? "border-white/20 bg-white/[.08] text-foreground"
+                : "text-muted-foreground hover:border-white/20 hover:text-foreground",
             )}
           >
             {x.t}
@@ -94,7 +94,7 @@ export function MonthRangePicker({
         ))}
       </div>
       <div
-        className="grid grid-cols-4 gap-1.5 sm:grid-cols-6"
+        className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12"
         role="group"
         aria-label={`Meses de ${ANIO}`}
         onMouseLeave={() => setHover(null)}
@@ -114,12 +114,14 @@ export function MonthRangePicker({
               aria-pressed={dentro}
               aria-label={`${MESES[i]} ${ANIO}${futuro ? " (todavía no empieza)" : ""}`}
               className={cn(
-                "rounded-lg border px-2 py-2 text-sm capitalize transition-colors",
-                futuro && "cursor-not-allowed border-dashed text-muted-foreground/50",
-                !futuro && !dentro && "bg-background hover:border-primary/60",
-                dentro && !borde && "border-primary/30 bg-primary/15 text-foreground",
+                "h-11 rounded-[10px] border text-sm capitalize transition-[background-color,border-color,color,transform] duration-200 active:scale-[.97]",
+                futuro && "cursor-not-allowed border-dashed border-white/10 text-white/25",
+                !futuro &&
+                  !dentro &&
+                  "bg-white/[.02] text-muted-foreground hover:border-white/25 hover:text-foreground",
+                dentro && !borde && "border-primary/25 bg-primary/[.12] text-foreground",
                 borde && "border-primary bg-primary font-semibold text-primary-foreground",
-                ancla === m && "ring-2 ring-primary/40 ring-offset-1",
+                ancla === m && "shadow-[0_0_0_4px_rgb(53_212_154_/_0.18)]",
               )}
             >
               {corto}
@@ -127,7 +129,7 @@ export function MonthRangePicker({
           );
         })}
       </div>
-      <div className="rounded-lg bg-background px-3 py-2 text-sm" aria-live="polite">
+      <div className="rounded-xl border bg-white/[.02] px-4 py-3 text-sm" aria-live="polite">
         {ancla != null ? (
           <span className="text-muted-foreground">
             Ahora elige el último mes (máximo {MAX_MESES}), o deja solo{" "}

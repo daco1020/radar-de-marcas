@@ -45,8 +45,10 @@ Los informes se generan dentro de la app, sin ningún computador encendido:
   secreto `motor_secret` del Vault (el secreto no sale de la base; la app lo valida con `motor_secret_ok()`).
 - El PDF se genera en el navegador: el botón «PDF» abre el informe en modo impresión y el usuario elige
   «Guardar como PDF». Los informes viejos hechos con Python conservan su PDF.
-- `src/motor/plantilla.ts` (CSS y JS del informe) se genera desde `informes/scripts/build_generic_es.py`;
-  no se edita a mano.
+- `src/motor/plantilla.ts` (CSS y JS del informe) se genera desde `informes/scripts/build_generic_es.py`
+  con `python3 informes/scripts/gen_plantilla.py`; no se edita a mano. El diseño del informe (oscuro en la web,
+  claro en el PDF, mismas fuentes y verde de la landing) está en `TEMA_REA` dentro de `build_generic_es.py`.
+- `PARIDAD_HTML=<ruta> bun scripts/paridad.ts …` guarda el informe del motor TS para verlo en el navegador.
 - Para comparar con el motor de Python: `bun scripts/paridad.ts <carpeta del informe> <clave>`.
   Para correr un informe completo en local con el CLI de treg: `bun scripts/motor_local.ts …`.
 

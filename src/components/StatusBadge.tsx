@@ -1,12 +1,23 @@
 import { STATUS_LABEL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-const STYLE: Record<string, string> = {
-  queued: "bg-muted text-muted-foreground border",
-  running: "bg-progress/15 text-progress",
-  done: "bg-success/15 text-success",
-  error: "bg-destructive/15 text-destructive",
+const STYLE: Record<string, [string, string]> = {
+  queued: ["border-white/12 text-muted-foreground", "bg-[#6b717b]"],
+  running: ["border-progress/30 bg-progress/10 text-progress", "bg-progress pulse-soft"],
+  done: ["border-primary/30 bg-primary/10 text-primary", "bg-primary"],
+  error: ["border-destructive/30 bg-destructive/10 text-destructive", "bg-destructive"],
 };
 export function StatusBadge({ status }: { status: string }) {
-  return <span className={cn("inline-flex rounded-full px-2.5 py-0.5 font-mono text-[0.7rem] uppercase tracking-wider", STYLE[status])}>{STATUS_LABEL[status] ?? status}</span>;
+  const [caja, punto] = STYLE[status] ?? STYLE["queued"]!;
+  return (
+    <span
+      className={cn(
+        "inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap",
+        caja,
+      )}
+    >
+      <span className={cn("size-1.5 rounded-full", punto)} aria-hidden />
+      {STATUS_LABEL[status] ?? status}
+    </span>
+  );
 }

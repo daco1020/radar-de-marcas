@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { Tile } from "@/components/Tile";
 import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -117,25 +118,27 @@ function Creditos() {
 
   const c = cuenta.data;
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl">Créditos</h1>
-        <p className="max-w-2xl text-muted-foreground">
-          Tu primer informe es gratis. Desde el segundo, cada informe usa 1 crédito. Si un informe
-          falla, el crédito vuelve a tu cuenta.
+    <div className="space-y-10">
+      <div className="rise space-y-4">
+        <h1 className="max-w-[720px] text-[34px] leading-[1.05] font-semibold sm:text-[48px]">
+          Pide los informes que necesites, cuando los necesites
+        </h1>
+        <p className="max-w-[620px] text-[16.5px] leading-relaxed text-muted-foreground">
+          Tu primer informe es gratis. Desde el segundo, cada informe usa 1 crédito. Pagas una vez,
+          los créditos no vencen y, si un informe falla, el crédito vuelve a tu cuenta.
         </p>
       </div>
 
       {search.motivo === "limite" && !resultado && (
-        <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm">
-          Ya usaste tu informe gratis. Compra un paquete para pedir el siguiente.
+        <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
+          Ya usaste tu informe gratis. Elige un paquete para pedir el siguiente.
         </div>
       )}
 
       {resultado && (
         <div
           className={cn(
-            "flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm",
+            "rise flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm",
             resultado.estado === "aprobado" && "border-success/40 bg-success/10",
             resultado.estado === "rechazado" && "border-destructive/40 bg-destructive/10",
           )}
@@ -174,33 +177,43 @@ function Creditos() {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-card px-4 py-3 text-sm">
-        <span className="text-muted-foreground">Tu cuenta:</span>
-        <b>{cuenta.isLoading ? "…" : textoCuenta(c)}</b>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <span className="inline-flex h-8 items-center gap-2 rounded-full border px-3">
+          <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+          <span className="text-muted-foreground">Hoy tienes:</span>
+          <b className="font-medium">{cuenta.isLoading ? "…" : textoCuenta(c) || "0 créditos"}</b>
+        </span>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        {(paquetes.data ?? []).map((p) => {
+      <div className="grid gap-4 md:grid-cols-3 md:items-stretch">
+        {(paquetes.data ?? []).map((p, i) => {
           const destacado = p.id === "cinco";
           return (
-            <div
+            <Tile
               key={p.id}
+              style={{ "--d": `${i * 70}ms` } as CSSProperties}
               className={cn(
-                "relative flex flex-col gap-4 rounded-xl border bg-card p-6",
-                destacado && "border-primary ring-1 ring-primary",
+                "rise flex flex-col gap-6 p-7",
+                destacado &&
+                  "border-primary/50 shadow-[0_30px_80px_-40px_rgb(53_212_154_/_0.45)] hover:border-primary/70",
               )}
             >
               {destacado && (
-                <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-xs font-medium text-primary-foreground">
+                <span className="absolute -top-3 left-7 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
                   Más elegido
                 </span>
               )}
               <div>
-                <h2 className="text-lg">{p.nombre}</h2>
-                <p className="mt-2 font-display text-3xl font-semibold">USD {p.precio_usd}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{AHORRO[p.id] ?? "Pago único"}</p>
+                <h2 className="text-lg font-semibold">{p.nombre}</h2>
+                <p className="mt-3 flex items-baseline gap-1.5">
+                  <span className="text-sm text-muted-foreground">USD</span>
+                  <span className="font-display text-5xl font-semibold tabular-nums">
+                    {p.precio_usd}
+                  </span>
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">{AHORRO[p.id] ?? "Pago único"}</p>
               </div>
-              <ul className="space-y-2 text-sm">
+              <ul className="space-y-2.5 border-t pt-5 text-sm">
                 <li className="flex gap-2">
                   <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                   {p.informes} {p.informes === 1 ? "informe completo" : "informes completos"}, web y
@@ -210,10 +223,15 @@ function Creditos() {
                   <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                   Los créditos no vencen
                 </li>
+                <li className="flex gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                  Si un informe falla, el crédito vuelve
+                </li>
               </ul>
               <Button
                 className="mt-auto"
-                variant={destacado ? "default" : "outline"}
+                size="lg"
+                variant={destacado ? "accent" : "outline"}
                 disabled={!!comprando}
                 onClick={() => comprar(p.id)}
               >
@@ -222,12 +240,12 @@ function Creditos() {
                 ) : null}
                 Comprar {p.nombre.toLowerCase()}
               </Button>
-            </div>
+            </Tile>
           );
         })}
         {paquetes.isLoading &&
           [0, 1, 2].map((i) => (
-            <div key={i} className="h-64 animate-pulse rounded-xl border bg-card" />
+            <div key={i} className="h-80 animate-pulse rounded-2xl border bg-card" />
           ))}
       </div>
 
@@ -237,8 +255,11 @@ function Creditos() {
         tarjeta. Los precios están en dólares (USD).
       </p>
       <p className="text-sm">
-        <Link to="/panel" className="text-primary underline">
-          Volver al panel
+        <Link
+          to="/panel"
+          className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          ← Volver a mis informes
         </Link>
       </p>
     </div>

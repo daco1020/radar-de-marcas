@@ -1,8 +1,18 @@
-import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  redirect,
+  useNavigate,
+  useRouterState,
+} from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/Logo";
+import { disponibles, useCuenta } from "@/lib/cuenta";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -14,10 +24,19 @@ export const Route = createFileRoute("/_authenticated")({
   component: Layout,
 });
 
+const NAV = [
+  { to: "/panel", t: "Informes" },
+  { to: "/creditos", t: "Créditos" },
+] as const;
+
 function Layout() {
   const { user } = Route.useRouteContext();
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const ruta = useRouterState({ select: (s) => s.location.pathname });
+  const acceso = useCuenta();
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((ev) => {
       if (ev === "SIGNED_OUT") navigate({ to: "/login", replace: true });
@@ -25,31 +44,114 @@ function Layout() {
     return () => data.subscription.unsubscribe();
   }, [navigate]);
 
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
   async function salir() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
     navigate({ to: "/login", replace: true });
   }
+
+  const c = acceso.data;
+  const n = c ? disponibles(c) : null;
+
   return (
-    <div className="min-h-screen">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4 px-4 py-4">
-          <a href="/panel">
-            <Logo />
-          </a>
-          <div className="flex items-center gap-4 text-sm">
-            <Link to="/creditos" className="font-medium hover:text-primary">
-              Créditos
+    <div className="relative min-h-screen overflow-x-clip">
+      <div className="sky pointer-events-none absolute inset-x-0 top-0 h-[700px]" aria-hidden />
+      <header
+        className={cn(
+          "sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300",
+          scrolled && "border-border bg-[#08090a]/75 backdrop-blur-[14px] backdrop-saturate-150",
+        )}
+      >
+        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-5">
+          <div className="flex items-center gap-8">
+            <Link to="/panel" aria-label="REA Marketing, tus informes">
+              <Logo />
             </Link>
-            <span className="hidden text-muted-foreground sm:inline">{user.email}</span>
-            <button onClick={salir} className="font-medium hover:text-primary">
-              Salir
+            <nav className="hidden items-center gap-1 sm:flex" aria-label="Secciones">
+              {NAV.map((x) => {
+                const on =
+                  ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/informe"));
+                return (
+                  <Link
+                    key={x.to}
+                    to={x.to}
+                    aria-current={on ? "page" : undefined}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-sm transition-colors",
+                      on
+                        ? "bg-white/[.07] text-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {x.t}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+          <div className="flex items-center gap-2 text-sm">
+            {c && (
+              <Link
+                to="/creditos"
+                className={cn(
+                  "inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[13px] transition-colors",
+                  !c.ilimitado && n === 0
+                    ? "border-primary/50 bg-primary/10 text-primary hover:bg-primary/15"
+                    : "border-border text-muted-foreground hover:border-white/25 hover:text-foreground",
+                )}
+              >
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                {c.ilimitado
+                  ? "Sin límite"
+                  : n === 0
+                    ? "Comprar créditos"
+                    : `${n} ${n === 1 ? "informe disponible" : "informes disponibles"}`}
+              </Link>
+            )}
+            <span className="hidden max-w-[200px] truncate px-2 text-muted-foreground lg:inline">
+              {user.email}
+            </span>
+            <button
+              onClick={salir}
+              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-white/[.06] hover:text-foreground"
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
+            >
+              <LogOut className="size-4" aria-hidden />
             </button>
           </div>
         </div>
+        <nav
+          className="mx-auto flex max-w-[1160px] gap-1 px-5 pb-2 sm:hidden"
+          aria-label="Secciones"
+        >
+          {NAV.map((x) => {
+            const on = ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/informe"));
+            return (
+              <Link
+                key={x.to}
+                to={x.to}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "rounded-lg px-3 py-1.5 text-sm",
+                  on ? "bg-white/[.07] text-foreground" : "text-muted-foreground",
+                )}
+              >
+                {x.t}
+              </Link>
+            );
+          })}
+        </nav>
       </header>
-      <main className="mx-auto max-w-[1040px] px-4 py-10">
+      <main key={ruta} className="relative mx-auto max-w-[1160px] px-5 pt-10 pb-24 sm:pt-14">
         <Outlet />
       </main>
     </div>

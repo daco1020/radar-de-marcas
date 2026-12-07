@@ -1,6 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type CSSProperties, type FormEvent } from "react";
+import { ArrowRight } from "lucide-react";
+import { Pasos } from "@/components/Pasos";
+import { usoSiguiente, useCuenta } from "@/lib/cuenta";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -40,6 +43,7 @@ function Confirmar() {
   const [enlace, setEnlace] = useState("");
   const [buscando, setBuscando] = useState(false);
   const [errManual, setErrManual] = useState<string | null>(null);
+  const acceso = useCuenta();
   const q = useQuery({
     queryKey: ["cuentas", name, domain],
     queryFn: () => buscarCuentas({ data: { name, domain } }),
@@ -76,7 +80,7 @@ function Confirmar() {
       return;
     }
     if (error || !data) {
-      toast.error("No se pudo crear el informe.");
+      toast.error("No pudimos crear el informe. Intenta de nuevo en un momento.");
       return;
     }
     navigate({ to: "/informe/$id", params: { id: data.id } });
@@ -108,13 +112,15 @@ function Confirmar() {
   const hayWeb = !!(redes?.facebook || redes?.instagram || redes?.tiktok);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="eyebrow">Paso 2 de 3</p>
-        <h1 className="mt-1 text-3xl">¿Cuál es la página de {name}?</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Informe de <b className="text-foreground">{nombrePeriodo(period)}</b> · {domain} · elige
-          su página de Meta para seguir.
+    <div className="space-y-8">
+      <div className="rise space-y-4">
+        <Pasos actual={2} />
+        <h1 className="text-[32px] leading-[1.08] font-semibold sm:text-[44px]">
+          ¿Cuál es la página de {name}?
+        </h1>
+        <p className="max-w-[640px] text-[16px] leading-relaxed text-muted-foreground">
+          Elige su página oficial de Meta: de ahí salen sus anuncios. El informe cubre{" "}
+          <b className="font-medium text-foreground">{nombrePeriodo(period)}</b> de {domain}.
         </p>
         {!periodoValido(period) && (
           <p className="mt-2 text-sm text-destructive">
@@ -124,7 +130,7 @@ function Confirmar() {
       </div>
 
       {!q.isLoading && hayWeb && (
-        <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm">
+        <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
           <b>{domain}</b> enlaza a{" "}
           {[
             redes?.facebook &&
@@ -134,50 +140,54 @@ function Confirmar() {
           ]
             .filter(Boolean)
             .join(" · ")}
-          . Las páginas que coinciden van primero.
+          . Pusimos primero las páginas que coinciden.
         </div>
       )}
 
       {q.isLoading ? (
         <div className="space-y-3">
           <p className="text-sm text-muted-foreground">
-            Leyendo {domain || "la web"} y buscando en la biblioteca de anuncios de Meta…
+            Leyendo {domain || "la web"} y buscando su página en la biblioteca de anuncios de Meta…
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-28 rounded-xl" />
+              <Skeleton key={i} className="h-28 rounded-2xl bg-white/[.04]" />
             ))}
           </div>
         </div>
       ) : err && !cands.length ? (
-        <p className="rounded-xl border bg-card p-6 text-destructive">{err}</p>
+        <p className="rounded-2xl border border-destructive/30 bg-destructive/[.08] p-6 text-destructive">
+          {err}
+        </p>
       ) : !cands.length ? (
-        <p className="rounded-xl border bg-card p-6 text-muted-foreground">
-          No encontré páginas de Meta para '{name}'. Pega abajo el enlace de su página de Facebook.
+        <p className="rounded-2xl border bg-card p-6 text-muted-foreground">
+          No encontramos páginas de Meta para «{name}». Pega abajo el enlace de su página de
+          Facebook y la buscamos.
         </p>
       ) : (
         <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
-          {cands.map((c) => (
+          {cands.map((c, i) => (
             <button
               key={c.page_id}
+              style={{ "--d": `${Math.min(i, 6) * 50}ms` } as CSSProperties}
               type="button"
               role="radio"
               aria-checked={sel === c.page_id}
               onClick={() => setElegida(c.page_id)}
               className={cn(
-                "flex gap-3 rounded-xl border bg-card p-4 text-left transition-colors",
+                "rise flex gap-3 rounded-2xl border bg-card p-5 text-left transition-[border-color,background-color,box-shadow] duration-300",
                 sel === c.page_id
-                  ? "border-primary ring-1 ring-primary"
-                  : "hover:border-muted-foreground/40",
-                c.coincide && sel !== c.page_id && "border-primary/40",
+                  ? "border-primary/70 bg-primary/[.05] shadow-[0_0_0_4px_rgb(53_212_154_/_0.1)]"
+                  : "hover:border-white/20",
+                c.coincide && sel !== c.page_id && "border-primary/30",
               )}
             >
               <span
                 className={cn(
-                  "mt-1 size-4 shrink-0 rounded-full border-2",
+                  "mt-1 size-4 shrink-0 rounded-full border-2 transition-colors",
                   sel === c.page_id
-                    ? "border-primary bg-primary shadow-[inset_0_0_0_2px_var(--color-card)]"
-                    : "border-muted-foreground/50",
+                    ? "border-primary bg-primary shadow-[inset_0_0_0_3px_var(--color-card)]"
+                    : "border-white/25",
                 )}
               />
               <span className="min-w-0 flex-1 space-y-1">
@@ -193,11 +203,13 @@ function Confirmar() {
                     </span>
                   ) : null}
                 </span>
-                {c.category && <span className="eyebrow block">{c.category}</span>}
+                {c.category && (
+                  <span className="block text-xs text-muted-foreground">{c.category}</span>
+                )}
                 <span className="block text-sm text-muted-foreground">
                   {c.ig_username ? `@${c.ig_username}` : "sin cuenta vinculada"}
                 </span>
-                <span className="block text-sm">
+                <span className="block text-sm tabular-nums">
                   {c.ig_followers ? `${miles(c.ig_followers)} seguidores · ` : ""}
                   {miles(c.likes)}{" "}
                   {c.origen === "web" && !c.ig_followers ? "seguidores en Facebook" : "me gusta"}
@@ -209,9 +221,12 @@ function Confirmar() {
       )}
 
       {!q.isLoading && (
-        <form onSubmit={agregar} className="space-y-2 rounded-xl border border-dashed p-4">
+        <form
+          onSubmit={agregar}
+          className="space-y-3 rounded-2xl border border-dashed border-white/15 p-5"
+        >
           <label htmlFor="fb" className="text-sm font-medium">
-            ¿No está la página? Pega el enlace de su página de Facebook
+            ¿No aparece? Pega el enlace de su página de Facebook
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input
@@ -219,7 +234,6 @@ function Confirmar() {
               placeholder="facebook.com/marca"
               value={enlace}
               onChange={(e) => setEnlace(e.target.value)}
-              className="bg-background"
             />
             <Button type="submit" variant="outline" disabled={buscando || enlace.trim().length < 2}>
               {buscando ? "Buscando…" : "Buscar esta página"}
@@ -229,13 +243,22 @@ function Confirmar() {
         </form>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={generar} disabled={!sel || saving || !periodoValido(period)}>
-          {saving ? "Creando…" : "Generar informe"}
+      <div className="flex flex-wrap items-center gap-3 border-t pt-6">
+        <Button size="lg" onClick={generar} disabled={!sel || saving || !periodoValido(period)}>
+          {saving ? "Creando el informe…" : "Generar el informe"}
+          {!saving && (
+            <ArrowRight
+              className="transition-transform group-hover/btn:translate-x-0.5"
+              aria-hidden
+            />
+          )}
         </Button>
-        <Button variant="outline" onClick={() => navigate({ to: "/panel" })}>
-          Cancelar
+        <Button variant="ghost" size="lg" onClick={() => navigate({ to: "/panel" })}>
+          Volver
         </Button>
+        {acceso.data && (
+          <span className="text-sm text-muted-foreground">{usoSiguiente(acceso.data)}</span>
+        )}
       </div>
     </div>
   );

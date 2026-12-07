@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Inter Tight", "Inter", sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Schibsted Grotesk", "Hanken Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -37,67 +37,71 @@
 }
 
 :root {
-  --radius: 12px;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.22 0.004 85);
-  --card: oklch(0.96 0.006 85);
-  --card-foreground: oklch(0.22 0.004 85);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.004 85);
-  --primary: oklch(0.51 0.11 158);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.006 85);
-  --secondary-foreground: oklch(0.22 0.004 85);
-  --muted: oklch(0.96 0.006 85);
-  --muted-foreground: oklch(0.51 0.012 85);
-  --accent: oklch(0.93 0.01 85);
-  --accent-foreground: oklch(0.22 0.004 85);
-  --destructive: oklch(0.55 0.17 34);
-  --destructive-foreground: oklch(1 0 0);
-  --progress: oklch(0.67 0.14 60);
-  --success: oklch(0.51 0.11 158);
-  --pending: oklch(0.75 0.01 85);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.9 0.012 85);
-  --ring: oklch(0.51 0.11 158);
-}
-
-.dark {
+  /* Mismo mundo que la landing: casi negro, texto claro, verde #35d49a. */
   color-scheme: dark;
-  --background: oklch(0.19 0.004 100);
-  --foreground: oklch(0.93 0.008 85);
-  --card: oklch(0.23 0.006 70);
-  --card-foreground: oklch(0.93 0.008 85);
-  --popover: oklch(0.23 0.006 70);
-  --popover-foreground: oklch(0.93 0.008 85);
-  --primary: oklch(0.7 0.11 158);
-  --primary-foreground: oklch(0.19 0.004 100);
-  --secondary: oklch(0.23 0.006 70);
-  --secondary-foreground: oklch(0.93 0.008 85);
-  --muted: oklch(0.23 0.006 70);
-  --muted-foreground: oklch(0.65 0.01 85);
-  --accent: oklch(0.29 0.008 70);
-  --accent-foreground: oklch(0.93 0.008 85);
-  --destructive: oklch(0.62 0.16 34);
-  --progress: oklch(0.7 0.14 60);
-  --success: oklch(0.7 0.11 158);
-  --pending: oklch(0.45 0.01 85);
-  --border: oklch(0.3 0.008 70);
-  --input: oklch(0.3 0.008 70);
-  --ring: oklch(0.7 0.11 158);
+  --radius: 12px;
+  --background: #08090a;
+  --foreground: #f2f3f5;
+  --card: #0e0f11;
+  --card-foreground: #f2f3f5;
+  --popover: #121417;
+  --popover-foreground: #f2f3f5;
+  --primary: #35d49a;
+  --primary-foreground: #04140d;
+  --secondary: #16181b;
+  --secondary-foreground: #f2f3f5;
+  --muted: #16181b;
+  --muted-foreground: #9399a3;
+  --accent: #1a1d21;
+  --accent-foreground: #f2f3f5;
+  --destructive: #f07a6a;
+  --destructive-foreground: #1a0603;
+  --progress: #e9a56a;
+  --success: #35d49a;
+  --pending: #4a4f57;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #35d49a;
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: rgb(53 212 154 / 0.32);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+  input::placeholder {
+    color: #6b717b;
+  }
+  html {
+    scrollbar-color: #2a2e33 transparent;
+  }
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--color-muted-foreground);
 }
 
@@ -106,10 +110,78 @@
 }
 
 @keyframes pulse-soft {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.85); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) { color-scheme: dark; }
+/* Movimiento de la app (mismas curvas que la landing). Sin JS o con movimiento reducido, todo se ve de una. */
+@keyframes rea-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@utility rise {
+  animation: rea-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Fondo con el mismo resplandor de la landing. */
+@utility sky {
+  background:
+    radial-gradient(60% 520px at 50% -140px, rgb(53 212 154 / 0.13), transparent 70%),
+    radial-gradient(35% 360px at 85% -60px, rgb(233 165 106 / 0.06), transparent 70%);
+}
+
+/* Tarjeta con brillo que sigue al mouse (igual que los bloques de la landing). */
+@utility tile {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-card);
+  transition: border-color 0.3s;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(53 212 154 / 0.09),
+      transparent 60%
+    );
+  }
+  &:hover {
+    border-color: rgb(255 255 255 / 0.14);
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
 }
