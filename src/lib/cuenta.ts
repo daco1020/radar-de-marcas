@@ -10,6 +10,9 @@ export type Cuenta = {
   saldo: number;
   /** El informe gratis sigue disponible (no ha pedido ninguno que no haya fallado). */
   gratis: boolean;
+  /** Fecha hasta la que está activo el plan mensual (null si nunca lo ha tenido). */
+  mensualHasta: string | null;
+  mensualActivo: boolean;
   /** Puede pedir un informe ahora (gratis, con crédito o sin límite). */
   puede: boolean;
 };
@@ -20,6 +23,8 @@ export type Paquete = {
   informes: number;
   precio_usd: number;
   orden: number;
+  /** "paquete": se paga una vez. "mensual": se paga cada mes y suma sus créditos. */
+  tipo: "paquete" | "mensual";
 };
 
 /** Lo que la persona puede pedir: el informe gratis, sus créditos o acceso sin límite. */
@@ -30,7 +35,7 @@ export function useCuenta() {
       const { data: u } = await supabase.auth.getUser();
       const uid = u.user?.id;
       const [{ data: c }, { count }] = await Promise.all([
-        db.from("creditos").select("saldo, ilimitado").maybeSingle(),
+        db.from("creditos").select("saldo, ilimitado, mensual_hasta").maybeSingle(),
         db
           .from("reports")
           .select("id", { count: "exact", head: true })
@@ -40,7 +45,16 @@ export function useCuenta() {
       const ilimitado = !!c?.ilimitado;
       const saldo = Number(c?.saldo ?? 0);
       const gratis = (count ?? 0) === 0;
-      return { ilimitado, saldo, gratis, puede: ilimitado || gratis || saldo > 0 };
+      const mensualHasta = (c?.mensual_hasta as string | null) ?? null;
+      const mensualActivo = !!mensualHasta && new Date(mensualHasta).getTime() > Date.now();
+      return {
+        ilimitado,
+        saldo,
+        gratis,
+        mensualHasta,
+        mensualActivo,
+        puede: ilimitado || gratis || saldo > 0,
+      };
     },
     staleTime: 15_000,
   });
@@ -52,7 +66,8 @@ export function usePaquetes() {
     queryFn: async (): Promise<Paquete[]> => {
       const { data, error } = await db
         .from("paquetes")
-        .select("id, nombre, informes, precio_usd, orden")
+        .select("id, nombre, informes, precio_usd, orden, tipo")
+        .eq("activo", true)
         .order("orden");
       if (error) throw error;
       return ((data ?? []) as Paquete[]).map((p) => ({
@@ -83,6 +98,8 @@ export function usoSiguiente(c: Cuenta): string {
 export function textoCuenta(c: Cuenta | undefined): string {
   if (!c) return "";
   if (c.ilimitado) return "Informes sin límite";
+  if (c.mensualActivo)
+    return `${c.saldo === 1 ? "1 crédito" : `${c.saldo} créditos`} · plan mensual activo`;
   if (c.gratis)
     return c.saldo > 0 ? `1 informe gratis + ${c.saldo} créditos` : "1 informe gratis disponible";
   return c.saldo === 1 ? "1 crédito" : `${c.saldo} créditos`;

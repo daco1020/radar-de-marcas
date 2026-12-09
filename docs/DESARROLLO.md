@@ -64,6 +64,9 @@ select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_job
 - Cada cuenta tiene **1 informe gratis**. Desde el segundo, cada informe usa **1 crédito**; sin créditos, la base
   de datos rechaza el informe (`SIN_CREDITOS`, trigger `cobrar_informe`) y la app lleva a `/creditos`.
   Si un informe pagado termina en error, el crédito vuelve solo (`devolver_credito`).
+- Planes activos: 5 informes (USD 49), 10 informes (USD 89) y plan mensual (USD 69 por 10 créditos al mes,
+  `paquetes.tipo = 'mensual'`). El plan mensual no cobra solo: cada pago suma 10 créditos y extiende
+  `creditos.mensual_hasta` un mes. El paquete de 1 informe quedó inactivo (el primero es gratis).
 - Tablas: `paquetes` (precios en USD, editables sin tocar código), `creditos` (saldo; `ilimitado` para el equipo),
   `pagos` (órdenes de Bold). La columna `reports.uso` dice si el informe fue `gratis`, `credito` o `ilimitado`.
 - Pago: `src/lib/pagos.functions.ts` crea la orden con la firma de integridad

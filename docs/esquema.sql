@@ -121,3 +121,34 @@ alter table public.report_jobs enable row level security;
 -- ---------- informe gratis y créditos (7 dic 2026) ----------
 -- Tablas paquetes, creditos y pagos; columna reports.uso; funciones cobrar_informe (trigger antes de insertar en
 -- reports), devolver_credito (trigger al pasar a error) y acreditar_pago (solo service_role). Ver docs/DESARROLLO.md.
+
+-- ---------- plan mensual (9 dic 2026) ----------
+-- Se quita el paquete de 1 informe (USD 12): el primer informe ya es gratis. Nuevo plan mensual: USD 69 por 10
+-- créditos cada mes. No hay cobro automático: cada mes pagado suma 10 créditos y extiende mensual_hasta 1 mes.
+alter table public.paquetes add column if not exists tipo text not null default 'paquete' check (tipo in ('paquete','mensual'));
+alter table public.creditos add column if not exists mensual_hasta timestamptz;
+update public.paquetes set activo = false, orden = 9 where id = 'uno';
+update public.paquetes set orden = 1 where id = 'cinco';
+update public.paquetes set orden = 2 where id = 'diez';
+insert into public.paquetes (id, nombre, informes, precio_usd, activo, orden, tipo)
+values ('mensual', 'Plan mensual', 10, 69, true, 3, 'mensual')
+on conflict (id) do update set nombre = excluded.nombre, informes = excluded.informes, precio_usd = excluded.precio_usd, activo = true, orden = 3, tipo = 'mensual';
+create or replace function public.acreditar_pago(p_order text, p_payment text)
+ returns integer language plpgsql security definer set search_path to ''
+as $function$
+declare p public.pagos%rowtype; t text;
+begin
+  update public.pagos set estado = 'aprobado', bold_payment_id = coalesce(p_payment, bold_payment_id), actualizado = now()
+   where order_id = p_order and estado <> 'aprobado' returning * into p;
+  if not found then return 0; end if;
+  select tipo into t from public.paquetes where id = p.paquete_id;
+  insert into public.creditos (user_id, saldo) values (p.user_id, p.informes)
+  on conflict (user_id) do update set saldo = public.creditos.saldo + excluded.saldo, actualizado = now();
+  if t = 'mensual' then
+    update public.creditos
+       set mensual_hasta = greatest(coalesce(mensual_hasta, now()), now()) + interval '1 month', actualizado = now()
+     where user_id = p.user_id;
+  end if;
+  return p.informes;
+end; $function$;
+revoke execute on function public.acreditar_pago(text, text) from public, anon, authenticated;

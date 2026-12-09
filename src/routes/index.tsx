@@ -105,7 +105,7 @@ const FAQ = [
   },
   {
     q: "¿Cuánto cuesta?",
-    a: "Tu primer informe es gratis. Después compras créditos, que no vencen: USD 12 por 1 informe, USD 49 por 5 o USD 89 por 10. Se paga con Bold (tarjeta, PSE o Nequi) y, si un informe falla, el crédito vuelve a tu cuenta.",
+    a: "Tu primer informe es gratis. Después eliges: un paquete de créditos que no vencen (USD 49 por 5 informes o USD 89 por 10) o el plan mensual (USD 69 al mes por 10 informes). Se paga con Bold (tarjeta, PSE o Nequi) y, si un informe falla, el crédito vuelve a tu cuenta.",
   },
   {
     q: "¿En qué formato llega?",
