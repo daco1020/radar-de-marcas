@@ -116,13 +116,15 @@ function Creditos() {
   const [resultado, setResultado] = useState<null | { estado: string; informes?: number }>(null);
   const orden = search["bold-order-id"];
 
-  // Al volver de Bold: confirma el pago (reintenta mientras Bold lo procesa).
+  // Al volver de Bold: confirma el pago. Bold puede tardar un par de minutos en confirmar la venta, así que
+  // reintenta durante ~2 minutos (cada 3 s al principio, luego cada 6 s).
   useEffect(() => {
     if (!orden) return;
     let vivo = true;
     (async () => {
       setResultado({ estado: "verificando" });
-      for (let i = 0; i < 8 && vivo; i++) {
+      const inicio = Date.now();
+      while (vivo && Date.now() - inicio < 120_000) {
         const r = await confirmarPago({ data: { orderId: orden } }).catch(() => ({
           estado: "pendiente" as const,
         }));
@@ -131,7 +133,7 @@ function Creditos() {
           qc.invalidateQueries({ queryKey: ["cuenta"] });
           return;
         }
-        await new Promise((ok) => setTimeout(ok, 4000));
+        await new Promise((ok) => setTimeout(ok, Date.now() - inicio < 30_000 ? 3000 : 6000));
       }
       if (vivo) setResultado({ estado: "pendiente" });
     })();
@@ -193,7 +195,7 @@ function Creditos() {
             {resultado.estado === "verificando" && (
               <>
                 <Loader2 className="size-4 animate-spin" aria-hidden /> Confirmando tu pago con
-                Bold…
+                Bold… puede tardar hasta 2 minutos, no cierres esta página.
               </>
             )}
             {resultado.estado === "aprobado" && (
@@ -209,7 +211,7 @@ function Creditos() {
             {resultado.estado === "pendiente" && (
               <>
                 Bold todavía está procesando el pago. Los créditos se suman solos apenas se apruebe;
-                puedes volver al panel.
+                puedes volver al panel o recargar esta página en unos minutos.
               </>
             )}
             {resultado.estado === "desconocido" && <>No encontramos esa orden en tu cuenta.</>}
