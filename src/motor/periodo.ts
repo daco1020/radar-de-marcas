@@ -1,4 +1,4 @@
-// Ventana de análisis a partir del periodo elegido. Copia de informes/scripts/periodo.py.
+// Analysis window for the chosen period. Ported from informes/scripts/periodo.py.
 import { BF_LEGADO } from "./constantes";
 import { MESES, divPiso, difDias, finDeMes, min, suma, type Fecha } from "./fechas";
 
@@ -26,12 +26,12 @@ export type Ventana = {
   wl: Record<number, string>;
 };
 
-const SLUG3 = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+const SLUG3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function lista(m1: number, m2: number): string {
   const ns: string[] = [];
   for (let m = m1; m <= m2; m++) ns.push(MESES[m - 1]!);
-  return ns.length === 1 ? ns[0]! : `${ns.slice(0, -1).join(", ")} y ${ns[ns.length - 1]}`;
+  return ns.length === 1 ? ns[0]! : `${ns.slice(0, -1).join(", ")} and ${ns[ns.length - 1]}`;
 }
 
 export function ventana(period: string, today: Fecha): Ventana {
@@ -44,8 +44,8 @@ export function ventana(period: string, today: Fecha): Ventana {
       WMIN: -9,
       WMAX: 0,
       TODAY: "2026-11-24",
-      meses: "octubre y noviembre",
-      titulo: "octubre y noviembre 2026",
+      meses: "October and November",
+      titulo: "October and November 2026",
       slug: "Oct-Nov-2026",
       base: [-16, -10],
       bf: { "2025": 0, "2026": 0 },
@@ -58,16 +58,16 @@ export function ventana(period: string, today: Fecha): Ventana {
     };
   } else {
     const m = /^(\d{4})-(\d{2})_(\d{4})-(\d{2})$/.exec(period);
-    if (!m) throw new Error(`Periodo no válido: ${period}`);
+    if (!m) throw new Error(`Invalid period: ${period}`);
     const y1 = +m[1]!,
       m1 = +m[2]!,
       y2 = +m[3]!,
       m2 = +m[4]!;
     if (y1 !== 2026 || y2 !== 2026 || !(1 <= m1 && m1 <= m2 && m2 <= 12) || m2 - m1 > 2)
-      throw new Error(`Periodo fuera de rango: ${period}`);
+      throw new Error(`Period out of range: ${period}`);
     const start = `${y1}-${String(m1).padStart(2, "0")}-01`;
     const end = finDeMes(y2, m2);
-    if (start > today) throw new Error("El periodo elegido todavía no empieza.");
+    if (start > today) throw new Error("The chosen period hasn't started yet.");
     const nw = Math.ceil((difDias(end, start) + 1) / 7);
     const d0 = suma(start, 7 * (nw - 1));
     const WMIN = -(nw - 1);
@@ -128,5 +128,5 @@ export function etiqueta(
   y: Temporada = "2026",
 ): string {
   if (v.bf[y] === w) return "BF";
-  return v.legacy ? `S${w}` : `S${w - v.WMIN + 1}`;
+  return v.legacy ? `W${w}` : `W${w - v.WMIN + 1}`;
 }

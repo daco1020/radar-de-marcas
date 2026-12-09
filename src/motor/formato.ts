@@ -1,40 +1,40 @@
-// Formatos de número y dinero idénticos a los de los scripts de Python.
+// Number and money formats (English: comma thousands, dot decimals).
 import { COP_POR_USD } from "./constantes";
 import { MES3, type Fecha } from "./fechas";
 
-/** f"{int(x):,}".replace(',', '.') */
+/** f"{int(x):,}" */
 export function n(x: number | string | null | undefined): string {
   const v = Math.trunc(Number(x ?? 0));
   return String(Math.abs(v))
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
     .replace(/^/, v < 0 ? "-" : "");
 }
-/** f"{v:.1f}×" con coma */
+/** f"{v:.1f}×" */
 export function xf(v: number | null | undefined): string {
-  return v == null ? "—" : `${v.toFixed(1).replace(".", ",")}×`;
+  return v == null ? "—" : `${v.toFixed(1)}×`;
 }
 export function pct(x: number): string {
-  return 0.99 < x && x < 1 ? `${(x * 100).toFixed(1).replace(".", ",")}%` : `${pyRound(x * 100)}%`;
+  return 0.99 < x && x < 1 ? `${(x * 100).toFixed(1)}%` : `${pyRound(x * 100)}%`;
 }
-/** fecha corta '27 nov' desde 'YYYY-MM-DD' */
+/** short date 'Nov 27' from 'YYYY-MM-DD' */
 export function fecha(d: Fecha): string {
   const [, m, dd] = d.split("-").map(Number);
-  return `${dd} ${MES3[m! - 1]}`;
+  return `${MES3[m! - 1]} ${dd}`;
 }
-/** Valor en USD de las tarifas → texto en pesos (igual que cop() de narr_auto.py). */
+/** USD rate value → text in Colombian pesos. */
 export function cop(x: number): string {
   const v = x * COP_POR_USD;
-  if (v >= 1e7) return `COP ${(v / 1e6).toFixed(0)} millones`;
-  if (v >= 1e6) return `COP ${(v / 1e6).toFixed(1).replace(".", ",")} millones`;
+  if (v >= 1e7) return `COP ${(v / 1e6).toFixed(0)} million`;
+  if (v >= 1e6) return `COP ${(v / 1e6).toFixed(1)} million`;
   return `COP ${n(pyRound(v / 1000) * 1000)}`;
 }
 export function copr(lo: number, hi: number): string {
-  return `${cop(lo)} a ${cop(hi)}`;
+  return `${cop(lo)} to ${cop(hi)}`;
 }
 export const ws = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ");
 export function cita(t: string | null | undefined, k = 120): string {
   const s = ws(t).trim();
-  return s ? "«" + (largo(s) > k ? corte(s, k).trimEnd() + "…" : s) + "»" : "";
+  return s ? "“" + (largo(s) > k ? corte(s, k).trimEnd() + "…" : s) + "”" : "";
 }
 /** Counter.most_common(): por cantidad, empates en orden de aparición. */
 export function masComunes<T>(xs: T[]): [T, number][] {
@@ -58,4 +58,9 @@ export function corte(s: string | null | undefined, k: number): string {
 }
 export function largo(s: string | null | undefined): number {
   return Array.from(s ?? "").length;
+}
+
+/** "1 video" / "3 videos": English count with the right noun form. */
+export function pl(k: number, uno: string, varios = uno + "s"): string {
+  return `${k} ${k === 1 ? uno : varios}`;
 }

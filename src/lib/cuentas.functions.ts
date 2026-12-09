@@ -32,7 +32,7 @@ function token() {
 
 async function treg(tool: string, params: Record<string, string>): Promise<Respuesta | null> {
   const t = token();
-  if (!t) throw new Error("Falta configurar el secreto TREG.");
+  if (!t) throw new Error("The TREG secret isn't configured.");
   const qs = new URLSearchParams(params).toString();
   const r = await fetch(`https://treg.to/call/${tool}?${qs}`, {
     headers: { "X-Treg-Token": t, "X-Treg-Route-Max-Cost": "0.01" },
@@ -104,10 +104,10 @@ export const buscarCuentas = createServerFn({ method: "POST" })
       return {
         candidates: [],
         redes: vacio,
-        error: "Escribe el nombre de la marca (2 a 80 caracteres).",
+        error: "Enter the brand name (2 to 80 characters).",
       };
     if (!token())
-      return { candidates: [], redes: vacio, error: "Falta configurar el secreto TREG." };
+      return { candidates: [], redes: vacio, error: "The TREG secret isn't configured." };
 
     // La web y la búsqueda por nombre van en paralelo.
     const [redes, busqueda] = await Promise.all([
@@ -116,7 +116,7 @@ export const buscarCuentas = createServerFn({ method: "POST" })
     ]);
     const web = redes.facebook ? await paginaDesdeFacebook(redes.facebook, redes.instagram) : null;
     if (!busqueda && !web)
-      return { candidates: [], redes, error: "La búsqueda falló. Intenta de nuevo." };
+      return { candidates: [], redes, error: "The search failed. Please try again." };
 
     const results: Resultado[] = busqueda?.searchResults ?? [];
     const lista = results.map((p) => ({
@@ -147,11 +147,11 @@ export const resolverPagina = createServerFn({ method: "POST" })
     if (!url)
       return {
         candidate: null,
-        error: "Pega el enlace de la página de Facebook (ej. facebook.com/marca).",
+        error: "Paste the Facebook page link (e.g. facebook.com/brand).",
       };
-    if (!token()) return { candidate: null, error: "Falta configurar el secreto TREG." };
+    if (!token()) return { candidate: null, error: "The TREG secret isn't configured." };
     const c = await paginaDesdeFacebook(url, null);
     return c
       ? { candidate: { ...c, origen: "busqueda", coincide: false } }
-      : { candidate: null, error: "No encontré esa página o no tiene biblioteca de anuncios." };
+      : { candidate: null, error: "Couldn't find that page, or it has no ad library." };
   });

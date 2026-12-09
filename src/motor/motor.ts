@@ -80,7 +80,7 @@ export class AlmacenStorage implements Almacen {
         upsert: true,
         contentType: "application/json",
       });
-    if (error) throw new Error(`No se pudo guardar ${n}: ${error.message}`);
+    if (error) throw new Error(`Couldn't save ${n}: ${error.message}`);
   }
   async listar(p: string) {
     const i = p.lastIndexOf("/");
@@ -303,7 +303,7 @@ export async function tick(db: SupabaseClient, token: string): Promise<string> {
         const { error } = await db.storage
           .from("informes")
           .upload(path, html, { upsert: true, contentType: "text/html; charset=utf-8" });
-        if (error) throw new Error(`No se pudo subir el informe: ${error.message}`);
+        if (error) throw new Error(`Couldn't upload the report: ${error.message}`);
         st.html_path = path;
         listo = true;
       } else if (fase === "pdf") {
@@ -345,7 +345,7 @@ export async function tick(db: SupabaseClient, token: string): Promise<string> {
         .update({
           status: "error",
           steps,
-          error: `El motor falló en el paso «${paso}»: ${msg}`,
+          error: `The engine failed at the “${paso}” step: ${msg}`,
           finished_at: new Date().toISOString(),
         })
         .eq("id", rep.id);

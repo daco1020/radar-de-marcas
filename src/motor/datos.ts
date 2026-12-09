@@ -177,7 +177,7 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
         }
       if (!s.tipo) {
         s.tipo = "no";
-        c.cfg.catalog_note = "sin catálogo público legible (la tienda no usa Shopify ni VTEX)";
+        c.cfg.catalog_note = "no readable public catalog (the store doesn't use Shopify or VTEX)";
         return true;
       }
       return false;
@@ -189,7 +189,7 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
       await c.A.escribir("raw/all.json", [...prev, ...ps]);
       s.page++;
       if (!d || ps.length < 250 || s.page > 11) {
-        c.cfg.catalog_note = "los productos disponibles del catálogo público (tienda Shopify)";
+        c.cfg.catalog_note = "the available products in the public catalog (Shopify store)";
         return true;
       }
       return false;
@@ -239,8 +239,8 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
     s.from += 50;
     if (!Array.isArray(d) || d.length < 50 || s.from >= 2500) {
       c.cfg.catalog_note =
-        `los ${prev.length.toLocaleString("es-CO").replace(/,/g, ".")} productos del catálogo público` +
-        (prev.length >= 2500 ? " (el tope de la consulta)" : "");
+        `the ${prev.length.toLocaleString("en-US")} products in the public catalog` +
+        (prev.length >= 2500 ? " (the query limit)" : "");
       return true;
     }
     return false;
@@ -325,7 +325,8 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
           season: "2026",
           channel: "Site & offers",
           move:
-            `La web abre con: «${title.slice(0, 90)}»` + (desc ? ` — ${desc.slice(0, 120)}` : ""),
+            `The website opens with: “${title.slice(0, 90)}”` +
+            (desc ? ` — ${desc.slice(0, 120)}` : ""),
           auto: true,
         });
     }

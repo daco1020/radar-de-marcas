@@ -14,8 +14,8 @@ import {
 } from "@/lib/periodo";
 
 /**
- * Selector de meses: un clic marca el primer mes y otro el último (hasta 3 meses de 2026).
- * Los meses que todavía no empiezan quedan deshabilitados.
+ * Month picker: one click sets the first month and another the last (up to 3 months of 2026).
+ * Months that haven't started yet are disabled.
  */
 export function MonthRangePicker({
   value,
@@ -66,14 +66,14 @@ export function MonthRangePicker({
   }
 
   const atajos = [
-    { t: "Último mes", p: ultimosMeses(1) },
-    { t: "Últimos 2 meses", p: ultimosMeses(2) },
-    { t: "Últimos 3 meses", p: ultimosMeses(3) },
+    { t: "Last month", p: ultimosMeses(1) },
+    { t: "Last 2 months", p: ultimosMeses(2) },
+    { t: "Last 3 months", p: ultimosMeses(3) },
   ].filter((x) => x.p);
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Atajos de periodo">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Period shortcuts">
         {atajos.map((x) => (
           <button
             key={x.t}
@@ -96,7 +96,7 @@ export function MonthRangePicker({
       <div
         className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12"
         role="group"
-        aria-label={`Meses de ${ANIO}`}
+        aria-label={`Months of ${ANIO}`}
         onMouseLeave={() => setHover(null)}
       >
         {MESES_CORTOS.map((corto, i) => {
@@ -112,7 +112,7 @@ export function MonthRangePicker({
               onClick={() => pulsar(m)}
               onMouseEnter={() => setHover(m)}
               aria-pressed={dentro}
-              aria-label={`${MESES[i]} ${ANIO}${futuro ? " (todavía no empieza)" : ""}`}
+              aria-label={`${MESES[i]} ${ANIO}${futuro ? " (hasn't started yet)" : ""}`}
               className={cn(
                 "h-11 rounded-[10px] border text-sm capitalize transition-[background-color,border-color,color,transform] duration-200 active:scale-[.97]",
                 futuro &&
@@ -133,26 +133,26 @@ export function MonthRangePicker({
       <div className="rounded-xl border bg-foreground/[.02] px-4 py-3 text-sm" aria-live="polite">
         {ancla != null ? (
           <span className="text-muted-foreground">
-            Ahora elige el último mes (máximo {MAX_MESES}), o deja solo{" "}
-            <b className="text-foreground capitalize">{MESES[ancla - 1]}</b>.
+            Now pick the last month (up to {MAX_MESES}), or keep just{" "}
+            <b className="text-foreground">{MESES[ancla - 1]}</b>.
           </span>
         ) : sel ? (
           <span>
             <b>{nombrePeriodo(value)}</b>
             <span className="text-muted-foreground">
               {" "}
-              · comparado con los mismos meses de {ANIO - 1}.
+              · compared with the same months of {ANIO - 1}.
             </span>
             {incluyeMesActual(value) && (
               <span className="text-progress">
                 {" "}
-                El mes en curso sale parcial: las semanas que no han terminado quedan marcadas.
+                The current month is partial: weeks that haven't ended yet are flagged.
               </span>
             )}
           </span>
         ) : (
           <span className="text-muted-foreground">
-            Elige de 1 a {MAX_MESES} meses de {ANIO}.
+            Pick 1 to {MAX_MESES} months of {ANIO}.
           </span>
         )}
       </div>

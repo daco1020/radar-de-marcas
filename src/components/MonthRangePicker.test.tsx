@@ -27,42 +27,42 @@ describe("MonthRangePicker", () => {
 
   it("elige un rango con dos clics", () => {
     render(<Harness />);
-    fireEvent.click(mes("marzo"));
+    fireEvent.click(mes("March"));
     expect(valor()).toBe("2026-03_2026-03");
-    fireEvent.click(mes("mayo"));
+    fireEvent.click(mes("May"));
     expect(valor()).toBe("2026-03_2026-05");
   });
 
   it("recorta a 3 meses y acepta el orden inverso", () => {
     render(<Harness />);
-    fireEvent.click(mes("enero"));
-    fireEvent.click(mes("junio"));
+    fireEvent.click(mes("January"));
+    fireEvent.click(mes("June"));
     expect(valor()).toBe("2026-01_2026-03");
-    fireEvent.click(mes("agosto"));
-    fireEvent.click(mes("julio"));
+    fireEvent.click(mes("August"));
+    fireEvent.click(mes("July"));
     expect(valor()).toBe("2026-07_2026-08");
   });
 
   it("no deja elegir meses que no han empezado", () => {
     render(<Harness />);
-    expect((mes("diciembre") as HTMLButtonElement).disabled).toBe(true);
-    expect((mes("noviembre") as HTMLButtonElement).disabled).toBe(false);
+    expect((mes("December") as HTMLButtonElement).disabled).toBe(true);
+    expect((mes("November") as HTMLButtonElement).disabled).toBe(false);
   });
 
   it("los atajos eligen los últimos meses completos, sin el mes en curso", () => {
     render(<Harness inicial="2026-03_2026-03" />);
-    fireEvent.click(screen.getByRole("button", { name: "Últimos 3 meses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Last 3 months" }));
     expect(valor()).toBe("2026-08_2026-10");
-    expect(screen.queryByText(/El mes en curso sale parcial/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Último mes" }));
+    expect(screen.queryByText(/The current month is partial/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Last month" }));
     expect(valor()).toBe("2026-10_2026-10");
   });
 
   it("avisa si se elige a mano el mes en curso", () => {
     render(<Harness inicial="2026-03_2026-03" />);
-    fireEvent.click(mes("octubre"));
-    fireEvent.click(mes("noviembre"));
+    fireEvent.click(mes("October"));
+    fireEvent.click(mes("November"));
     expect(valor()).toBe("2026-10_2026-11");
-    expect(screen.getByText(/El mes en curso sale parcial/)).toBeTruthy();
+    expect(screen.getByText(/The current month is partial/)).toBeTruthy();
   });
 });

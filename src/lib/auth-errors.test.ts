@@ -2,27 +2,25 @@ import { describe, expect, it } from "vitest";
 import { mensajeAuth } from "./auth-errors";
 
 describe("mensajeAuth", () => {
-  it("traduce la contraseña débil por código y por texto", () => {
-    expect(mensajeAuth({ code: "weak_password", message: "x" })).toMatch(/filtraciones públicas/);
+  it("explains a weak password by code and by text", () => {
+    expect(mensajeAuth({ code: "weak_password", message: "x" })).toMatch(/public leaks/);
     expect(
       mensajeAuth({
         message: "Password is known to be weak and easy to guess, please choose a different one.",
       }),
-    ).toMatch(/filtraciones públicas/);
+    ).toMatch(/public leaks/);
   });
 
-  it("conserva el largo mínimo", () => {
+  it("keeps the minimum length", () => {
     expect(mensajeAuth({ message: "Password should be at least 8 characters." })).toBe(
-      "La contraseña debe tener al menos 8 caracteres.",
+      "Your password must be at least 8 characters long.",
     );
   });
 
-  it("nunca devuelve el texto en inglés", () => {
+  it("never returns the raw Supabase text", () => {
     expect(mensajeAuth({ message: "Something unexpected" })).toBe(
-      "No se pudo completar. Intenta de nuevo.",
+      "That didn't work. Please try again.",
     );
-    expect(mensajeAuth(null, "Correo o contraseña incorrectos.")).toBe(
-      "Correo o contraseña incorrectos.",
-    );
+    expect(mensajeAuth(null, "Wrong email or password.")).toBe("Wrong email or password.");
   });
 });

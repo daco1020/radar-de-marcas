@@ -25,8 +25,8 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 const NAV = [
-  { to: "/panel", t: "Informes" },
-  { to: "/creditos", t: "Créditos" },
+  { to: "/panel", t: "Reports" },
+  { to: "/credits", t: "Credits" },
 ] as const;
 
 function Layout() {
@@ -72,13 +72,13 @@ function Layout() {
       >
         <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-5">
           <div className="flex items-center gap-8">
-            <Link to="/panel" aria-label="REA Marketing, tus informes">
+            <Link to="/panel" aria-label="REA Marketing, your reports">
               <Logo />
             </Link>
-            <nav className="hidden items-center gap-1 sm:flex" aria-label="Secciones">
+            <nav className="hidden items-center gap-1 sm:flex" aria-label="Sections">
               {NAV.map((x) => {
                 const on =
-                  ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/informe"));
+                  ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/report"));
                 return (
                   <Link
                     key={x.to}
@@ -100,7 +100,7 @@ function Layout() {
           <div className="flex items-center gap-2 text-sm">
             {c && (
               <Link
-                to="/creditos"
+                to="/credits"
                 className={cn(
                   "inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[13px] transition-colors",
                   !c.ilimitado && n === 0
@@ -110,10 +110,10 @@ function Layout() {
               >
                 <span className="size-1.5 rounded-full bg-primary" aria-hidden />
                 {c.ilimitado
-                  ? "Sin límite"
+                  ? "Unlimited"
                   : n === 0
-                    ? "Comprar créditos"
-                    : `${n} ${n === 1 ? "informe disponible" : "informes disponibles"}`}
+                    ? "Buy credits"
+                    : `${n} ${n === 1 ? "report available" : "reports available"}`}
               </Link>
             )}
             <span className="hidden max-w-[200px] truncate px-2 text-muted-foreground lg:inline">
@@ -122,8 +122,8 @@ function Layout() {
             <button
               onClick={salir}
               className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[.06] hover:text-foreground"
-              aria-label="Cerrar sesión"
-              title="Cerrar sesión"
+              aria-label="Log out"
+              title="Log out"
             >
               <LogOut className="size-4" aria-hidden />
             </button>
@@ -131,10 +131,10 @@ function Layout() {
         </div>
         <nav
           className="mx-auto flex max-w-[1160px] gap-1 px-5 pb-2 sm:hidden"
-          aria-label="Secciones"
+          aria-label="Sections"
         >
           {NAV.map((x) => {
-            const on = ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/informe"));
+            const on = ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/report"));
             return (
               <Link
                 key={x.to}

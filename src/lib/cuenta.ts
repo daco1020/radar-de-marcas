@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { NOMBRE_PAQUETE } from "@/lib/paquetes";
 
 // Las tablas de créditos aún no están en los tipos generados por Lovable.
 export const db = supabase as unknown as SupabaseClient;
@@ -72,6 +73,7 @@ export function usePaquetes() {
       if (error) throw error;
       return ((data ?? []) as Paquete[]).map((p) => ({
         ...p,
+        nombre: NOMBRE_PAQUETE[p.id] ?? p.nombre,
         informes: Number(p.informes),
         precio_usd: Number(p.precio_usd),
       }));
@@ -87,20 +89,20 @@ export function disponibles(c: Cuenta): number {
 
 /** Qué gasta el próximo informe. */
 export function usoSiguiente(c: Cuenta): string {
-  if (c.ilimitado) return "Tu cuenta no tiene límite de informes.";
-  if (c.gratis) return "Este informe usa tu informe gratis.";
+  if (c.ilimitado) return "Your account has unlimited reports.";
+  if (c.gratis) return "This report uses your free report.";
   if (c.saldo > 0)
-    return `Este informe usa 1 crédito. Te ${c.saldo === 1 ? "queda" : "quedan"} ${c.saldo}.`;
-  return "Ya usaste tu informe gratis. Compra créditos para pedir el siguiente.";
+    return `This report uses 1 credit. You have ${c.saldo} ${c.saldo === 1 ? "credit" : "credits"}.`;
+  return "You've used your free report. Buy credits to order the next one.";
 }
 
 /** Texto corto del estado de la cuenta para el panel y el encabezado. */
 export function textoCuenta(c: Cuenta | undefined): string {
   if (!c) return "";
-  if (c.ilimitado) return "Informes sin límite";
+  if (c.ilimitado) return "Unlimited reports";
   if (c.mensualActivo)
-    return `${c.saldo === 1 ? "1 crédito" : `${c.saldo} créditos`} · plan mensual activo`;
+    return `${c.saldo === 1 ? "1 credit" : `${c.saldo} credits`} · monthly plan active`;
   if (c.gratis)
-    return c.saldo > 0 ? `1 informe gratis + ${c.saldo} créditos` : "1 informe gratis disponible";
-  return c.saldo === 1 ? "1 crédito" : `${c.saldo} créditos`;
+    return c.saldo > 0 ? `1 free report + ${c.saldo} credits` : "1 free report available";
+  return c.saldo === 1 ? "1 credit" : `${c.saldo} credits`;
 }

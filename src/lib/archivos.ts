@@ -6,7 +6,7 @@ import { toast } from "sonner";
 // El informe es autocontenido: las imágenes van embebidas en base64.
 export async function abrirArchivo(path: string | null) {
   if (!path) {
-    toast.error("El archivo todavía no está disponible.");
+    toast.error("The file isn't available yet.");
     return;
   }
   const w = window.open("", "_blank");
@@ -19,7 +19,7 @@ export async function abrirArchivo(path: string | null) {
     const { data, error } = await supabase.storage.from("informes").download(path);
     if (error || !data) {
       w?.close();
-      toast.error("No se pudo abrir el informe.");
+      toast.error("Couldn't open the report.");
       return;
     }
     const url = URL.createObjectURL(
@@ -33,7 +33,7 @@ export async function abrirArchivo(path: string | null) {
   const { data, error } = await supabase.storage.from("informes").createSignedUrl(path, 3600);
   if (error || !data) {
     w?.close();
-    toast.error("No se pudo abrir el archivo.");
+    toast.error("Couldn't open the file.");
     return;
   }
   go(data.signedUrl);
@@ -46,14 +46,14 @@ export async function abrirArchivo(path: string | null) {
 export async function abrirPdf(pdfPath: string | null, htmlPath: string | null) {
   if (pdfPath) return abrirArchivo(pdfPath);
   if (!htmlPath) {
-    toast.error("El informe todavía no está disponible.");
+    toast.error("The report isn't available yet.");
     return;
   }
   const w = window.open("", "_blank");
   const { data, error } = await supabase.storage.from("informes").download(htmlPath);
   if (error || !data) {
     w?.close();
-    toast.error("No se pudo abrir el informe.");
+    toast.error("Couldn't open the report.");
     return;
   }
   const html = await data.text();
@@ -63,5 +63,5 @@ export async function abrirPdf(pdfPath: string | null, htmlPath: string | null) 
   if (w) w.location.href = url;
   else window.location.href = url;
   setTimeout(() => URL.revokeObjectURL(url), 120_000);
-  toast.message("En el cuadro de imprimir, elige «Guardar como PDF».");
+  toast.message("In the print dialog, choose “Save as PDF”.");
 }

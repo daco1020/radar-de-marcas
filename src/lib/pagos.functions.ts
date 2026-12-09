@@ -3,6 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { consultarVenta, firmaIntegridad, montoCoincide } from "@/lib/bold";
+import { NOMBRE_PAQUETE } from "@/lib/paquetes";
 
 // Compra de créditos con Bold. Las llaves viven solo en el servidor (secretos BOLD_IDENTITY_KEY y BOLD_SECRET_KEY).
 const MONEDA = "USD";
@@ -36,7 +37,7 @@ export const crearOrden = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<{ checkout?: Checkout; error?: string }> => {
     const { identidad, secreta } = llaves();
     if (!identidad || secreta == null)
-      return { error: "Los pagos todavía no están configurados. Escríbenos para activarlos." };
+      return { error: "Payments aren't set up yet. Contact us to turn them on." };
     const db = await admin();
     const { data: p } = await db
       .from("paquetes")
@@ -44,7 +45,7 @@ export const crearOrden = createServerFn({ method: "POST" })
       .eq("id", data.paquete)
       .eq("activo", true)
       .maybeSingle();
-    if (!p) return { error: "Ese paquete no existe." };
+    if (!p) return { error: "That pack doesn't exist." };
     const orderId =
       `REA-${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`.toUpperCase();
     const { error } = await db.from("pagos").insert({
@@ -55,7 +56,7 @@ export const crearOrden = createServerFn({ method: "POST" })
       moneda: MONEDA,
       informes: p.informes,
     });
-    if (error) return { error: "No se pudo crear la orden. Intenta de nuevo." };
+    if (error) return { error: "Couldn't create the order. Please try again." };
     const origen = new URL(getRequest().url).origin;
     return {
       checkout: {
@@ -64,8 +65,8 @@ export const crearOrden = createServerFn({ method: "POST" })
         currency: MONEDA,
         apiKey: identidad,
         integritySignature: await firmaIntegridad(orderId, p.precio_usd, MONEDA, secreta),
-        description: `REA Marketing · ${p.nombre}`,
-        redirectionUrl: `${origen}/creditos`,
+        description: `REA Marketing · ${NOMBRE_PAQUETE[p.id] ?? p.nombre}`,
+        redirectionUrl: `${origen}/credits`,
       },
     };
   });

@@ -11,12 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ConfirmarRouteImport } from './routes/confirmar'
+import { Route as CreditosRouteImport } from './routes/creditos'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegistroRouteImport } from './routes/registro'
-import { Route as AuthenticatedConfirmarRouteImport } from './routes/_authenticated/confirmar'
-import { Route as AuthenticatedCreditosRouteImport } from './routes/_authenticated/creditos'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as AuthenticatedConfirmRouteImport } from './routes/_authenticated/confirm'
+import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
 import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
-import { Route as AuthenticatedInformeIdRouteImport } from './routes/_authenticated/informe/$id'
+import { Route as InformeIdRouteImport } from './routes/informe/$id'
+import { Route as AuthenticatedReportIdRouteImport } from './routes/_authenticated/report/$id'
 import { Route as ApiPublicBoldWebhookRouteImport } from './routes/api/public/bold-webhook'
 import { Route as ApiPublicMotorRouteImport } from './routes/api/public/motor'
 import { Route as ApiPublicWorkerApiRouteImport } from './routes/api/public/worker-api'
@@ -30,6 +34,16 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfirmarRoute = ConfirmarRouteImport.update({
+  id: '/confirmar',
+  path: '/confirmar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreditosRoute = CreditosRouteImport.update({
+  id: '/creditos',
+  path: '/creditos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -40,14 +54,19 @@ const RegistroRoute = RegistroRouteImport.update({
   path: '/registro',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedConfirmarRoute = AuthenticatedConfirmarRouteImport.update({
-  id: '/confirmar',
-  path: '/confirmar',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedConfirmRoute = AuthenticatedConfirmRouteImport.update({
+  id: '/confirm',
+  path: '/confirm',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedCreditosRoute = AuthenticatedCreditosRouteImport.update({
-  id: '/creditos',
-  path: '/creditos',
+const AuthenticatedCreditsRoute = AuthenticatedCreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
@@ -55,9 +74,14 @@ const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
   path: '/panel',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedInformeIdRoute = AuthenticatedInformeIdRouteImport.update({
+const InformeIdRoute = InformeIdRouteImport.update({
   id: '/informe/$id',
   path: '/informe/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedReportIdRoute = AuthenticatedReportIdRouteImport.update({
+  id: '/report/$id',
+  path: '/report/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiPublicBoldWebhookRoute = ApiPublicBoldWebhookRouteImport.update({
@@ -78,24 +102,32 @@ const ApiPublicWorkerApiRoute = ApiPublicWorkerApiRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confirmar': typeof ConfirmarRoute
+  '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
-  '/confirmar': typeof AuthenticatedConfirmarRoute
-  '/creditos': typeof AuthenticatedCreditosRoute
+  '/signup': typeof SignupRoute
+  '/confirm': typeof AuthenticatedConfirmRoute
+  '/credits': typeof AuthenticatedCreditsRoute
   '/panel': typeof AuthenticatedPanelRoute
-  '/informe/$id': typeof AuthenticatedInformeIdRoute
+  '/informe/$id': typeof InformeIdRoute
+  '/report/$id': typeof AuthenticatedReportIdRoute
   '/api/public/bold-webhook': typeof ApiPublicBoldWebhookRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
   '/api/public/worker-api': typeof ApiPublicWorkerApiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confirmar': typeof ConfirmarRoute
+  '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
-  '/confirmar': typeof AuthenticatedConfirmarRoute
-  '/creditos': typeof AuthenticatedCreditosRoute
+  '/signup': typeof SignupRoute
+  '/confirm': typeof AuthenticatedConfirmRoute
+  '/credits': typeof AuthenticatedCreditsRoute
   '/panel': typeof AuthenticatedPanelRoute
-  '/informe/$id': typeof AuthenticatedInformeIdRoute
+  '/informe/$id': typeof InformeIdRoute
+  '/report/$id': typeof AuthenticatedReportIdRoute
   '/api/public/bold-webhook': typeof ApiPublicBoldWebhookRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
   '/api/public/worker-api': typeof ApiPublicWorkerApiRoute
@@ -104,12 +136,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/confirmar': typeof ConfirmarRoute
+  '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
-  '/_authenticated/confirmar': typeof AuthenticatedConfirmarRoute
-  '/_authenticated/creditos': typeof AuthenticatedCreditosRoute
+  '/signup': typeof SignupRoute
+  '/_authenticated/confirm': typeof AuthenticatedConfirmRoute
+  '/_authenticated/credits': typeof AuthenticatedCreditsRoute
   '/_authenticated/panel': typeof AuthenticatedPanelRoute
-  '/_authenticated/informe/$id': typeof AuthenticatedInformeIdRoute
+  '/informe/$id': typeof InformeIdRoute
+  '/_authenticated/report/$id': typeof AuthenticatedReportIdRoute
   '/api/public/bold-webhook': typeof ApiPublicBoldWebhookRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
   '/api/public/worker-api': typeof ApiPublicWorkerApiRoute
@@ -118,24 +154,32 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/login'
-    | '/registro'
     | '/confirmar'
     | '/creditos'
+    | '/login'
+    | '/registro'
+    | '/signup'
+    | '/confirm'
+    | '/credits'
     | '/panel'
     | '/informe/$id'
+    | '/report/$id'
     | '/api/public/bold-webhook'
     | '/api/public/motor'
     | '/api/public/worker-api'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/login'
-    | '/registro'
     | '/confirmar'
     | '/creditos'
+    | '/login'
+    | '/registro'
+    | '/signup'
+    | '/confirm'
+    | '/credits'
     | '/panel'
     | '/informe/$id'
+    | '/report/$id'
     | '/api/public/bold-webhook'
     | '/api/public/motor'
     | '/api/public/worker-api'
@@ -143,12 +187,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/confirmar'
+    | '/creditos'
     | '/login'
     | '/registro'
-    | '/_authenticated/confirmar'
-    | '/_authenticated/creditos'
+    | '/signup'
+    | '/_authenticated/confirm'
+    | '/_authenticated/credits'
     | '/_authenticated/panel'
-    | '/_authenticated/informe/$id'
+    | '/informe/$id'
+    | '/_authenticated/report/$id'
     | '/api/public/bold-webhook'
     | '/api/public/motor'
     | '/api/public/worker-api'
@@ -157,8 +205,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ConfirmarRoute: typeof ConfirmarRoute
+  CreditosRoute: typeof CreditosRoute
   LoginRoute: typeof LoginRoute
   RegistroRoute: typeof RegistroRoute
+  SignupRoute: typeof SignupRoute
+  InformeIdRoute: typeof InformeIdRoute
   ApiPublicBoldWebhookRoute: typeof ApiPublicBoldWebhookRoute
   ApiPublicMotorRoute: typeof ApiPublicMotorRoute
   ApiPublicWorkerApiRoute: typeof ApiPublicWorkerApiRoute
@@ -180,6 +232,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/confirmar': {
+      id: '/confirmar'
+      path: '/confirmar'
+      fullPath: '/confirmar'
+      preLoaderRoute: typeof ConfirmarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creditos': {
+      id: '/creditos'
+      path: '/creditos'
+      fullPath: '/creditos'
+      preLoaderRoute: typeof CreditosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -194,18 +260,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegistroRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/confirmar': {
-      id: '/_authenticated/confirmar'
-      path: '/confirmar'
-      fullPath: '/confirmar'
-      preLoaderRoute: typeof AuthenticatedConfirmarRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/confirm': {
+      id: '/_authenticated/confirm'
+      path: '/confirm'
+      fullPath: '/confirm'
+      preLoaderRoute: typeof AuthenticatedConfirmRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/creditos': {
-      id: '/_authenticated/creditos'
-      path: '/creditos'
-      fullPath: '/creditos'
-      preLoaderRoute: typeof AuthenticatedCreditosRouteImport
+    '/_authenticated/credits': {
+      id: '/_authenticated/credits'
+      path: '/credits'
+      fullPath: '/credits'
+      preLoaderRoute: typeof AuthenticatedCreditsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/panel': {
@@ -215,11 +288,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPanelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/informe/$id': {
-      id: '/_authenticated/informe/$id'
+    '/informe/$id': {
+      id: '/informe/$id'
       path: '/informe/$id'
       fullPath: '/informe/$id'
-      preLoaderRoute: typeof AuthenticatedInformeIdRouteImport
+      preLoaderRoute: typeof InformeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/report/$id': {
+      id: '/_authenticated/report/$id'
+      path: '/report/$id'
+      fullPath: '/report/$id'
+      preLoaderRoute: typeof AuthenticatedReportIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/bold-webhook': {
@@ -247,17 +327,17 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedConfirmarRoute: typeof AuthenticatedConfirmarRoute
-  AuthenticatedCreditosRoute: typeof AuthenticatedCreditosRoute
+  AuthenticatedConfirmRoute: typeof AuthenticatedConfirmRoute
+  AuthenticatedCreditsRoute: typeof AuthenticatedCreditsRoute
   AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
-  AuthenticatedInformeIdRoute: typeof AuthenticatedInformeIdRoute
+  AuthenticatedReportIdRoute: typeof AuthenticatedReportIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedConfirmarRoute: AuthenticatedConfirmarRoute,
-  AuthenticatedCreditosRoute: AuthenticatedCreditosRoute,
+  AuthenticatedConfirmRoute: AuthenticatedConfirmRoute,
+  AuthenticatedCreditsRoute: AuthenticatedCreditsRoute,
   AuthenticatedPanelRoute: AuthenticatedPanelRoute,
-  AuthenticatedInformeIdRoute: AuthenticatedInformeIdRoute,
+  AuthenticatedReportIdRoute: AuthenticatedReportIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -266,8 +346,12 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ConfirmarRoute: ConfirmarRoute,
+  CreditosRoute: CreditosRoute,
   LoginRoute: LoginRoute,
   RegistroRoute: RegistroRoute,
+  SignupRoute: SignupRoute,
+  InformeIdRoute: InformeIdRoute,
   ApiPublicBoldWebhookRoute: ApiPublicBoldWebhookRoute,
   ApiPublicMotorRoute: ApiPublicMotorRoute,
   ApiPublicWorkerApiRoute: ApiPublicWorkerApiRoute,

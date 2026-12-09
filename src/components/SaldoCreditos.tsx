@@ -8,21 +8,21 @@ export function SaldoCreditos({ c }: { c: Cuenta }) {
   const n = disponibles(c);
   const vacio = !c.ilimitado && n === 0;
   const detalle = c.ilimitado
-    ? "Sin límite"
+    ? "Unlimited"
     : c.gratis
       ? c.saldo > 0
-        ? `1 gratis + ${c.saldo} ${c.saldo === 1 ? "crédito" : "créditos"}`
-        : "Tu informe gratis"
+        ? `1 free + ${c.saldo} ${c.saldo === 1 ? "credit" : "credits"}`
+        : "Your free report"
       : n === 0
-        ? "Sin créditos"
+        ? "No credits"
         : n === 1
-          ? "1 crédito"
-          : `${n} créditos`;
+          ? "1 credit"
+          : `${n} credits`;
   const Icono = c.ilimitado ? SinLimite : c.gratis ? Sparkles : Coins;
   return (
     <Link
-      to="/creditos"
-      aria-label={`Disponibles: ${textoCuenta(c) || detalle}. Ver créditos`}
+      to="/credits"
+      aria-label={`Available: ${textoCuenta(c) || detalle}. See credits`}
       className={cn(
         "group flex min-w-[188px] items-center gap-3 rounded-2xl border px-4 py-3 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-px",
         vacio
@@ -41,14 +41,14 @@ export function SaldoCreditos({ c }: { c: Cuenta }) {
       </span>
       <span className="min-w-0 text-left">
         <span className={cn("eyebrow block", vacio && "text-primary-foreground/80")}>
-          Disponibles
+          Available
         </span>
         <span className="flex items-baseline gap-1.5">
           {!c.ilimitado && (
             <span className="font-display text-2xl font-semibold tabular-nums">{n}</span>
           )}
           <span className={cn("text-sm", c.ilimitado && "font-display text-lg font-semibold")}>
-            {c.ilimitado ? detalle : n === 1 ? "informe" : "informes"}
+            {c.ilimitado ? detalle : n === 1 ? "report" : "reports"}
           </span>
         </span>
         <span
@@ -59,7 +59,7 @@ export function SaldoCreditos({ c }: { c: Cuenta }) {
               : "text-muted-foreground transition-colors group-hover:text-primary",
           )}
         >
-          {vacio ? "Comprar créditos →" : c.ilimitado ? "Ver paquetes" : `${detalle} · Comprar más`}
+          {vacio ? "Buy credits →" : c.ilimitado ? "See packs" : `${detalle} · Buy more`}
         </span>
       </span>
     </Link>

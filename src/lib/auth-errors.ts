@@ -1,24 +1,23 @@
-// Traduce los errores de Supabase Auth al español de Colombia, con una indicación de qué hacer.
+// Turns Supabase Auth errors into plain English, with a hint about what to do next.
 type AuthErrorLike =
   { code?: string | null | undefined; message?: string | null | undefined } | null | undefined;
 
 const POR_CODIGO: Record<string, string> = {
   weak_password:
-    "Esa contraseña aparece en filtraciones públicas o es muy fácil de adivinar. Usa una distinta: por ejemplo, tres o cuatro palabras que no tengan relación entre sí, con algún número.",
-  user_already_exists: "Ya existe una cuenta con ese correo. Inicia sesión.",
-  email_exists: "Ya existe una cuenta con ese correo. Inicia sesión.",
-  email_address_invalid: "Ese correo no es válido. Revísalo e intenta de nuevo.",
-  invalid_credentials: "Correo o contraseña incorrectos.",
-  email_not_confirmed: "Primero confirma tu correo con el enlace que te enviamos.",
-  over_email_send_rate_limit:
-    "Se enviaron demasiados correos. Espera unos minutos e intenta de nuevo.",
-  over_request_rate_limit: "Demasiados intentos seguidos. Espera unos minutos e intenta de nuevo.",
-  signup_disabled: "El registro está cerrado por ahora.",
+    "That password shows up in public leaks or is too easy to guess. Pick a different one: for example, three or four unrelated words with a number.",
+  user_already_exists: "An account with that email already exists. Log in instead.",
+  email_exists: "An account with that email already exists. Log in instead.",
+  email_address_invalid: "That email isn't valid. Check it and try again.",
+  invalid_credentials: "Wrong email or password.",
+  email_not_confirmed: "Confirm your email first, using the link we sent you.",
+  over_email_send_rate_limit: "Too many emails were sent. Wait a few minutes and try again.",
+  over_request_rate_limit: "Too many attempts in a row. Wait a few minutes and try again.",
+  signup_disabled: "Sign-ups are closed for now.",
 };
 
 const POR_TEXTO: [RegExp, string][] = [
   [/weak|easy to guess|pwned|leaked/i, POR_CODIGO["weak_password"]!],
-  [/at least (\d+) characters/i, "La contraseña debe tener al menos $1 caracteres."],
+  [/at least (\d+) characters/i, "Your password must be at least $1 characters long."],
   [/already registered|already exists/i, POR_CODIGO["user_already_exists"]!],
   [/invalid login credentials/i, POR_CODIGO["invalid_credentials"]!],
   [/email not confirmed/i, POR_CODIGO["email_not_confirmed"]!],
@@ -28,14 +27,14 @@ const POR_TEXTO: [RegExp, string][] = [
 
 export function mensajeAuth(
   error: AuthErrorLike,
-  porDefecto = "No se pudo completar. Intenta de nuevo.",
+  porDefecto = "That didn't work. Please try again.",
 ): string {
   if (!error) return porDefecto;
   if (error.code && POR_CODIGO[error.code]) return POR_CODIGO[error.code]!;
   const texto = error.message ?? "";
-  for (const [re, es] of POR_TEXTO) {
+  for (const [re, msg] of POR_TEXTO) {
     const m = texto.match(re);
-    if (m) return es.replace("$1", m[1] ?? "");
+    if (m) return msg.replace("$1", m[1] ?? "");
   }
   return porDefecto;
 }

@@ -1,15 +1,12 @@
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const PASOS = ["Marca y meses", "Página de Meta", "Informe"] as const;
+const PASOS = ["Brand and months", "Meta page", "Report"] as const;
 
 /** Los 3 pasos para pedir un informe, con el riel de la landing. `actual` va de 1 a 3. */
 export function Pasos({ actual, className }: { actual: 1 | 2 | 3; className?: string }) {
   return (
-    <ol
-      className={cn("flex items-center gap-2 text-[13px]", className)}
-      aria-label="Pasos del informe"
-    >
+    <ol className={cn("flex items-center gap-2 text-[13px]", className)} aria-label="Report steps">
       {PASOS.map((t, i) => {
         const n = i + 1;
         const hecho = n < actual;

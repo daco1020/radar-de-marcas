@@ -1,12 +1,12 @@
-// Los 9 pasos del motor, en orden, con su etiqueta en español.
+// The engine's 9 steps, in order, with their labels.
 export const PASOS: [string, string][] = [
-  ["ads", "Anuncios, TikTok e Instagram"],
-  ["catalog", "Catálogo de la tienda"],
-  ["search", "Búsquedas en Google"],
-  ["site", "Página de inicio"],
-  ["compute", "Cálculo semana a semana"],
-  ["images", "Imágenes"],
-  ["narrative", "Hallazgos y veredicto"],
-  ["report", "Informe HTML"],
+  ["ads", "Ads, TikTok and Instagram"],
+  ["catalog", "Store catalog"],
+  ["search", "Google searches"],
+  ["site", "Homepage"],
+  ["compute", "Week-by-week numbers"],
+  ["images", "Images"],
+  ["narrative", "Findings and verdict"],
+  ["report", "HTML report"],
   ["pdf", "PDF"],
 ];

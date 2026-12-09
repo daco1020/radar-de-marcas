@@ -342,7 +342,7 @@ export async function calcular(
         "Social media collabs",
         1,
         views,
-        `IG con @${coauth.length ? coauth[0] : "creador"}: ${c1}`,
+        `IG with @${coauth.length ? coauth[0] : "creator"}: ${c1}`,
         [750, 1500, 2500],
         "Paid collab posts",
       );
@@ -412,7 +412,7 @@ export async function calcular(
         date: d,
         season: "2026",
         channel: "Paid ads",
-        move: `${n} anuncios nuevos en Meta en un día (mensaje principal: ${({ holiday: "temporada", offer: "oferta", launch: "lanzamiento", brand: "marca" } as any)[ks]})`,
+        move: `${n} new Meta ads in one day (main message: ${({ holiday: "seasonal", offer: "offer", launch: "launch", brand: "brand" } as any)[ks]})`,
       });
     }
   }
@@ -423,7 +423,7 @@ export async function calcular(
         date: first.date,
         season: y,
         channel: "Owned social",
-        move: `Primera publicación de temporada en Instagram: «${corte(first.caption, 90)}»`,
+        move: `First seasonal Instagram post: “${corte(first.caption, 90)}”`,
       });
   }
   moves.push(...(((await A.leer("data/moves_extra.json")) ?? []) as any[]));
