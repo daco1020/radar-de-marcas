@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { consultarVenta, firmaIntegridad } from "@/lib/bold";
+import { consultarVenta, firmaIntegridad, montoCoincide } from "@/lib/bold";
 
 // Compra de créditos con Bold. Las llaves viven solo en el servidor (secretos BOLD_IDENTITY_KEY y BOLD_SECRET_KEY).
 const MONEDA = "USD";
@@ -95,7 +95,7 @@ export const confirmarPago = createServerFn({ method: "POST" })
       if (!identidad) return { estado: "pendiente" };
       const venta = await consultarVenta(pago.order_id, identidad).catch(() => null);
       const st = venta?.payment_status;
-      if (st === "APPROVED" && Number(venta?.total) === pago.monto) {
+      if (st === "APPROVED" && montoCoincide(Number(venta?.total), pago.monto, pago.moneda)) {
         await db.rpc("acreditar_pago", {
           p_order: pago.order_id,
           p_payment: venta?.transaction_id ?? null,

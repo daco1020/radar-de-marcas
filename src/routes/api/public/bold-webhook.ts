@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { firmaWebhook, igualSeguro } from "@/lib/bold";
+import { firmaWebhook, igualSeguro, montoCoincide } from "@/lib/bold";
 
 // Webhook de Bold: confirma pagos aunque el usuario cierre la página antes de volver.
 // Se registra en panel.bold.co → Integraciones → Webhooks con la URL <app>/api/public/bold-webhook.
@@ -46,10 +46,7 @@ export const Route = createFileRoute("/api/public/bold-webhook")({
           .maybeSingle();
         if (!pago) return json({ ok: true, ignorado: "orden desconocida" });
         if (ev.type === "SALE_APPROVED") {
-          if (
-            Number(ev.data?.amount?.total) !== pago.monto ||
-            (ev.data?.amount?.currency && ev.data.amount.currency !== pago.moneda)
-          )
+          if (!montoCoincide(Number(ev.data?.amount?.total), pago.monto, pago.moneda))
             return json({ ok: true, ignorado: "monto distinto" });
           await db.rpc("acreditar_pago", {
             p_order: orden,

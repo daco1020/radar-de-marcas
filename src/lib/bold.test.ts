@@ -1,6 +1,6 @@
 import { createHash, createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { firmaIntegridad, firmaWebhook, igualSeguro } from "./bold";
+import { firmaIntegridad, firmaWebhook, igualSeguro, montoCoincide } from "./bold";
 
 describe("Bold", () => {
   it("firma de integridad = SHA-256 de {orden}{monto}{moneda}{secreto} (ejemplo de la documentación)", async () => {
@@ -35,4 +35,16 @@ describe("Bold", () => {
     expect(igualSeguro("abc", "abd")).toBe(false);
     expect(igualSeguro("", "")).toBe(false);
   });
+});
+
+describe("montoCoincide", () => {
+  it("acepta el monto exacto en dólares", () => expect(montoCoincide(199, 199, "USD")).toBe(true));
+  it("acepta el total convertido a pesos", () =>
+    expect(montoCoincide(694613, 199, "USD")).toBe(true));
+  it("rechaza un total que no corresponde", () => {
+    expect(montoCoincide(49, 199, "USD")).toBe(false);
+    expect(montoCoincide(171000, 199, "USD")).toBe(false);
+    expect(montoCoincide(Number.NaN, 199, "USD")).toBe(false);
+  });
+  it("en pesos exige el valor exacto", () => expect(montoCoincide(694613, 199, "COP")).toBe(false));
 });

@@ -74,3 +74,14 @@ export async function consultarVenta(
   if (!r.ok) return null;
   return (await r.json()) as { payment_status?: string; total?: number; transaction_id?: string };
 }
+
+/**
+ * ¿El total que reporta Bold corresponde a la orden? Bold liquida en pesos las ventas en USD (a la TRM del día),
+ * así que la consulta puede traer el valor en dólares o ya convertido a COP. Se acepta el valor exacto o un valor en
+ * pesos dentro de una TRM razonable (2.500 a 8.000 COP por dólar).
+ */
+export function montoCoincide(total: number, monto: number, moneda: string): boolean {
+  if (!Number.isFinite(total) || total <= 0) return false;
+  if (Math.abs(total - monto) < 0.01) return true;
+  return moneda === "USD" && total >= monto * 2500 && total <= monto * 8000;
+}
