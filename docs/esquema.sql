@@ -152,3 +152,6 @@ begin
   return p.informes;
 end; $function$;
 revoke execute on function public.acreditar_pago(text, text) from public, anon, authenticated;
+
+-- 9 dic 2026: plan mensual a 30 informes por USD 199.
+update public.paquetes set informes = 30, precio_usd = 199 where id = 'mensual';

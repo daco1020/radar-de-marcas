@@ -216,7 +216,7 @@ function Panel() {
               <p className="text-sm">
                 <b>Ya usaste tu informe gratis.</b>{" "}
                 <span className="text-muted-foreground">
-                  Sigue con un paquete de créditos o con el plan mensual, desde USD 6,90 por
+                  Sigue con un paquete de créditos o con el plan mensual, desde USD 6,63 por
                   informe.
                 </span>
               </p>

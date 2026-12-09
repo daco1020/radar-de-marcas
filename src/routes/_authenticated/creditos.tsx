@@ -84,9 +84,9 @@ const PERFIL: Record<string, { para: string; usos: string[] }> = {
     ],
   },
   mensual: {
-    para: "Para vigilar tu mercado todos los meses",
+    para: "Para equipos que analizan el mercado cada semana",
     usos: [
-      "10 informes nuevos cada mes que pagas",
+      "{n} informes nuevos cada mes que pagas",
       "Sin cobros automáticos: renuevas con un clic",
       "Si un mes no renuevas, no pasa nada: tus créditos siguen ahí",
     ],
@@ -169,8 +169,8 @@ function Creditos() {
         </h1>
         <p className="max-w-[620px] text-[16.5px] leading-relaxed text-muted-foreground">
           Tu primer informe es gratis. Desde el segundo, cada informe usa 1 crédito. Compra un
-          paquete una sola vez o activa el plan mensual para recibir 10 créditos cada mes. Los
-          créditos no vencen y, si un informe falla, el crédito vuelve a tu cuenta.
+          paquete una sola vez o activa el plan mensual para recibir créditos cada mes. Los créditos
+          no vencen y, si un informe falla, el crédito vuelve a tu cuenta.
         </p>
       </div>
 
@@ -278,7 +278,7 @@ function Creditos() {
                 {(perfil?.usos ?? []).map((u) => (
                   <li key={u} className="flex gap-2">
                     <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                    {u}
+                    {u.replace("{n}", String(p.informes))}
                   </li>
                 ))}
               </ul>
