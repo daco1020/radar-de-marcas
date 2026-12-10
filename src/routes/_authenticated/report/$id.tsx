@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, type CSSProperties } from "react";
 import { ArrowRight, Check, FileDown, Loader2, X } from "lucide-react";
 import { Pasos } from "@/components/Pasos";
+import { RedTrabajando } from "@/components/RedTrabajando";
 import { Tile } from "@/components/Tile";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -98,11 +99,11 @@ function Informe() {
 
   return (
     <div className="space-y-8">
-      <div className="rise space-y-4">
-        <Pasos actual={3} />
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="rise space-y-5 text-center">
+        <Pasos actual={3} className="justify-center" />
+        <div className="flex flex-col items-center gap-3">
           <div className="space-y-2">
-            <h1 className="text-[32px] leading-[1.08] font-semibold sm:text-[44px]">
+            <h1 className="text-[32px] leading-[1.08] font-semibold text-balance sm:text-[44px]">
               {listo
                 ? `${r.brand_name}'s report is ready`
                 : fallo
@@ -151,6 +152,7 @@ function Informe() {
 
       {!listo && (
         <Tile className="rise space-y-4 p-6 sm:p-8">
+          {!fallo && <RedTrabajando steps={steps} enCola={r.status === "queued"} />}
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-display text-5xl font-semibold tabular-nums">{pct}%</span>
             <span className="text-sm text-muted-foreground tabular-nums">

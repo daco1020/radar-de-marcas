@@ -177,6 +177,80 @@
   }
 }
 
+/* "Network at work" animation while a report is being built (RedTrabajando). */
+.red-trabajando .rt-ring,
+.red-trabajando .rt-ping,
+.red-trabajando .rt-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.red-trabajando .rt-ring {
+  animation: rt-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.red-trabajando .rt-ping {
+  animation: rt-ping 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.red-trabajando .rt-breathe {
+  animation: rt-breathe 2.4s ease-in-out infinite;
+}
+.red-trabajando .rt-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.red-trabajando .rt-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-progress);
+  animation: rt-dot 1.2s ease-in-out infinite;
+}
+.red-trabajando .rt-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.red-trabajando .rt-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes rt-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes rt-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes rt-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes rt-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
