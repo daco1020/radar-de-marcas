@@ -1,6 +1,16 @@
 // Turns Supabase Auth errors into plain English, with a hint about what to do next.
 type AuthErrorLike =
-  { code?: string | null | undefined; message?: string | null | undefined } | null | undefined;
+  | {
+      code?: string | null | undefined;
+      message?: string | null | undefined;
+      status?: number | null | undefined;
+      name?: string | null | undefined;
+    }
+  | null
+  | undefined;
+
+const NO_DISPONIBLE =
+  "We can't reach our servers right now. Wait a minute and try again; if it keeps happening, write to us.";
 
 const POR_CODIGO: Record<string, string> = {
   weak_password:
@@ -31,6 +41,12 @@ export function mensajeAuth(
 ): string {
   if (!error) return porDefecto;
   if (error.code && POR_CODIGO[error.code]) return POR_CODIGO[error.code]!;
+  if (
+    (error.status ?? 0) >= 500 ||
+    error.name === "AuthRetryableFetchError" ||
+    /failed to fetch|network|unexpected_failure|database error/i.test(error.message ?? "")
+  )
+    return NO_DISPONIBLE;
   const texto = error.message ?? "";
   for (const [re, msg] of POR_TEXTO) {
     const m = texto.match(re);

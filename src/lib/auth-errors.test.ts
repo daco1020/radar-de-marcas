@@ -23,4 +23,10 @@ describe("mensajeAuth", () => {
     );
     expect(mensajeAuth(null, "Wrong email or password.")).toBe("Wrong email or password.");
   });
+  it("says when the service can't be reached", () => {
+    expect(mensajeAuth({ status: 503, message: "Service Unavailable" })).toMatch(/can't reach/);
+    expect(mensajeAuth({ name: "AuthRetryableFetchError", message: "Failed to fetch" })).toMatch(
+      /can't reach/,
+    );
+  });
 });
