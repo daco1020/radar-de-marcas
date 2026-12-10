@@ -186,3 +186,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hide the "Edit with Lovable" badge that Lovable injects into the published site. */
+#lovable-badge,
+a:has(> #lovable-badge-text),
+#lovable-badge-text {
+  display: none !important;
+}
