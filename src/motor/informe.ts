@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Builds the HTML report (web and print versions). Ported from informes/scripts/build_generic_es.py, in English.
 import { CSS, IX_CSS, IX_JS, JS } from "./plantilla";
-import { corte, n, pct, pl, pyRound, xf } from "./formato";
+import { corte, n, pct, pl, precio, pyRound, usd, xf } from "./formato";
 import { MES3, difDias, min, suma, type Fecha } from "./fechas";
 import type { Ventana } from "./periodo";
 
@@ -38,13 +38,6 @@ const cap1 = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** Lowercase the first letter for mid-sentence use, keeping brand names (Meta, TikTok…) as they are. */
 const low1 = (s: string) =>
   /^(Meta|TikTok|Instagram|Google)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
-function usd(x: number): string {
-  const v = x * 4000;
-  if (v >= 1e9) return `COP ${n(Number((v / 1e6).toFixed(0)))} million`;
-  if (v >= 1e7) return `COP ${(v / 1e6).toFixed(0)} million`;
-  if (v >= 1e6) return `COP ${(v / 1e6).toFixed(1)} million`.replace(".0 million", " million");
-  return `COP ${n(pyRound(v / 1000) * 1000)}`;
-}
 const CH = [
   "Paid ads",
   "Social media collabs",
@@ -300,7 +293,7 @@ export function armarInforme(E: EntradaInforme): string {
           ? `${usd(sp[1]!)} (${usd(sp[0]!)}–${usd(sp[2]!)})`
           : !types.length
             ? "not estimated"
-            : "COP 0";
+            : "USD 0";
       const sxx = wk.search != null ? xf(wk.search) : wk.partial ? "not in yet" : "no data";
       const vt = ch === "Paid ads" ? "not public" : n(wk.views);
       const empty = it === "—" && wk.units[ch] === 0;
@@ -386,7 +379,7 @@ ${kpiCat}
   );
   a(timelineBlock("", cap1(TIT)));
   a(timelineBlock("p25_", cap1(MESES) + " 2025"));
-  a(`<div class="note"><span><b>Rates used (all are estimates).</b> Meta ads and boosted TikTok videos: COP 92,000 per active ad per day (COP 32,000 to COP 248,000), a rate adjusted to the cost of advertising in Colombia. Own content: COP 2 million per post (COP 600,000 to 6 million). A post with a creator or co-author: COP 6 million (COP 3 to 10 million) when their size is unknown; otherwise by follower count (from COP 300,000 for accounts under 10k to COP 40 million for over a million). Gifted product: about COP 140,000.</span>
+  a(`<div class="note"><span><b>Rates used (all are estimates).</b> Meta ads and boosted TikTok videos: USD 23 per active ad per day (USD 8 to USD 62), a rate adjusted to the cost of advertising in Colombia. Own content: USD 500 per post (USD 150 to 1,500). A post with a creator or co-author: USD 1,500 (USD 750 to 2,500) when their size is unknown; otherwise by follower count (from USD 75 for accounts under 10k to USD 10,000 for over a million). Gifted product: about USD 35. Store prices are in Colombian pesos and are converted at COP 4,000 per dollar.</span>
 <span><b>Not estimated:</b> Google Ads (there is no budget source for Colombia; its active ads only count as units), discounts, shipping, email, SMS, WhatsApp and team hours. <b>No data:</b> 2025 Meta ads (outside the EU, the library only keeps active ones) and 2025 TikTok creators.</span></div></section>`);
 
   // ---------- channels ----------
@@ -401,7 +394,7 @@ ${kpiCat}
     usd(spv("Meta ads") + spv("TikTok ads")),
     `${usd(spv("Meta ads", 0) + spv("TikTok ads", 0))} to ${usd(spv("Meta ads", 2) + spv("TikTok ads", 2))} · ${M.meta_ads} Meta ads` +
       (M.tt_ads ? ` and ${pl(M.tt_ads, "boosted TikTok video")}` : "") +
-      " × the days each has been running × COP 92,000. Google not estimated.",
+      " × the days each has been running × USD 23. Google not estimated.",
     [
       `${M.meta_ads} active Meta ads${M.meta_total && M.meta_total !== M.meta_ads ? ` (${M.meta_ads} downloaded of the ${M.meta_total} the library reports)` : ""}: ` +
         Object.entries(M.meta_formats)
@@ -504,7 +497,7 @@ ${kpiCat}
   p = summary(
     "t-owned",
     usd(spv("Making owned posts")),
-    `${usd(spv("Making owned posts", 0))} to ${usd(spv("Making owned posts", 2))} · own posts on Instagram and TikTok × COP 2 million.`,
+    `${usd(spv("Making owned posts", 0))} to ${usd(spv("Making owned posts", 2))} · own posts on Instagram and TikTok × USD 500.`,
     [
       `${M.ig_posts_26} Instagram posts between ${fecha(S26)} and ${fecha(FIN)}, 2026, against ${M.ig_posts_25} over the same days of 2025.`,
       `By topic in 2026: ${t26.launch ?? 0} launch, ${t26.offer ?? 0} offer, ${t26.holiday ?? 0} seasonal (Black Friday) and ${t26.brand ?? 0} brand. In 2025: ${t25.launch ?? 0}, ${t25.offer ?? 0}, ${t25.holiday ?? 0} and ${t25.brand ?? 0}.`,
@@ -561,7 +554,7 @@ ${kpiCat}
     ? [
         `Catalog checked: ${CFG.catalog_note ?? ""}.`,
         `${n(C.discounted)} of ${n(C.products)} products marked down (${pct(C.share)}); typical discount ${pct(C.median_depth)}, maximum ${pct(C.max_depth)}.`,
-        `Typical price: COP ${n(C.median_price / 1000)}k.`,
+        `Typical price: ${precio(C.median_price)}.`,
       ]
     : ["There is no public catalog to count."];
   p = summary(
@@ -644,10 +637,10 @@ ${kpiCat}
     for (const o of PK.products.slice(0, 6)) {
       const off = o.list && o.price < o.list * 0.995 ? 1 - o.price / o.list : 0;
       const pill = off
-        ? `<span class="pill" style="background:var(--accent);color:#fff;border-color:var(--accent)">-${pyRound(off * 100)}% · save COP ${n((o.list - o.price) / 1000)}k</span>`
+        ? `<span class="pill" style="background:var(--accent);color:#fff;border-color:var(--accent)">-${pyRound(off * 100)}% · save ${precio(o.list - o.price)}</span>`
         : '<span class="pill">full price, no discount</span>';
       a(
-        `<a class="offer" href="${esc(o.link)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="${img(o.file)}" alt="${esc(o.name)}"><div class="bd"><b>${esc(corte(o.name, 60))}</b><span class="now">COP ${n(o.price / 1000)}k</span>${off ? "<s>COP " + n(o.list / 1000) + "k</s>" : ""}${pill}</div></a>`,
+        `<a class="offer" href="${esc(o.link)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img src="${img(o.file)}" alt="${esc(o.name)}"><div class="bd"><b>${esc(corte(o.name, 60))}</b><span class="now">${precio(o.price)}</span>${off ? "<s>" + precio(o.list) + "</s>" : ""}${pill}</div></a>`,
       );
     }
     a("</div>");
@@ -730,7 +723,7 @@ ${kpiCat}
   a(
     `<section id="plays"><h2>${N.plays.length} ${N.plays.length === 1 ? "play" : "plays"} from ${esc(NAME)} to copy and ${N.skip.length} ${N.skip.length === 1 ? "thing" : "things"} to avoid</h2>` +
       (rich
-        ? '<p class="muted">Each play comes from something the brand actually did this season. Below is what was seen, why it works, how to do it and what it costs, using the report\'s same COP rates.</p>'
+        ? '<p class="muted">Each play comes from something the brand actually did this season. Below is what was seen, why it works, how to do it and what it costs, using the report\'s same rates.</p>'
         : "") +
       `<div class="plays${rich ? " rich" : ""}">`,
   );

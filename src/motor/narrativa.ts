@@ -2,7 +2,7 @@
 // Automatic narrative built from the computed data (no invented text). Ported from informes/scripts/narr_auto.py.
 import { tierRate } from "./constantes";
 import { MES3, difDias, min, type Fecha } from "./fechas";
-import { cita, cop, copr, corte, fecha, masComunes, n, pct, pl, pyRound, ws, xf } from "./formato";
+import { cita, usd, usdr, corte, fecha, masComunes, n, pct, pl, pyRound, ws, xf } from "./formato";
 import type { Ventana } from "./periodo";
 
 export type Entradas = {
@@ -97,10 +97,8 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
         ? ["fail", "behind, for now"]
         : ["mixed", "similar to last year"];
   const owned_cost = (sp["Making owned posts"] ?? [0, 1, 0])[1] || 1;
-  const vpd = (med26 * m.ig_posts_26 + tt_owned) / owned_cost / 4;
-  const ttv = m.tt_ads
-    ? m.tt_ads_views / Math.max((sp["TikTok ads"] ?? [0, 1, 0])[1], 1) / 4
-    : null;
+  const vpd = (med26 * m.ig_posts_26 + tt_owned) / owned_cost;
+  const ttv = m.tt_ads ? m.tt_ads_views / Math.max((sp["TikTok ads"] ?? [0, 1, 0])[1], 1) : null;
   let price_g: [string, string], price_t: string;
   if (C) {
     price_g =
@@ -116,7 +114,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
   }
   const kept_g =
     dupe_v < 0.1 * Math.max(tt_owned + tt_cre, 1) ? ["pass", "yes"] : ["mixed", "mixed"];
-  const barato = vpd >= 15 || (ttv ?? 0) >= 25;
+  const barato = vpd >= 60 || (ttv ?? 0) >= 100;
   const tests = [
     [
       "Demand went up",
@@ -133,7 +131,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     ],
     [
       "Reach was cheap",
-      `own content: about ${pyRound(vpd)} views per COP 1,000` +
+      `own content: about ${pyRound(vpd)} views per dollar` +
         (ttv ? `; boosted TikTok: ${pyRound(ttv)}` : ""),
       "Meta ads: impressions aren't public",
       barato ? "pass" : "mixed",
@@ -154,7 +152,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     ],
     [
       "The spend paid off",
-      `spend of ${cop(m.spend_2026_total[0])} to ${cop(m.spend_2026_total[2])}; sales not estimated`,
+      `spend of ${usd(m.spend_2026_total[0])} to ${usd(m.spend_2026_total[2])}; sales not estimated`,
       "1×",
       "wait",
       "not known yet",
@@ -274,7 +272,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
         "Group them into a few campaigns so the budget isn't spread too thin and each one can build up results.",
         "After 3 days, turn off the creatives that get no clicks or purchases and move that budget to the best 3 or 4.",
       ],
-      costo: `At the report's rates, ${nn} active ads cost about ${copr(8 * nn, 62 * nn)} per day (midpoint ${cop(23 * nn)}). A smaller test, with 10 ads over 10 days, runs about ${copr(8 * 10 * 10, 62 * 10 * 10)}.`,
+      costo: `At the report's rates, ${nn} active ads cost about ${usdr(8 * nn, 62 * nn)} per day (midpoint ${usd(23 * nn)}). A smaller test, with 10 ads over 10 days, runs about ${usdr(8 * 10 * 10, 62 * 10 * 10)}.`,
       e: `${nn} new ads on ${fecha(top_day[0])} (Meta Ad Library)`,
       w: `7 to 10 days before ${EV}`,
       f: "Medium: designing 10 to 20 creatives and daily monitoring",
@@ -294,13 +292,13 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
         "Let each one run 4 or 5 days on the same daily budget and compare the cost per 1,000 plays.",
         `Repeat with the winners during ${SEM}.`,
       ],
-      costo: `At the report's rates, each boosted video costs about ${copr(8, 62)} per day; ${pl(m.tt_ads, "video")} for a week: ${copr(8 * 7 * m.tt_ads, 62 * 7 * m.tt_ads)}.`,
+      costo: `At the report's rates, each boosted video costs about ${usdr(8, 62)} per day; ${pl(m.tt_ads, "video")} for a week: ${usdr(8 * 7 * m.tt_ads, 62 * 7 * m.tt_ads)}.`,
       e: `${pl(m.tt_ads, "boosted video")}, ${n(m.tt_ads_views)} plays`,
       w: BFD
         ? "All season, heavier in Black Friday week"
         : "The whole period, heavier in peak sales weeks",
       f: "Low: the videos already exist",
-      m: "Plays and clicks per COP 1,000",
+      m: "Plays and clicks per dollar",
       ojo: "Boosting a weak video just buys expensive views. If it doesn't beat your average in 3 days, swap it.",
     });
   const cre = ttl
@@ -329,11 +327,11 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
         "Ask for permission to use the video as an ad (a Spark Ads code) so you can boost the best performers.",
         "Stagger the posts over the 2 or 3 weeks before Black Friday so you don't spend it all on one day.",
       ],
-      costo: `At the report's rates by account size, hiring the 3 creators above would cost about ${copr(lo, hi)}. A creator with 10,000 to 100,000 followers charges about ${copr(125, 750)} per video.`,
+      costo: `At the report's rates by account size, hiring the 3 creators above would cost about ${usdr(lo, hi)}. A creator with 10,000 to 100,000 followers charges about ${usdr(125, 750)} per video.`,
       e: `${cre.length} videos, ${n(tt_cre)} views (TikTok searches)`,
       w: `2 to 3 weeks before ${EV}`,
       f: "Medium: finding, negotiating and reviewing each video",
-      m: "Views and sales with each creator's code per COP 1,000 paid, against ads",
+      m: "Views and sales with each creator's code per dollar paid, against ads",
       ojo: "Without a code per creator you won't know who sold. And if the video feels like a read-out ad, it loses its edge.",
     });
   }
@@ -355,7 +353,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
         "Decide who answers and how fast: under 10 minutes during offer hours.",
         "Note in each chat whether it ended in an order, to measure the close rate.",
       ],
-      costo: `The ad costs the same as any other (about ${copr(8, 62)} per day at the report's rates); the extra cost is the person handling the chats.`,
+      costo: `The ad costs the same as any other (about ${usdr(8, 62)} per day at the report's rates); the extra cost is the person handling the chats.`,
       e: `${m.meta_whatsapp} of ${m.meta_ads} ads`,
       w: "With the offer ads",
       f: "Low on ad spend, medium on staffing",
@@ -399,7 +397,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
         "Schedule 1 or 2 co-authored posts a week during the season and compare their views with your median.",
       ],
       costo:
-        "With partner brands it's usually an unpaid swap. With creators, the report's rates run from COP 3 million to COP 10 million per joint post, depending on account size.",
+        "With partner brands it's usually an unpaid swap. With creators, the report's rates run from USD 750 to USD 2,500 per joint post, depending on account size.",
       e: `${m.ig_collabs_26} co-authored posts; median of ${n(medc)} views`,
       w: "All season, 1 or 2 a week",
       f: "Medium: coordinating with another account",

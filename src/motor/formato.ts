@@ -21,15 +21,20 @@ export function fecha(d: Fecha): string {
   const [, m, dd] = d.split("-").map(Number);
   return `${MES3[m! - 1]} ${dd}`;
 }
-/** USD rate value → text in Colombian pesos. */
-export function cop(x: number): string {
-  const v = x * COP_POR_USD;
-  if (v >= 1e7) return `COP ${(v / 1e6).toFixed(0)} million`;
-  if (v >= 1e6) return `COP ${(v / 1e6).toFixed(1)} million`;
-  return `COP ${n(pyRound(v / 1000) * 1000)}`;
+/** USD amount → text ("USD 23", "USD 4,500", "USD 1.2 million"). */
+export function usd(v: number): string {
+  if (v >= 1e7) return `USD ${n(Number((v / 1e6).toFixed(0)))} million`;
+  if (v >= 1e6) return `USD ${(v / 1e6).toFixed(1).replace(/\.0$/, "")} million`;
+  if (v >= 10_000) return `USD ${n(pyRound(v / 100) * 100)}`;
+  if (v >= 1_000) return `USD ${n(pyRound(v / 10) * 10)}`;
+  return `USD ${n(pyRound(v))}`;
 }
-export function copr(lo: number, hi: number): string {
-  return `${cop(lo)} to ${cop(hi)}`;
+export function usdr(lo: number, hi: number): string {
+  return `${usd(lo)} to ${usd(hi)}`;
+}
+/** Colombian store price in pesos → USD text, at the engine's fixed rate. */
+export function precio(cop: number): string {
+  return usd(cop / COP_POR_USD);
 }
 export const ws = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ");
 export function cita(t: string | null | undefined, k = 120): string {

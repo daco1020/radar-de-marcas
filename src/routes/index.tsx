@@ -109,7 +109,7 @@ const FAQ = [
   },
   {
     q: "What format does it come in?",
-    a: "As an interactive web page and as a PDF. Money figures are in Colombian pesos (COP).",
+    a: "As an interactive web page and as a PDF. Money figures are in US dollars (USD).",
   },
 ];
 
@@ -578,7 +578,7 @@ function Landing() {
             </div>
             <p className="mt-5 flex items-center justify-center gap-2 text-[13.5px]" style={mut}>
               <FileDown className="size-4 shrink-0" aria-hidden /> Report online and as a PDF, with
-              money in Colombian pesos.
+              money in US dollars.
             </p>
           </div>
         </section>
@@ -640,7 +640,7 @@ function VentanaInforme() {
             {(
               [
                 ["Active ads", <Contador key="a" to={142} />],
-                ["Est. spend, COP", <Contador key="g" to={96} suffix="M" />],
+                ["Est. spend, USD", <Contador key="g" to={24} suffix="K" />],
                 ["Products on sale", <Contador key="p" to={38} suffix="%" />],
               ] as const
             ).map(([k, v]) => (
@@ -662,7 +662,7 @@ function VentanaInforme() {
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-[12.5px] font-medium">Estimated spend per week</p>
               <p className="text-[11.5px]" style={{ color: "var(--mut2)" }}>
-                COP
+                USD
               </p>
             </div>
             <div className="relative mt-3 h-40">
