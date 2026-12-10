@@ -2,6 +2,7 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachAuth } from "./lib/auth-attach";
+import { origenPermitido, sitioPermitido } from "./lib/origenes";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -23,6 +24,9 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 // from cross-site requests.
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
+  secFetchSite: (sitio, ctx) =>
+    sitioPermitido(sitio, ctx.request.headers.get("Origin"), ctx.request.url),
+  origin: (origen, ctx) => origenPermitido(origen, ctx.request.url),
 });
 
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
