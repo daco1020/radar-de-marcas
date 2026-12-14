@@ -307,6 +307,9 @@ function Landing() {
             <a href="#preguntas" className="navlink">
               FAQ
             </a>
+            <Link to="/blog" className="navlink">
+              Blog
+            </Link>
           </nav>
           <div className="flex items-center gap-2">
             {!conSesion && (
@@ -593,9 +596,14 @@ function Landing() {
             REA <span style={{ color: "var(--acc)" }}>Marketing</span>
           </span>
           <span>© 2026 REA Marketing · Colombia</span>
-          <Link to="/login" className="navlink">
-            Log in
-          </Link>
+          <span className="flex gap-5">
+            <Link to="/blog" className="navlink">
+              Blog
+            </Link>
+            <Link to="/login" className="navlink">
+              Log in
+            </Link>
+          </span>
         </div>
       </footer>
     </div>

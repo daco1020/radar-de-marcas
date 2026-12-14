@@ -1,0 +1,33 @@
+# Blog content plan
+
+The rea-blog skill reads this file to pick the next article, and updates it after each one.
+Volumes: Google US monthly searches (Serpstat via treg, Dec 2026). KD = difficulty 0-100.
+Not a post: files starting with "_" are skipped by the blog.
+
+## Published
+
+| Date | Slug | Keyword | Volume | KD |
+|---|---|---|---|---|
+| 2026-12-14 | meta-ad-library-guide | meta ad library | 90,500 | 29 |
+
+## Next up (highest value first)
+
+| Keyword | Volume | KD | Angle |
+|---|---|---|---|
+| google ads transparency center | 5,400 | 43 | How to see a competitor's Google Search, YouTube and Display ads; what the center shows and hides |
+| tiktok ad library | (check) | (check) | How to search TikTok's Commercial Content Library and Top Ads; differences with Meta |
+| competitor analysis template | 1,300 | 41 | A marketing competitor analysis template (channels, offers, ads, calendar) with a filled example |
+| competitor ads | 390 | 9 | Where to find any competitor's ads across Meta, TikTok, Google and LinkedIn in 10 minutes |
+| competitive analysis marketing | 320 | 1 | How to run a marketing competitive analysis in one afternoon |
+| competitor marketing analysis | 320 | 22 | Combine with the one above or make it a case study |
+| black friday marketing strategy | 260 | 3 | What brands actually do before and during Black Friday, read from their ads (use REA data) |
+| ad spy tool | 140 | 10 | Ad spy tools compared, including free options; honest about what each one shows |
+| competitor ad analysis | 90 | 9 | How to analyze a competitor's ads: the five signals (longevity, variations, volume, offers, formats) |
+| competitor ad spend | 90 | 3 | How to estimate a competitor's ad spend when no platform shows it |
+| facebook ads spy tool | 70 | 12 | Fold into "ad spy tool" or make a Meta-only comparison |
+
+## Ideas to research
+
+- "facebook ad library" has the same 90,500 volume as "meta ad library" but KD 58: target it later with a refresh of the Meta guide, not a new post (avoid two posts on one keyword).
+- Seasonal: Christmas, Valentine's Day, Mother's Day, Hot Sale and Cyber Monday marketing teardowns, published 6-8 weeks before each date.
+- Instagram: "how to see instagram ads of a competitor", "instagram ad library".

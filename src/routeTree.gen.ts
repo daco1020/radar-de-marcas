@@ -15,10 +15,14 @@ import { Route as ConfirmarRouteImport } from './routes/confirmar'
 import { Route as CreditosRouteImport } from './routes/creditos'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegistroRouteImport } from './routes/registro'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedConfirmRouteImport } from './routes/_authenticated/confirm'
 import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
 import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as InformeIdRouteImport } from './routes/informe/$id'
 import { Route as AuthenticatedReportIdRouteImport } from './routes/_authenticated/report/$id'
 import { Route as ApiPublicBoldWebhookRouteImport } from './routes/api/public/bold-webhook'
@@ -54,9 +58,19 @@ const RegistroRoute = RegistroRouteImport.update({
   path: '/registro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedConfirmRoute = AuthenticatedConfirmRouteImport.update({
@@ -73,6 +87,16 @@ const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
   id: '/panel',
   path: '/panel',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const InformeIdRoute = InformeIdRouteImport.update({
   id: '/informe/$id',
@@ -106,11 +130,15 @@ export interface FileRoutesByFullPath {
   '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/confirm': typeof AuthenticatedConfirmRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/panel': typeof AuthenticatedPanelRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/informe/$id': typeof InformeIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/report/$id': typeof AuthenticatedReportIdRoute
   '/api/public/bold-webhook': typeof ApiPublicBoldWebhookRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
@@ -122,11 +150,15 @@ export interface FileRoutesByTo {
   '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/confirm': typeof AuthenticatedConfirmRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/panel': typeof AuthenticatedPanelRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/informe/$id': typeof InformeIdRoute
+  '/blog': typeof BlogIndexRoute
   '/report/$id': typeof AuthenticatedReportIdRoute
   '/api/public/bold-webhook': typeof ApiPublicBoldWebhookRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
@@ -140,11 +172,15 @@ export interface FileRoutesById {
   '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/registro': typeof RegistroRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/confirm': typeof AuthenticatedConfirmRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
   '/_authenticated/panel': typeof AuthenticatedPanelRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/informe/$id': typeof InformeIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/_authenticated/report/$id': typeof AuthenticatedReportIdRoute
   '/api/public/bold-webhook': typeof ApiPublicBoldWebhookRoute
   '/api/public/motor': typeof ApiPublicMotorRoute
@@ -158,11 +194,15 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/login'
     | '/registro'
+    | '/rss.xml'
     | '/signup'
+    | '/sitemap.xml'
     | '/confirm'
     | '/credits'
     | '/panel'
+    | '/blog/$slug'
     | '/informe/$id'
+    | '/blog/'
     | '/report/$id'
     | '/api/public/bold-webhook'
     | '/api/public/motor'
@@ -174,11 +214,15 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/login'
     | '/registro'
+    | '/rss.xml'
     | '/signup'
+    | '/sitemap.xml'
     | '/confirm'
     | '/credits'
     | '/panel'
+    | '/blog/$slug'
     | '/informe/$id'
+    | '/blog'
     | '/report/$id'
     | '/api/public/bold-webhook'
     | '/api/public/motor'
@@ -191,11 +235,15 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/login'
     | '/registro'
+    | '/rss.xml'
     | '/signup'
+    | '/sitemap.xml'
     | '/_authenticated/confirm'
     | '/_authenticated/credits'
     | '/_authenticated/panel'
+    | '/blog/$slug'
     | '/informe/$id'
+    | '/blog/'
     | '/_authenticated/report/$id'
     | '/api/public/bold-webhook'
     | '/api/public/motor'
@@ -209,8 +257,12 @@ export interface RootRouteChildren {
   CreditosRoute: typeof CreditosRoute
   LoginRoute: typeof LoginRoute
   RegistroRoute: typeof RegistroRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
   SignupRoute: typeof SignupRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   InformeIdRoute: typeof InformeIdRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicBoldWebhookRoute: typeof ApiPublicBoldWebhookRoute
   ApiPublicMotorRoute: typeof ApiPublicMotorRoute
   ApiPublicWorkerApiRoute: typeof ApiPublicWorkerApiRoute
@@ -260,11 +312,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegistroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/confirm': {
@@ -287,6 +353,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/panel'
       preLoaderRoute: typeof AuthenticatedPanelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/informe/$id': {
       id: '/informe/$id'
@@ -350,8 +430,12 @@ const rootRouteChildren: RootRouteChildren = {
   CreditosRoute: CreditosRoute,
   LoginRoute: LoginRoute,
   RegistroRoute: RegistroRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
   SignupRoute: SignupRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  BlogSlugRoute: BlogSlugRoute,
   InformeIdRoute: InformeIdRoute,
+  BlogIndexRoute: BlogIndexRoute,
   ApiPublicBoldWebhookRoute: ApiPublicBoldWebhookRoute,
   ApiPublicMotorRoute: ApiPublicMotorRoute,
   ApiPublicWorkerApiRoute: ApiPublicWorkerApiRoute,
