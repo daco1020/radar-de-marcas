@@ -9,12 +9,12 @@ Not a post: files starting with "_" are skipped by the blog.
 | Date | Slug | Keyword | Volume | KD |
 |---|---|---|---|---|
 | 2026-12-14 | meta-ad-library-guide | meta ad library | 90,500 | 29 |
+| 2026-12-14 | google-ads-transparency-center-guide | google ads transparency center | 5,400 | 43 |
 
 ## Next up (highest value first)
 
 | Keyword | Volume | KD | Angle |
 |---|---|---|---|
-| google ads transparency center | 5,400 | 43 | How to see a competitor's Google Search, YouTube and Display ads; what the center shows and hides |
 | tiktok ad library | (check) | (check) | How to search TikTok's Commercial Content Library and Top Ads; differences with Meta |
 | competitor analysis template | 1,300 | 41 | A marketing competitor analysis template (channels, offers, ads, calendar) with a filled example |
 | competitor ads | 390 | 9 | Where to find any competitor's ads across Meta, TikTok, Google and LinkedIn in 10 minutes |
@@ -27,6 +27,8 @@ Not a post: files starting with "_" are skipped by the blog.
 | facebook ads spy tool | 70 | 12 | Fold into "ad spy tool" or make a Meta-only comparison |
 
 ## Ideas to research
+
+- "google ads transparency" (5,400, KD 28) and "google ad library" (6,600, KD 63) / "google ads library" (6,600, KD 49) point to the same intent as the Google guide: refresh that post to cover them, don't write new ones. "youtube ad library" (590, KD 14) could be its own short post.
 
 - "facebook ad library" has the same 90,500 volume as "meta ad library" but KD 58: target it later with a refresh of the Meta guide, not a new post (avoid two posts on one keyword).
 - Seasonal: Christmas, Valentine's Day, Mother's Day, Hot Sale and Cyber Monday marketing teardowns, published 6-8 weeks before each date.
