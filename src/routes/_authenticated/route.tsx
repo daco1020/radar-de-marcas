@@ -29,7 +29,7 @@ const NAV_BASE = [
   { to: "/panel", t: "Reports" },
   { to: "/credits", t: "Credits" },
 ] as const;
-const NAV_ADMIN = [...NAV_BASE, { to: "/admin", t: "Traffic" }] as const;
+const NAV_ADMIN = [...NAV_BASE, { to: "/admin", t: "CRM" }] as const;
 
 function Layout() {
   const { user } = Route.useRouteContext();

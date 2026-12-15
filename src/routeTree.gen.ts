@@ -21,6 +21,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedConfirmRouteImport } from './routes/_authenticated/confirm'
 import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
+import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
 import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
@@ -89,6 +90,11 @@ const AuthenticatedCreditsRoute = AuthenticatedCreditsRouteImport.update({
   path: '/credits',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCrmRoute = AuthenticatedCrmRouteImport.update({
+  id: '/crm',
+  path: '/crm',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
   id: '/panel',
   path: '/panel',
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/confirm': typeof AuthenticatedConfirmRoute
   '/credits': typeof AuthenticatedCreditsRoute
+  '/crm': typeof AuthenticatedCrmRoute
   '/panel': typeof AuthenticatedPanelRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/informe/$id': typeof InformeIdRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/confirm': typeof AuthenticatedConfirmRoute
   '/credits': typeof AuthenticatedCreditsRoute
+  '/crm': typeof AuthenticatedCrmRoute
   '/panel': typeof AuthenticatedPanelRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/informe/$id': typeof InformeIdRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/confirm': typeof AuthenticatedConfirmRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
+  '/_authenticated/crm': typeof AuthenticatedCrmRoute
   '/_authenticated/panel': typeof AuthenticatedPanelRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/informe/$id': typeof InformeIdRoute
@@ -209,6 +218,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/confirm'
     | '/credits'
+    | '/crm'
     | '/panel'
     | '/blog/$slug'
     | '/informe/$id'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/confirm'
     | '/credits'
+    | '/crm'
     | '/panel'
     | '/blog/$slug'
     | '/informe/$id'
@@ -252,6 +263,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/confirm'
     | '/_authenticated/credits'
+    | '/_authenticated/crm'
     | '/_authenticated/panel'
     | '/blog/$slug'
     | '/informe/$id'
@@ -366,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCreditsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/crm': {
+      id: '/_authenticated/crm'
+      path: '/crm'
+      fullPath: '/crm'
+      preLoaderRoute: typeof AuthenticatedCrmRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/panel': {
       id: '/_authenticated/panel'
       path: '/panel'
@@ -429,6 +448,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedConfirmRoute: typeof AuthenticatedConfirmRoute
   AuthenticatedCreditsRoute: typeof AuthenticatedCreditsRoute
+  AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
   AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
   AuthenticatedReportIdRoute: typeof AuthenticatedReportIdRoute
 }
@@ -437,6 +457,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedConfirmRoute: AuthenticatedConfirmRoute,
   AuthenticatedCreditsRoute: AuthenticatedCreditsRoute,
+  AuthenticatedCrmRoute: AuthenticatedCrmRoute,
   AuthenticatedPanelRoute: AuthenticatedPanelRoute,
   AuthenticatedReportIdRoute: AuthenticatedReportIdRoute,
 }
