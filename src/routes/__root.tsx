@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,6 +14,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { registrarVisita } from "../lib/visitas";
 
 function NotFoundComponent() {
   return (
@@ -133,6 +135,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const ruta = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => registrarVisita(ruta), [ruta]);
 
   return (
     <QueryClientProvider client={queryClient}>

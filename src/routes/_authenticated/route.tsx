@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/Logo";
 import { disponibles, useCuenta } from "@/lib/cuenta";
 import { cn } from "@/lib/utils";
+import { useEsAdmin } from "@/lib/admin";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -24,10 +25,11 @@ export const Route = createFileRoute("/_authenticated")({
   component: Layout,
 });
 
-const NAV = [
+const NAV_BASE = [
   { to: "/panel", t: "Reports" },
   { to: "/credits", t: "Credits" },
 ] as const;
+const NAV_ADMIN = [...NAV_BASE, { to: "/admin", t: "Traffic" }] as const;
 
 function Layout() {
   const { user } = Route.useRouteContext();
@@ -35,6 +37,7 @@ function Layout() {
   const qc = useQueryClient();
   const ruta = useRouterState({ select: (s) => s.location.pathname });
   const acceso = useCuenta();
+  const NAV = useEsAdmin().data ? NAV_ADMIN : NAV_BASE;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {

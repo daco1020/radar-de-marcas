@@ -18,6 +18,7 @@ import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedConfirmRouteImport } from './routes/_authenticated/confirm'
 import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
 import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
@@ -72,6 +73,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedConfirmRoute = AuthenticatedConfirmRouteImport.update({
   id: '/confirm',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/confirm': typeof AuthenticatedConfirmRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/panel': typeof AuthenticatedPanelRoute
@@ -153,6 +160,7 @@ export interface FileRoutesByTo {
   '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/confirm': typeof AuthenticatedConfirmRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/panel': typeof AuthenticatedPanelRoute
@@ -175,6 +183,7 @@ export interface FileRoutesById {
   '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/confirm': typeof AuthenticatedConfirmRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
   '/_authenticated/panel': typeof AuthenticatedPanelRoute
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/signup'
     | '/sitemap.xml'
+    | '/admin'
     | '/confirm'
     | '/credits'
     | '/panel'
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/signup'
     | '/sitemap.xml'
+    | '/admin'
     | '/confirm'
     | '/credits'
     | '/panel'
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/signup'
     | '/sitemap.xml'
+    | '/_authenticated/admin'
     | '/_authenticated/confirm'
     | '/_authenticated/credits'
     | '/_authenticated/panel'
@@ -333,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/confirm': {
       id: '/_authenticated/confirm'
       path: '/confirm'
@@ -407,6 +426,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedConfirmRoute: typeof AuthenticatedConfirmRoute
   AuthenticatedCreditsRoute: typeof AuthenticatedCreditsRoute
   AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
@@ -414,6 +434,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedConfirmRoute: AuthenticatedConfirmRoute,
   AuthenticatedCreditsRoute: AuthenticatedCreditsRoute,
   AuthenticatedPanelRoute: AuthenticatedPanelRoute,
