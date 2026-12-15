@@ -14,6 +14,129 @@ export type Database = {
   }
   public: {
     Tables: {
+      admins: {
+        Row: {
+          creado: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          creado?: string
+          user_id: string
+        }
+        Update: {
+          creado?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      creditos: {
+        Row: {
+          actualizado: string
+          ilimitado: boolean
+          mensual_hasta: string | null
+          saldo: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado?: string
+          ilimitado?: boolean
+          mensual_hasta?: string | null
+          saldo?: number
+          user_id: string
+        }
+        Update: {
+          actualizado?: string
+          ilimitado?: boolean
+          mensual_hasta?: string | null
+          saldo?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pagos: {
+        Row: {
+          actualizado: string
+          bold_payment_id: string | null
+          creado: string
+          estado: string
+          id: string
+          informes: number
+          moneda: string
+          monto: number
+          order_id: string
+          paquete_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado?: string
+          bold_payment_id?: string | null
+          creado?: string
+          estado?: string
+          id?: string
+          informes: number
+          moneda?: string
+          monto: number
+          order_id: string
+          paquete_id: string
+          user_id: string
+        }
+        Update: {
+          actualizado?: string
+          bold_payment_id?: string | null
+          creado?: string
+          estado?: string
+          id?: string
+          informes?: number
+          moneda?: string
+          monto?: number
+          order_id?: string
+          paquete_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pagos_paquete_id_fkey"
+            columns: ["paquete_id"]
+            isOneToOne: false
+            referencedRelation: "paquetes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      paquetes: {
+        Row: {
+          activo: boolean
+          id: string
+          informes: number
+          nombre: string
+          orden: number
+          precio_usd: number
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          activo?: boolean
+          id: string
+          informes: number
+          nombre: string
+          orden?: number
+          precio_usd: number
+          tipo?: string
+        }
+        Update: {
+          activo?: boolean
+          id?: string
+          informes?: number
+          nombre?: string
+          orden?: number
+          precio_usd?: number
+          tipo?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           company: string | null
@@ -21,6 +144,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -34,6 +158,42 @@ export type Database = {
           id?: string
         }
         Relationships: []
+      }
+      report_jobs: {
+        Row: {
+          actualizado: string
+          estado: NonNullable<Json>
+          fase: number
+          intentos: number
+          lock_until: string | null
+          report_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado?: string
+          estado?: NonNullable<Json>
+          fase?: number
+          intentos?: number
+          lock_until?: string | null
+          report_id: string
+        }
+        Update: {
+          actualizado?: string
+          estado?: NonNullable<Json>
+          fase?: number
+          intentos?: number
+          lock_until?: string | null
+          report_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "report_jobs_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: true
+            referencedRelation: "reports"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reports: {
         Row: {
@@ -53,10 +213,12 @@ export type Database = {
           period: string
           started_at: string | null
           status: Database["public"]["Enums"]["report_status"]
-          steps: Json
+          steps: NonNullable<Json>
           user_id: string
+          uso: string
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_name: string
           cost_cop?: number | null
@@ -74,8 +236,9 @@ export type Database = {
           period?: string
           started_at?: string | null
           status?: Database["public"]["Enums"]["report_status"]
-          steps?: Json
+          steps?: NonNullable<Json>
           user_id?: string
+          uso?: string
           worker_id?: string | null
         }
         Update: {
@@ -95,9 +258,53 @@ export type Database = {
           period?: string
           started_at?: string | null
           status?: Database["public"]["Enums"]["report_status"]
-          steps?: Json
+          steps?: NonNullable<Json>
           user_id?: string
+          uso?: string
           worker_id?: string | null
+        }
+        Relationships: []
+      }
+      visitas: {
+        Row: {
+          creado: string
+          dispositivo: string | null
+          id: number
+          referente: string | null
+          ruta: string
+          sesion: string
+          user_id: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          visitante: string
+        }
+        ComputedFields: never
+        Insert: {
+          creado?: string
+          dispositivo?: string | null
+          id?: never
+          referente?: string | null
+          ruta: string
+          sesion: string
+          user_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visitante: string
+        }
+        Update: {
+          creado?: string
+          dispositivo?: string | null
+          id?: never
+          referente?: string | null
+          ruta?: string
+          sesion?: string
+          user_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visitante?: string
         }
         Relationships: []
       }
@@ -106,7 +313,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      acreditar_pago: {
+        Args: { p_order: string; p_payment: string }
+        Returns: number
+      }
+      es_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      motor_secret_ok: { Args: { p: string }; Returns: boolean }
+      registrar_visita: {
+        Args: {
+          p_dispositivo?: string
+          p_referente?: string
+          p_ruta: string
+          p_sesion: string
+          p_utm_campaign?: string
+          p_utm_medium?: string
+          p_utm_source?: string
+          p_visitante: string
+        }
+        Returns: undefined
+      }
+      resumen_analitica: { Args: { p_dias?: number }; Returns: Json }
     }
     Enums: {
       report_status: "queued" | "running" | "done" | "error"
