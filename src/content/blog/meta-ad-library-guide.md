@@ -94,7 +94,7 @@ After a month, you'll have a simple log of what each competitor tested, what it 
 
 The manual routine works for a handful of brands, but it gets slow fast. It also covers only Meta; for Search and YouTube, Google has its own library, covered in our [Google Ads Transparency Center guide](/blog/google-ads-transparency-center-guide). Most brands also advertise on TikTok (see our [TikTok Ad Library guide](/blog/tiktok-ad-library-guide)) and Google, post organically on Instagram, and change prices in their online store, and those pieces only make sense together.
 
-That's the job [REA Marketing](/) does. You enter a brand and its website, pick one to three months, and get a report with its Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend, plus the plays you can copy. Your [first report is free](/signup).
+That's the job [REA Marketing](/) does. You enter a brand and its website, pick one to three months, and get a report with its Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend, plus the plays you can copy. Your [first report is free](/signup). To organize what you find for several rivals, use our [competitor analysis template](/blog/competitor-analysis-template).
 
 ## Frequently asked questions
 
