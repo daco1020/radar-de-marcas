@@ -146,7 +146,7 @@ After a month you have a timeline, which is worth far more than a snapshot.
 
 ## When a report does this faster
 
-The manual version works for three competitors. It gets slow at five, and the paid-ads and calendar blocks are the slowest because they mean opening several libraries, matching dates and estimating spend by hand.
+The manual version works for three competitors. It gets slow at five, and the paid-ads and calendar blocks are the slowest because they mean opening several libraries (our guide to [finding competitor ads](/blog/competitor-ads-find-and-analyze) lists them all), matching dates and estimating spend by hand.
 
 [REA Marketing](/) automates exactly those blocks. You enter a brand and its website, choose one to three months, and get a report with its Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend, which you can read online or download as a PDF. Your [first report is free](/signup), so you can fill your template's hardest rows from one report and spend your time on the "so what" instead.
 

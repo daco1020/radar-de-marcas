@@ -12,12 +12,11 @@ Not a post: files starting with "_" are skipped by the blog.
 | 2026-12-14 | google-ads-transparency-center-guide | google ads transparency center | 5,400 | 43 |
 | 2026-12-15 | tiktok-ad-library-guide | tiktok ad library | no Serpstat data (67 variants; related "tiktok top ads" 170) | n/a |
 | 2026-12-16 | competitor-analysis-template | competitor analysis template | 1,300 | 41 |
-
+| 2026-12-17 | competitor-ads-find-and-analyze 
 ## Next up (highest value first)
 
 | Keyword | Volume | KD | Angle |
 |---|---|---|---|
-| competitor ads | 390 | 9 | Where to find any competitor's ads across Meta, TikTok, Google and LinkedIn in 10 minutes |
 | competitive analysis marketing | 320 | 1 | How to run a marketing competitive analysis in one afternoon |
 | competitor marketing analysis | 320 | 22 | Combine with the one above or make it a case study |
 | black friday marketing strategy | 260 | 3 | What brands actually do before and during Black Friday, read from their ads (use REA data) |
