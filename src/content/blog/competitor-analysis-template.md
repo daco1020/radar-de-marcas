@@ -170,7 +170,7 @@ Check ads and promos weekly, and review positioning and pricing monthly. Date ev
 
 ### What are the main steps of a competitive analysis?
 
-Choose competitors, capture their positioning and offer, pull their ads, review their social and search content, build a calendar, and finish with what you will do about it.
+Choose competitors, capture their positioning and offer, pull their ads, review their social and search content, build a calendar, and finish with what you will do about it. For a time-boxed version, see [how to run a competitive analysis in marketing in one afternoon](/blog/competitive-analysis-marketing).
 
 ### Can I see how much a competitor spends on ads?
 
