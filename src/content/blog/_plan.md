@@ -14,13 +14,13 @@ Not a post: files starting with "_" are skipped by the blog.
 | 2026-12-16 | competitor-analysis-template | competitor analysis template | 1,300 | 41 |
 | 2026-12-17 | competitor-ads-find-and-analyze | competitor ads | 390 | 9 |
 | 2026-12-22 | competitive-analysis-marketing | competitive analysis marketing | 320 | 1 |
+| 2026-12-23 | competitor-marketing-analysis-example | competitor marketing analysis | 320 | 22 |
 
 ## Next up (highest value first)
 
 | Keyword | Volume | KD | Angle |
 |---|---|---|---|
-| competitor marketing analysis | 320 | 22 | The method is published (competitive-analysis-marketing): make this a real case study from an REA report, or refresh that post to target it |
-| black friday marketing strategy | 260 | 3 | What brands actually do before and during Black Friday, read from their ads (use REA data) |
+| black friday marketing strategy | 260 | 3 | What brands actually do before and during Black Friday, read from their ads (use REA data: informes/*-oct-nov-2026 and *-black-friday-2026; don't repeat the 8-brand table from competitor-marketing-analysis-example, go deeper on offers, discounts and the week-by-week calendar) |
 | tiktok ad spy | 50 | 3 | Fold into the "ad spy tool" comparison |
 | ad spy tool | 140 | 10 | Ad spy tools compared, including free options; honest about what each one shows |
 | competitor ad analysis | 90 | 9 | How to analyze a competitor's ads: the five signals (longevity, variations, volume, offers, formats) |
@@ -34,3 +34,4 @@ Not a post: files starting with "_" are skipped by the blog.
 - "facebook ad library" has the same 90,500 volume as "meta ad library" but KD 58: target it later with a refresh of the Meta guide, not a new post (avoid two posts on one keyword).
 - Seasonal: Christmas, Valentine's Day, Mother's Day, Hot Sale and Cyber Monday marketing teardowns, published 6-8 weeks before each date.
 - Instagram: "how to see instagram ads of a competitor", "instagram ad library".
+- Related searches for "competitor marketing analysis" (Dec 2026): "competitor marketing analysis template", "competitor analysis framework", "free competitor analysis tool", "competitive analysis vs market research" (check volumes).
