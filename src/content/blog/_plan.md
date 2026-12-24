@@ -15,12 +15,16 @@ Not a post: files starting with "_" are skipped by the blog.
 | 2026-12-17 | competitor-ads-find-and-analyze | competitor ads | 390 | 9 |
 | 2026-12-22 | competitive-analysis-marketing | competitive analysis marketing | 320 | 1 |
 | 2026-12-23 | competitor-marketing-analysis-example | competitor marketing analysis | 320 | 22 |
+| 2026-12-24 | black-friday-marketing-strategy | black friday marketing strategy | 260 | 3 |
 
 ## Next up (highest value first)
 
 | Keyword | Volume | KD | Angle |
 |---|---|---|---|
-| black friday marketing strategy | 260 | 3 | What brands actually do before and during Black Friday, read from their ads (use REA data: informes/*-oct-nov-2026 and *-black-friday-2026; don't repeat the 8-brand table from competitor-marketing-analysis-example, go deeper on offers, discounts and the week-by-week calendar) |
+| valentine's day marketing ideas | 260 | 8 | Time-sensitive: publish by early January (Valentine's Day is Feb 14, 2027). Cover "valentines day marketing" (140, KD 1) in the same post |
+| youtube ad library | 590 | 14 | How to find any brand's YouTube ads (Google Ads Transparency Center, format filter); short post, don't repeat the Google guide |
+| competitor analysis framework | 320 | 15 | Frameworks compared (SWOT, 4 Ps, Porter, positioning map) and which one fits marketing; link the template |
+| free competitor analysis tool | 210 | 37 | Free tools by job: ads, SEO, social, pricing; honest limits of each |
 | tiktok ad spy | 50 | 3 | Fold into the "ad spy tool" comparison |
 | ad spy tool | 140 | 10 | Ad spy tools compared, including free options; honest about what each one shows |
 | competitor ad analysis | 90 | 9 | How to analyze a competitor's ads: the five signals (longevity, variations, volume, offers, formats) |
@@ -29,9 +33,10 @@ Not a post: files starting with "_" are skipped by the blog.
 
 ## Ideas to research
 
-- "google ads transparency" (5,400, KD 28) and "google ad library" (6,600, KD 63) / "google ads library" (6,600, KD 49) point to the same intent as the Google guide: refresh that post to cover them, don't write new ones. "youtube ad library" (590, KD 14) could be its own short post.
+- "google ads transparency" (5,400, KD 28) and "google ad library" (6,600, KD 63) / "google ads library" (6,600, KD 49) point to the same intent as the Google guide: refresh that post to cover them, don't write new ones.
 
 - "facebook ad library" has the same 90,500 volume as "meta ad library" but KD 58: target it later with a refresh of the Meta guide, not a new post (avoid two posts on one keyword).
 - Seasonal: Christmas, Valentine's Day, Mother's Day, Hot Sale and Cyber Monday marketing teardowns, published 6-8 weeks before each date.
 - Instagram: "how to see instagram ads of a competitor", "instagram ad library".
-- Related searches for "competitor marketing analysis" (Dec 2026): "competitor marketing analysis template", "competitor analysis framework", "free competitor analysis tool", "competitive analysis vs market research" (check volumes).
+- Checked Dec 24, 2026: "competitive analysis vs market research" (1) is too small; "how to see competitors facebook ads" (30, KD 6) fits in a refresh of the competitor ads post; "instagram ad library" returned no Serpstat data.
+- Related searches for "black friday marketing strategy": "black friday marketing strategy examples", "black friday ideas for small businesses", "black friday marketing ideas" (check volumes; use them to refresh that post in September 2027).

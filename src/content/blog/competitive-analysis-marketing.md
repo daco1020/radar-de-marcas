@@ -96,7 +96,7 @@ Here is what the output looks like for a hypothetical online shoe store comparin
 
 Notice the length. A good competitive analysis fits on one page, and every line ends in a decision.
 
-For a version built entirely from real data, see our [competitor marketing analysis example](/blog/competitor-marketing-analysis-example), which compares eight fashion brands in the weeks before Black Friday.
+For a version built entirely from real data, see our [competitor marketing analysis example](/blog/competitor-marketing-analysis-example), which compares eight fashion brands in the weeks before Black Friday. To see how offers and dates turn into a plan, read our [Black Friday marketing strategy](/blog/black-friday-marketing-strategy) breakdown.
 
 ## Mistakes that waste the afternoon
 
