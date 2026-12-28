@@ -16,12 +16,12 @@ Not a post: files starting with "_" are skipped by the blog.
 | 2026-12-22 | competitive-analysis-marketing | competitive analysis marketing | 320 | 1 |
 | 2026-12-23 | competitor-marketing-analysis-example | competitor marketing analysis | 320 | 22 |
 | 2026-12-24 | black-friday-marketing-strategy | black friday marketing strategy | 260 | 3 |
+| 2026-12-28 | valentines-day-marketing-ideas | valentine's day marketing ideas | 260 | 8 |
 
 ## Next up (highest value first)
 
 | Keyword | Volume | KD | Angle |
 |---|---|---|---|
-| valentine's day marketing ideas | 260 | 8 | Time-sensitive: publish by early January (Valentine's Day is Feb 14, 2027). Cover "valentines day marketing" (140, KD 1) in the same post |
 | youtube ad library | 590 | 14 | How to find any brand's YouTube ads (Google Ads Transparency Center, format filter); short post, don't repeat the Google guide |
 | competitor analysis framework | 320 | 15 | Frameworks compared (SWOT, 4 Ps, Porter, positioning map) and which one fits marketing; link the template |
 | free competitor analysis tool | 210 | 37 | Free tools by job: ads, SEO, social, pricing; honest limits of each |
@@ -40,3 +40,5 @@ Not a post: files starting with "_" are skipped by the blog.
 - Instagram: "how to see instagram ads of a competitor", "instagram ad library".
 - Checked Dec 24, 2026: "competitive analysis vs market research" (1) is too small; "how to see competitors facebook ads" (30, KD 6) fits in a refresh of the competitor ads post; "instagram ad library" returned no Serpstat data.
 - Related searches for "black friday marketing strategy": "black friday marketing strategy examples", "black friday ideas for small businesses", "black friday marketing ideas" (check volumes; use them to refresh that post in September 2027).
+- Checked Dec 28, 2026: "valentines day marketing" (140, KD 1), "valentine's day promotion ideas" (90, KD 11) and "valentines day marketing campaigns" (40, KD 1) belong to the Valentine's post; use them when refreshing it in December 2027.
+- Method for seasonal posts: the Meta Ad Library keeps UK, EU and Brazil ads for one year, so last season's real ads can be read there. Works for Mother's Day (US: May 9, 2027; publish by late March) and Easter.

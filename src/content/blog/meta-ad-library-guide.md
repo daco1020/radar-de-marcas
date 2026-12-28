@@ -16,10 +16,10 @@ Most marketers open it once, scroll through a competitor's ads, and close the ta
 Meta built the Ad Library as a transparency tool. According to [Meta's Transparency Center](https://transparency.meta.com/researchtools/ad-library-tools/), people can search **all active ads running across Meta's products**. Some categories get extra detail:
 
 - **Ads about social issues, elections or politics** show spend, reach and who paid for them. They stay in the library for seven years, active or not.
-- **Ads that reach people in the European Union** show more information, such as reach and the audience they were delivered to, and stay archived for one year after their last impression.
+- **Ads that reach people in the EU, the UK or Brazil** show more information, such as reach and the audience they were delivered to, and stay archived for one year after their last impression.
 - **Branded content** on Facebook and Instagram with a "Paid partnership" label is searchable while it's active.
 
-For ordinary commercial ads outside the EU, the library shows the ad itself and a few facts about it while it runs. Once a regular ad stops running, it drops out of view. That detail matters: the library only shows the present, so what you don't record today may be gone next month.
+For ordinary commercial ads anywhere else, the library shows the ad itself and a few facts about it while it runs. Once a regular ad stops running, it drops out of view. That detail matters: the library only shows the present, so what you don't record today may be gone next month.
 
 ## How to search the Meta Ad Library, step by step
 
@@ -50,7 +50,7 @@ Knowing the limits keeps you from drawing the wrong conclusions:
 - **No spend for commercial ads.** Spend figures only exist for political and social issue ads. For a regular brand, you won't see what it paid.
 - **No performance data.** Clicks, conversions and sales are never shown. You can't see which ad sold the most.
 - **No targeting outside the EU.** You won't see who a US or Latin American ad was aimed at.
-- **No history for stopped ads.** Outside the EU, a commercial ad that stops running disappears from the library.
+- **No history for stopped ads.** Outside the EU, the UK and Brazil, a commercial ad that stops running disappears from the library.
 
 So the library shows what a competitor is saying and when, but not whether it worked. The trick is to read the signals that indirectly point to what's working.
 
@@ -116,8 +116,8 @@ Yes. It covers ads across Meta's apps, including Instagram. Use the platform fil
 
 ### Can I see a competitor's old ads?
 
-Only in some cases. Political and social issue ads stay for seven years, and ads delivered in the EU stay for one year after they stop. Other commercial ads disappear from the library once they stop running, so keep your own record.
+Only in some cases. Political and social issue ads stay for seven years, and ads delivered in the EU, the UK or Brazil stay for one year after they stop. Other commercial ads disappear from the library once they stop running, so keep your own record.
 
 ### Is there a Meta Ad Library API?
 
-Yes, but it's limited to political and social issue ads, ads delivered in the EU, and branded content, and it requires access approval. It doesn't return regular commercial ads outside the EU.
+Yes, but it's limited to political and social issue ads, ads delivered in the EU, the UK or Brazil, and branded content, and it requires access approval. It doesn't return regular commercial ads from other countries.

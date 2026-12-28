@@ -145,7 +145,7 @@ Next season, check three to five rivals every Monday from mid-October to early D
 - **Discount on ten fixed products,** so you see the real depth and any price change.
 - **The home page message,** with a screenshot.
 
-Our [guide to finding competitor ads](/blog/competitor-ads-find-and-analyze) covers where to look on each platform, and the [competitor analysis template](/blog/competitor-analysis-template) gives you a table to fill in.
+Our [guide to finding competitor ads](/blog/competitor-ads-find-and-analyze) covers where to look on each platform, and the [competitor analysis template](/blog/competitor-analysis-template) gives you a table to fill in. For the next season on the calendar, see our [Valentine's Day marketing ideas](/blog/valentines-day-marketing-ideas), taken from real ads.
 
 If you'd rather not do that by hand, [REA Marketing](/) builds the report for you. Enter a brand and you get its Meta and TikTok ads, Instagram activity, store discounts and estimated weekly ad spend, online and as a PDF. Your [first report is free](/signup), so you can start with the competitor that worried you most this November.
 
