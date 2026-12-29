@@ -93,7 +93,7 @@ export function usoSiguiente(c: Cuenta): string {
   if (c.gratis) return "This report uses your free report.";
   if (c.saldo > 0)
     return `This report uses 1 credit. You have ${c.saldo} ${c.saldo === 1 ? "credit" : "credits"}.`;
-  return "You've used your free report. Buy credits to order the next one.";
+  return "You've used your free report. Subscribe to order the next one.";
 }
 
 /** Texto corto del estado de la cuenta para el panel y el encabezado. */

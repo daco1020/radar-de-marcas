@@ -18,7 +18,7 @@ import { confirmarPago, crearOrden, type Checkout } from "@/lib/pagos.functions"
 import { textoCuenta, useCuenta, usePaquetes } from "@/lib/cuenta";
 import { cn } from "@/lib/utils";
 
-// Paywall: after the free report, each report costs 1 credit. Credits are bought through Bold.
+// Paywall: after the free report, each report costs 1 credit. Credits come with the monthly plan, paid through Bold.
 type BusquedaCreditos = { motivo?: string; "bold-order-id"?: string; "bold-tx-status"?: string };
 
 export const Route = createFileRoute("/_authenticated/credits")({
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/_authenticated/credits")({
       { title: "Credits · REA Marketing" },
       {
         name: "description",
-        content: "Buy credits to order more marketing reports on your competitors.",
+        content: "30 marketing reports on your competitors every month for USD 19.",
       },
     ],
   }),
@@ -65,29 +65,6 @@ function cargarBold(): Promise<void> {
   });
 }
 
-// Who each plan is for and what sets it apart. What they share goes in INCLUYE, once.
-const PERFIL: Record<string, { para: string; usos: string[] }> = {
-  cinco: {
-    para: "To track your direct competitors",
-    usos: [
-      "Five brands, or the same brand across five seasons",
-      "Compare who spent more, and on which channel",
-    ],
-  },
-  diez: {
-    para: "For agencies or several clients",
-    usos: ["Ten brands or seasons, to split across clients", "Map out a whole category"],
-  },
-  mensual: {
-    para: "For teams that study the market every week",
-    usos: [
-      "{n} new reports every month you pay for",
-      "No automatic charges: renew in one click",
-      "Skip a month and nothing happens: your credits stay put",
-    ],
-  },
-};
-
 const INCLUYE = [
   { icono: Megaphone, t: "Meta ads, Instagram, discounts and searches" },
   { icono: Wallet, t: "Estimated ad spend by channel" },
@@ -107,7 +84,7 @@ function Creditos() {
   const qc = useQueryClient();
   const cuenta = useCuenta();
   const paquetes = usePaquetes();
-  const [comprando, setComprando] = useState<string | null>(null);
+  const [comprando, setComprando] = useState(false);
   const [resultado, setResultado] = useState<null | { estado: string; informes?: number }>(null);
   const orden = search["bold-order-id"];
 
@@ -138,7 +115,7 @@ function Creditos() {
   }, [orden, qc]);
 
   async function comprar(id: string) {
-    setComprando(id);
+    setComprando(true);
     try {
       const r = await crearOrden({ data: { paquete: id } });
       if (!r.checkout) {
@@ -152,28 +129,28 @@ function Creditos() {
     } catch {
       toast.error("Couldn't open the payment. Check your connection and try again.");
     } finally {
-      setComprando(null);
+      setComprando(false);
     }
   }
 
   const c = cuenta.data;
-  const lista = paquetes.data ?? [];
+  const plan = paquetes.data?.find((p) => p.tipo === "mensual");
+  const activo = !!c?.mensualActivo;
   return (
     <div className="space-y-10">
       <div className="rise space-y-4">
         <h1 className="max-w-[720px] text-[34px] leading-[1.05] font-semibold sm:text-[48px]">
-          Order the reports you need, when you need them
+          One plan, 30 reports a month
         </h1>
         <p className="max-w-[620px] text-[16.5px] leading-relaxed text-muted-foreground">
-          Your first report is free. From the second one on, each report uses 1 credit. Buy a pack
-          once, or turn on the monthly plan to get credits every month. Credits never expire, and if
-          a report fails, the credit goes back to your account.
+          Your first report is free. From the second one on, each report uses 1 credit from your
+          monthly plan. Credits you don't use stay in your account.
         </p>
       </div>
 
       {search.motivo === "limite" && !resultado && (
         <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
-          You've used your free report. Pick a pack or the monthly plan to order the next one.
+          You've used your free report. Subscribe to order the next one.
         </div>
       )}
 
@@ -229,104 +206,66 @@ function Creditos() {
         </span>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3 md:items-stretch">
-        {lista.map((p, i) => {
-          const destacado = p.tipo === "mensual";
-          const perfil = PERFIL[p.id];
-          const porInforme = Math.round((p.precio_usd / p.informes) * 100) / 100;
-          const mensual = p.tipo === "mensual";
-          const activo = mensual && !!c?.mensualActivo;
-          return (
-            <Tile
-              key={p.id}
-              style={{ "--d": `${i * 70}ms` } as CSSProperties}
-              className={cn(
-                "rise flex flex-col gap-6 p-7",
-                destacado &&
-                  "border-primary/50 shadow-[0_30px_80px_-40px_rgb(14_138_95_/_0.45)] hover:border-primary/70",
-              )}
+      {plan ? (
+        <Tile
+          style={{ "--d": "70ms" } as CSSProperties}
+          className="rise grid max-w-[860px] gap-8 border-primary/50 p-7 hover:border-primary/70 sm:p-9 md:grid-cols-2 md:gap-12"
+        >
+          <div className="flex flex-col">
+            <h2 className="text-lg font-semibold">{plan.nombre}</h2>
+            <p className="mt-5 flex items-baseline gap-1.5">
+              <span className="text-sm text-muted-foreground">USD</span>
+              <span className="font-display text-6xl font-semibold tabular-nums">
+                {plan.precio_usd}
+              </span>
+              <span className="text-sm text-muted-foreground">/ month</span>
+            </p>
+            <p className="mt-3 text-[15px]">
+              <b className="font-semibold">{plan.informes} credits every month you pay for.</b>{" "}
+              <span className="text-muted-foreground">
+                1 credit is 1 full report: {usd(plan.precio_usd / plan.informes)} each.
+              </span>
+            </p>
+            {activo && c?.mensualHasta && (
+              <p className="mt-4 text-sm font-medium text-primary">
+                Active until {fecha(c.mensualHasta)}
+              </p>
+            )}
+            <Button
+              className="mt-6"
+              size="lg"
+              variant="accent"
+              disabled={comprando}
+              onClick={() => comprar(plan.id)}
             >
-              {destacado && (
-                <span className="absolute -top-3 left-7 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
-                  Best price per report
-                </span>
-              )}
-              <div>
-                <h2 className="text-lg font-semibold">{p.nombre}</h2>
-                {perfil && <p className="mt-1 text-sm text-muted-foreground">{perfil.para}</p>}
-                <p className="mt-5 flex items-baseline gap-1.5">
-                  <span className="text-sm text-muted-foreground">USD</span>
-                  <span className="font-display text-5xl font-semibold tabular-nums">
-                    {p.precio_usd}
-                  </span>
-                  {mensual && <span className="text-sm text-muted-foreground">/ month</span>}
-                </p>
-                <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
-                  <span className="text-muted-foreground">
-                    {usd(porInforme)} per report · {mensual ? "every month" : "one-time payment"}
-                  </span>
-                </p>
-              </div>
-              <ul className="space-y-2.5 border-t pt-5 text-sm">
-                {!mensual && (
-                  <li className="flex gap-2 font-medium">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                    {p.informes} full reports
-                  </li>
-                )}
-                {(perfil?.usos ?? []).map((u) => (
-                  <li key={u} className="flex gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                    {u.replace("{n}", String(p.informes))}
-                  </li>
-                ))}
-              </ul>
-              {activo && c?.mensualHasta && (
-                <p className="mt-auto -mb-3 text-sm font-medium text-primary">
-                  Active until {fecha(c.mensualHasta)}
-                </p>
-              )}
-              <Button
-                className={activo ? "" : "mt-auto"}
-                size="lg"
-                variant={destacado ? "accent" : "outline"}
-                disabled={!!comprando}
-                onClick={() => comprar(p.id)}
-              >
-                {comprando === p.id ? (
-                  <Loader2 className="size-4 animate-spin" aria-hidden />
-                ) : null}
-                {mensual
-                  ? activo
-                    ? "Renew for another month"
-                    : "Start monthly plan"
-                  : `Buy ${p.nombre.toLowerCase()}`}
-              </Button>
-            </Tile>
-          );
-        })}
-        {paquetes.isLoading &&
-          [0, 1, 2].map((i) => (
-            <div key={i} className="h-80 animate-pulse rounded-2xl border bg-card" />
-          ))}
-      </div>
-
-      <div className="rounded-2xl border bg-card p-6">
-        <h2 className="text-base font-semibold">Every plan includes</h2>
-        <ul className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-          {INCLUYE.map(({ icono: Icono, t }) => (
-            <li key={t} className="flex items-start gap-2.5">
-              <Icono className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
+              {comprando && <Loader2 className="size-4 animate-spin" aria-hidden />}
+              {activo ? "Renew for another month" : `Subscribe for USD ${plan.precio_usd}`}
+            </Button>
+            <p className="mt-3 text-[13px] text-muted-foreground">
+              No automatic charges: you renew each month with one click.
+            </p>
+          </div>
+          <ul className="space-y-3.5 border-t pt-6 text-sm md:border-t-0 md:border-l md:pt-1 md:pl-12">
+            {INCLUYE.map(({ icono: Icono, t }) => (
+              <li key={t} className="flex items-start gap-2.5">
+                <Icono className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Tile>
+      ) : paquetes.isLoading ? (
+        <div className="h-80 max-w-[860px] animate-pulse rounded-2xl border bg-card" />
+      ) : (
+        <p className="text-sm text-muted-foreground" role="alert">
+          We couldn't load the plan. Reload the page to try again.
+        </p>
+      )}
 
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <ShieldCheck className="size-4 text-primary" aria-hidden />
         Payments go through Bold, by card, PSE or Nequi. We never see or store your card details.
-        Prices are in US dollars (USD).
+        The price is in US dollars (USD).
       </p>
       <p className="text-sm">
         <Link

@@ -45,7 +45,10 @@ export const crearOrden = createServerFn({ method: "POST" })
       .eq("id", data.paquete)
       .eq("activo", true)
       .maybeSingle();
-    if (!p) return { error: "That pack doesn't exist." };
+    if (!p)
+      return {
+        error: "That plan isn't available anymore. Reload the page to see the current one.",
+      };
     const orderId =
       `REA-${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`.toUpperCase();
     const { error } = await db.from("pagos").insert({

@@ -70,9 +70,10 @@ select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_job
 - Cada cuenta tiene **1 informe gratis**. Desde el segundo, cada informe usa **1 crédito**; sin créditos, la base
   de datos rechaza el informe (`SIN_CREDITOS`, trigger `cobrar_informe`) y la app lleva a `/creditos`.
   Si un informe pagado termina en error, el crédito vuelve solo (`devolver_credito`).
-- Planes activos: 5 informes (USD 49), 10 informes (USD 89) y plan mensual (USD 199 por 30 créditos al mes,
-  `paquetes.tipo = 'mensual'`). El plan mensual no cobra solo: cada pago suma 30 créditos y extiende
-  `creditos.mensual_hasta` un mes. El paquete de 1 informe quedó inactivo (el primero es gratis).
+- Un solo plan activo desde el 29/12/2026: suscripción mensual, USD 19 por 30 créditos
+  (`paquetes.tipo = 'mensual'`). Los paquetes sueltos quedaron inactivos. El precio también está escrito en la
+  portada (`src/routes/index.tsx`), el panel (`panel.tsx`) y `/credits` (`credits.tsx`). El plan mensual no cobra solo: cada pago suma 30 créditos y extiende
+  `creditos.mensual_hasta` un mes.
 - Tablas: `paquetes` (precios en USD, editables sin tocar código), `creditos` (saldo; `ilimitado` para el equipo),
   `pagos` (órdenes de Bold). La columna `reports.uso` dice si el informe fue `gratis`, `credito` o `ilimitado`.
 - Pago: `src/lib/pagos.functions.ts` crea la orden con la firma de integridad
@@ -84,5 +85,5 @@ Para activarlo:
 1. En Lovable → Cloud → Secrets: `BOLD_IDENTITY_KEY` (llave de identidad) y `BOLD_SECRET_KEY` (llave secreta).
    Para probar, usa primero las llaves de prueba de Bold (tarjeta de prueba VISA 4111111111111111).
 2. En panel.bold.co → Integraciones → Webhooks: URL `https://radar-de-marcas-rea.lovable.app/api/public/bold-webhook`.
-3. Cambiar precios: `update paquetes set precio_usd = 15 where id = 'uno';`
+3. Cambiar precios: `update paquetes set precio_usd = 19 where id = 'mensual';` y los textos indicados arriba.
 4. Dar acceso sin límite a una cuenta: `update creditos set ilimitado = true where user_id = '<id>';`

@@ -59,7 +59,7 @@ export function SaldoCreditos({ c }: { c: Cuenta }) {
               : "text-muted-foreground transition-colors group-hover:text-primary",
           )}
         >
-          {vacio ? "Buy credits →" : c.ilimitado ? "See packs" : `${detalle} · Buy more`}
+          {vacio ? "Subscribe →" : c.ilimitado ? "See plan" : `${detalle} · Get more`}
         </span>
       </span>
     </Link>

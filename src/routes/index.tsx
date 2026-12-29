@@ -106,7 +106,7 @@ const FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Your first report is free. After that you choose: a pack of credits that never expire (USD 49 for 5 reports or USD 89 for 10) or the monthly plan (USD 199 a month for 30 reports). You pay through Bold (card, PSE or Nequi), and if a report fails, the credit goes back to your account.",
+    a: "Your first report is free. After that there's one plan: USD 19 a month for 30 credits, and each report uses 1. You pay through Bold (card, PSE or Nequi) and renew each month yourself, with no automatic charges. Credits you don't use don't expire, and if a report fails, the credit goes back to your account.",
   },
   {
     q: "What format does it come in?",

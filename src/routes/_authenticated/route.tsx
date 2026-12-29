@@ -115,7 +115,7 @@ function Layout() {
                 {c.ilimitado
                   ? "Unlimited"
                   : n === 0
-                    ? "Buy credits"
+                    ? "Get credits"
                     : `${n} ${n === 1 ? "report available" : "reports available"}`}
               </Link>
             )}

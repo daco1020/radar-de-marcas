@@ -216,11 +216,11 @@ function Panel() {
               <p className="text-sm">
                 <b>You've used your free report.</b>{" "}
                 <span className="text-muted-foreground">
-                  Keep going with a credit pack or the monthly plan, from USD 6.63 per report.
+                  Keep going with the monthly plan: 30 reports for USD 19.
                 </span>
               </p>
               <Button asChild size="sm" variant="accent">
-                <Link to="/credits">See packs</Link>
+                <Link to="/credits">See the plan</Link>
               </Button>
             </div>
           )}
@@ -240,7 +240,7 @@ function Panel() {
             {sinCredito ? (
               <Button asChild>
                 <Link to="/credits" search={{ motivo: "limite" }}>
-                  Buy credits{" "}
+                  Get credits{" "}
                   <ArrowRight className="transition-transform group-hover/btn:translate-x-0.5" />
                 </Link>
               </Button>
