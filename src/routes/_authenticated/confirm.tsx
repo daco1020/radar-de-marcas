@@ -124,7 +124,7 @@ function Confirmar() {
         </p>
         {!periodoValido(period) && (
           <p className="mt-2 text-sm text-destructive">
-            Those months aren't valid. Go back and pick 1 to 3 months of 2026.
+            Those months aren't valid. Go back and pick 1 to 3 months of the same year.
           </p>
         )}
       </div>

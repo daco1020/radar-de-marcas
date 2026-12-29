@@ -48,6 +48,11 @@ Los informes se generan dentro de la app, sin ningún computador encendido:
 - Desde el 9 dic 2026 la app y el informe están en inglés. `src/motor/plantilla.ts` (CSS y JS del informe) se
   editan a mano en la app; `gen_plantilla.py` ya no se usa (la volvería a poner en español). El diseño del informe (oscuro en la web,
   claro en el PDF, mismas fuentes y verde de la landing) está en `CSS` dentro de `plantilla.ts`.
+- El motor sirve para cualquier año desde 2026: las claves de cada temporada salen del periodo (`PER.Y`, el año del
+  informe, y `PER.Y0`, el anterior). Los nombres con 26/25 (`ig_posts_26`, `spend_2026`…) son históricos y significan
+  «este año» y «el anterior». Un informe no puede mezclar dos años (dic–ene).
+- Antes de tocar el motor, guarda una referencia con `bun scripts/instantanea.ts <carpeta> <clave> <salida>`, repite
+  después y compara con `diff`.
 - `PARIDAD_HTML=<ruta> bun scripts/paridad.ts …` guarda el informe del motor TS para verlo en el navegador.
 - Para comparar con el motor de Python: `bun scripts/paridad.ts <carpeta del informe> <clave>`. Los números
   (métricas, semanas, gasto) deben salir iguales; los textos ya no, porque el motor de Python sigue en español.

@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Automatic narrative built from the computed data (no invented text). Ported from informes/scripts/narr_auto.py.
+import { notaIA } from "./ai_respuestas";
 import { tierRate } from "./constantes";
 import { MES3, difDias, min, type Fecha } from "./fechas";
 import { cita, usd, usdr, corte, fecha, masComunes, n, pct, pl, pyRound, ws, xf } from "./formato";
-import type { Ventana } from "./periodo";
+import { blackFriday, type Ventana } from "./periodo";
 
 export type Entradas = {
   name: string;
@@ -17,23 +18,24 @@ export type Entradas = {
 };
 
 export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }: Entradas): any {
+  const { Y, Y0 } = PER;
   const LEG = PER.legacy,
     TODAY = PER.TODAY,
     WL = PER.wl,
     MESES = PER.meses;
-  const W26 = [PER.start["2026"], PER.end["2026"]],
-    W25 = [PER.start["2025"], PER.end["2025"]];
-  const ig26 = ig.filter((r) => W26[0]! <= r.date && r.date <= W26[1]!),
-    ig25 = ig.filter((r) => W25[0]! <= r.date && r.date <= W25[1]!);
-  const fin = min(PER.end["2026"], TODAY);
-  const RANGO = `between ${fecha(PER.start["2026"])} and ${fecha(fin)}`;
-  const BFD: Fecha | null = PER.bf["2026"] != null ? "2026-11-27" : null;
+  const W26 = [PER.start[Y]!, PER.end[Y]!] as const,
+    W25 = [PER.start[Y0]!, PER.end[Y0]!] as const;
+  const ig26 = ig.filter((r) => W26[0] <= r.date && r.date <= W26[1]),
+    ig25 = ig.filter((r) => W25[0] <= r.date && r.date <= W25[1]);
+  const fin = min(PER.end[Y]!, TODAY);
+  const RANGO = `between ${fecha(PER.start[Y]!)} and ${fecha(fin)}`;
+  const BFD: Fecha | null = PER.bf[Y] != null ? blackFriday(Y) : null;
   const EV = BFD ? "Black Friday" : "your biggest sales date";
   const SEM = BFD ? "Black Friday week" : "your peak sales weeks";
-  const CERRADO = (PER.month_end ?? PER.end["2026"]) < TODAY;
+  const CERRADO = (PER.month_end ?? PER.end[Y]!) < TODAY;
   const C = m.catalog ?? null;
-  const s26 = m.search["2026"],
-    s25 = m.search["2025"];
+  const s26 = m.search[Y],
+    s25 = m.search[Y0];
   const rango = LEG
     ? Array.from({ length: 8 }, (_, i) => -9 + i)
     : Array.from({ length: PER.WMAX - PER.WMIN + 1 }, (_, i) => PER.WMIN + i);
@@ -48,13 +50,13 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     nv25 = ig25.filter((r) => +r.views).length;
   const small = nv26 < 15 || nv25 < 15;
   const sample = small
-    ? ` (small sample: ${nv26} posts with views in 2026 and ${nv25} in 2025)`
+    ? ` (small sample: ${nv26} posts with views in ${Y} and ${nv25} in ${Y0})`
     : "";
   const sp = m.spend_2026;
   const tt_owned = m.tt_views.owned ?? 0,
     tt_cre = m.tt_views.creator ?? 0;
   const dupe_v = (m.tt_views.replica_or_wholesale ?? 0) + (m.tt_views.reseller ?? 0);
-  const starts: [string, number][] = m.meta_starts.filter(([d]: [string, number]) => d >= W26[0]!);
+  const starts: [string, number][] = m.meta_starts.filter(([d]: [string, number]) => d >= W26[0]);
   const top_day = starts.length ? starts.reduce((a, b) => (b[1] > a[1] ? b : a)) : null;
   const wl = (k: string, def: string) => WL[+k] ?? def;
 
@@ -67,7 +69,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     if (!cal.some((c) => c[0] === fecha(r.date) || c[1].includes(corte(cap, 50))))
       cal.push([fecha(r.date), `Instagram: “${cap}”`]);
   }
-  for (const t of tl) if (t.season === "2026") cal.push([fecha(t.date), t.move]);
+  for (const t of tl) if (t.season === Y) cal.push([fecha(t.date), t.move]);
   cal = cal
     .map((c, i) => [c, i] as const)
     .sort((a, b) => {
@@ -124,7 +126,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
           : !CERRADO
             ? "; weeks that haven't ended yet don't count"
             : ""),
-      `same weeks in 2025: ${xf(av25)} (${wl(WREF, "W-2")}: ${xf(s25[WREF])})`,
+      `same weeks in ${Y0}: ${xf(av25)} (${wl(WREF, "W-2")}: ${xf(s25[WREF])})`,
       g_dem[0],
       g_dem[1],
       "medium",
@@ -174,11 +176,11 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     didnt: string[] = [];
   if (chg != null)
     (chg >= 0 ? worked : didnt).push(
-      `Median views per Instagram post: ${n(med26)}, against ${n(med25)} in 2025 (${chg >= 0 ? "+" : ""}${chg}%)${sample}.`,
+      `Median views per Instagram post: ${n(med26)}, against ${n(med25)} in ${Y0} (${chg >= 0 ? "+" : ""}${chg}%)${sample}.`,
     );
   if (av26 != null)
     (g_dem[0] === "pass" ? worked : g_dem[0] === "fail" ? didnt : worked).push(
-      `Brand searches in ${MESES}: ${xf(av26)} normal, against ${xf(av25)} in 2025.`,
+      `Brand searches in ${MESES}: ${xf(av26)} normal, against ${xf(av25)} in ${Y0}.`,
     );
   if (m.tt_ads)
     worked.push(`${pl(m.tt_ads, "boosted TikTok video")} with ${n(m.tt_ads_views)} plays.`);
@@ -192,11 +194,11 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     worked.push(`Prices held: only ${pct(C.share)} of the catalog discounted.`);
   const ai_n = Object.values(m.ai).filter(Boolean).length;
   (ai_n ? worked : didnt).push(
-    `ChatGPT names it in ${ai_n} of 3 clothes-shopping questions in Colombia.`,
+    `ChatGPT names it in ${ai_n} of 3 clothes-shopping questions in Colombia${notaIA(Y)}.`,
   );
   if (m.ig_posts_26 < m.ig_posts_25 * 0.85)
     didnt.push(
-      `Posted less on Instagram: ${m.ig_posts_26} against ${m.ig_posts_25} over the same days in 2025.`,
+      `Posted less on Instagram: ${m.ig_posts_26} against ${m.ig_posts_25} over the same days in ${Y0}.`,
     );
   if (m.meta_total && m.meta_total !== m.meta_ads)
     didnt.push(
@@ -441,7 +443,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
   if (chg != null && chg < -20 && !small)
     skip.push(["Slowing down on Instagram", `Median views fell ${Math.abs(chg)}%.`]);
   if (!m.ig_first_holiday_26)
-    skip.push(["Leaving Instagram out of the campaign", "There are no seasonal posts in 2026."]);
+    skip.push(["Leaving Instagram out of the campaign", `There are no seasonal posts in ${Y}.`]);
   skip = skip.slice(0, 2);
   if (!skip.length)
     skip = LEG
@@ -475,11 +477,11 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
       : "") +
     `: ${k("holiday")} seasonal, ${k("offer")} offer and ${k("launch")} launch. ` +
     (top_day ? `The day with the most new ads was ${fecha(top_day[0])} (${top_day[1]}). ` : "") +
-    `On Instagram it posted ${m.ig_posts_26} times ${RANGO} (${m.ig_posts_25} in 2025), with a median of ${n(med26)} views. ` +
+    `On Instagram it posted ${m.ig_posts_26} times ${RANGO} (${m.ig_posts_25} in ${Y0}), with a median of ${n(med26)} views. ` +
     (C
       ? `${pct(C.share)} of its checked catalog is marked down, with a typical discount of ${pct(C.median_depth)}.`
       : "It has no readable public catalog.");
-  const bf25 = PER.bf["2025"];
+  const bf25 = PER.bf[Y0];
   const s25vals = Object.values(s25).filter((v) => v != null) as number[];
   const res25v =
     bf25 != null
@@ -505,7 +507,7 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     prep25: f25 ? fecha(f25.date) : "not seen",
     prep25_note: f25 ? corte(ws(f25.caption), 90) : "No offer posts on Instagram",
     res25: `Searches at ${xf(res25v)}`,
-    res25_note: bf25 != null ? "Black Friday week 2025" : `its best week of ${MESES} 2025`,
+    res25_note: bf25 != null ? `Black Friday week ${Y0}` : `its best week of ${MESES} ${Y0}`,
     calendar: cal,
     calendar_note:
       "Dates taken from Instagram posts, Meta ads and the website. Instagram quotes appear exactly as the brand posted them.",
@@ -532,8 +534,8 @@ export function narrativa({ name: NAME, catalog_note, m, ig, tl, ads, ttl, PER }
     ],
     patterns: [
       `Meta messages: ${k("holiday")} seasonal, ${k("offer")} offer, ${k("launch")} launch and ${k("brand")} brand.`,
-      `Instagram 2026: ${t26("launch")} launches, ${t26("offer")} offers and ${t26("holiday")} seasonal.`,
-      `First seasonal post: ${m.ig_first_holiday_26 ? fecha(m.ig_first_holiday_26) : "none in 2026"}; in 2025: ${m.ig_first_holiday_25 ? fecha(m.ig_first_holiday_25) : "none"}.`,
+      `Instagram ${Y}: ${t26("launch")} launches, ${t26("offer")} offers and ${t26("holiday")} seasonal.`,
+      `First seasonal post: ${m.ig_first_holiday_26 ? fecha(m.ig_first_holiday_26) : `none in ${Y}`}; in ${Y0}: ${m.ig_first_holiday_25 ? fecha(m.ig_first_holiday_25) : "none"}.`,
     ],
     tests,
     worked,

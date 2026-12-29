@@ -65,4 +65,35 @@ describe("MonthRangePicker", () => {
     expect(valor()).toBe("2026-10_2026-11");
     expect(screen.getByText(/The current month is partial/)).toBeTruthy();
   });
+
+  it("en 2026 no muestra el selector de año", () => {
+    render(<Harness />);
+    expect(screen.queryByRole("group", { name: "Year" })).toBeNull();
+  });
+
+  it("desde 2027 deja cambiar de año y elegir sus meses", () => {
+    vi.setSystemTime(new Date(2027, 0, 15));
+    render(<Harness inicial="2026-11_2026-12" />);
+    expect((mes("December") as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "2027" }));
+    const ene = screen.getByRole("button", { name: "January 2027" });
+    expect(ene.getAttribute("aria-pressed")).toBe("false");
+    expect(
+      (screen.getByRole("button", { name: /^February 2027/ }) as HTMLButtonElement).disabled,
+    ).toBe(true);
+    fireEvent.click(ene);
+    fireEvent.click(ene);
+    expect(valor()).toBe("2027-01_2027-01");
+    expect(screen.getByText(/same months of 2026/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Last 2 months" }));
+    expect(valor()).toBe("2026-11_2026-12");
+    expect((mes("November") as HTMLButtonElement).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("a comienzos de año esconde los atajos que no caben en el año", () => {
+    vi.setSystemTime(new Date(2027, 1, 10));
+    render(<Harness inicial="2027-01_2027-01" />);
+    expect(screen.getByRole("button", { name: "Last month" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Last 3 months" })).toBeNull();
+  });
 });

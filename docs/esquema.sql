@@ -95,11 +95,13 @@ create policy "archivos propios: leer" on storage.objects
   );
 
 -- ---------- motor en la nube (26 nov 2026) ----------
--- Periodos por meses (de 1 a 3 meses de 2026) además del original 'oct-nov-2026'.
+-- Periodos por meses (de 1 a 3 meses del mismo año, desde 2026) además del original 'oct-nov-2026'.
 alter table public.reports drop constraint if exists reports_period_check;
 alter table public.reports add constraint reports_period_check check (
   period = 'oct-nov-2026'
-  or (period ~ '^2026-(0[1-9]|1[0-2])_2026-(0[1-9]|1[0-2])$'
+  or (period ~ '^20[0-9]{2}-(0[1-9]|1[0-2])_20[0-9]{2}-(0[1-9]|1[0-2])$'
+      and substr(period, 1, 4)::int >= 2026
+      and substr(period, 9, 4) = substr(period, 1, 4)
       and substr(period, 14, 2)::int >= substr(period, 6, 2)::int
       and substr(period, 14, 2)::int - substr(period, 6, 2)::int <= 2)
 );

@@ -248,8 +248,8 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
   // Búsquedas semanales de la marca en Colombia (Google Trends vía DataForSEO), dos temporadas.
   async busquedas(c) {
     const s = (c.st.sr ??= { y: 0, rows: [] as any[] });
-    const y = (["2025", "2026"] as Temporada[])[s.y]!;
-    const [f, t] = c.PER.trend[y];
+    const y = [c.PER.Y0, c.PER.Y][s.y]!;
+    const [f, t] = c.PER.trend[y]!;
     const ll = await (c.llamar ?? tregHttp)(
       c.token,
       "dataforseo.x.keywords-data-dataforseo-trends-explore-live",
@@ -272,7 +272,7 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
       const pts = g.map(
         (p) =>
           [
-            divPiso(difDias(p.date_from, c.PER.D0[y]), 7),
+            divPiso(difDias(p.date_from, c.PER.D0[y]!), 7),
             p.values[0],
             p.date_from,
             p.missing_data,
@@ -306,8 +306,8 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
   async web(c) {
     const moves: any[] = (await c.A.leer("data/moves_extra.json")) ?? [];
     if (
-      c.PER.start["2026"] <= c.today &&
-      c.today <= c.PER.end["2026"] &&
+      c.PER.start[c.PER.Y]! <= c.today &&
+      c.today <= c.PER.end[c.PER.Y]! &&
       !moves.some((m) => m.auto)
     ) {
       const ll = await (c.llamar ?? tregHttp)(c.token, "treg.web.extract", {
@@ -322,7 +322,7 @@ export const PASOS_DATOS: Record<string, (c: Ctx) => Promise<boolean>> = {
       if (title)
         moves.push({
           date: c.today,
-          season: "2026",
+          season: c.PER.Y,
           channel: "Site & offers",
           move:
             `The website opens with: “${title.slice(0, 90)}”` +

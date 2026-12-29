@@ -133,8 +133,8 @@ const PK = await elegirImagenes(
     ig: r.ig_owned,
     tt: r.tiktok_labeled,
     cat: r.catalog_norm,
-    W26: [PER.start["2026"], PER.end["2026"]],
-    W25: [PER.start["2025"], PER.end["2025"]],
+    W26: [PER.start[PER.Y]!, PER.end[PER.Y]!],
+    W25: [PER.start[PER.Y0]!, PER.end[PER.Y0]!],
   },
   dl,
 );

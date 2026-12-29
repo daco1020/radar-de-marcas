@@ -81,7 +81,7 @@ export function BlogShell({ children, actual }: { children: ReactNode; actual?: 
           <span className="disp font-semibold" style={{ color: "var(--fg)" }}>
             REA <span style={{ color: "var(--acc)" }}>Marketing</span>
           </span>
-          <span>© 2026 REA Marketing · Colombia</span>
+          <span>© {new Date().getFullYear()} REA Marketing · Colombia</span>
           <span className="flex gap-5">
             <Link to="/blog" className="navlink">
               Blog

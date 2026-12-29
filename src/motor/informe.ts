@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Builds the HTML report (web and print versions). Ported from informes/scripts/build_generic_es.py, in English.
+import { notaIA } from "./ai_respuestas";
 import { CSS, IX_CSS, IX_JS, JS } from "./plantilla";
 import { corte, n, pct, pl, precio, pyRound, usd, xf } from "./formato";
 import { MES3, difDias, min, suma, type Fecha } from "./fechas";
-import type { Ventana } from "./periodo";
+import { etiqueta, type Ventana } from "./periodo";
 
 export type EntradaInforme = {
   CFG: { name: string; ig: string; tt: string; catalog_note?: string };
@@ -110,28 +111,29 @@ const maxPor = <T>(xs: T[], f: (x: T) => number): T | null =>
 
 export function armarInforme(E: EntradaInforme): string {
   const { CFG, PER, M, N, PK, vol, spend, timeline, ads, tta, tt, ig, img } = E;
+  const { Y, Y0 } = PER;
   const NAME = CFG.name,
     LEG = PER.legacy,
     MESES = PER.meses,
     TIT = PER.titulo,
     TODAY = PER.TODAY;
-  const S26 = PER.start["2026"],
-    E26 = PER.end["2026"],
-    S25 = PER.start["2025"],
-    E25 = PER.end["2025"];
+  const S26 = PER.start[Y]!,
+    E26 = PER.end[Y]!,
+    S25 = PER.start[Y0]!,
+    E25 = PER.end[Y0]!;
   const FIN = min(E26, TODAY);
   const CERRADO = (PER.month_end ?? E26) < TODAY;
   const RANGO_TXT = `${fecha(S26)} to ${fecha(FIN)}`;
   const LEIDO = `${fecha(TODAY)}, ${TODAY.slice(0, 4)}`;
   const WLAB = PER.wl,
-    BFW = PER.bf["2026"];
+    BFW = PER.bf[Y];
   const wl = (w: number, def?: string) => WLAB[w] ?? def ?? `W${w}`;
 
   let js = JS.replace(
     "__CAP26__",
     LEG
       ? "'Sep 25 to Dec 3, 2026: all of October and November. The week of Nov 27 isn\\'t in yet.'"
-      : `'${fecha(S26)} to ${fecha(E26)}, 2026: all of ${MESES}.` +
+      : `'${fecha(S26)} to ${fecha(E26)}, ${Y}: all of ${MESES}.` +
           (E26 > TODAY ? ` Weeks after ${fecha(TODAY)} aren\\'t in yet.` : "") +
           "'",
   );
@@ -139,16 +141,17 @@ export function armarInforme(E: EntradaInforme): string {
     "__CAP25__",
     LEG
       ? "'Sep 26 to Dec 4, 2025: all of October and November. Only what is still visible a year later: Google ads, Instagram posts and campaigns.'"
-      : `'${fecha(S25)} to ${fecha(E25)}, 2025: all of ${MESES}. Only what is still visible a year later: Google ads, Instagram posts and campaigns.'`,
+      : `'${fecha(S25)} to ${fecha(E25)}, ${Y0}: all of ${MESES}. Only what is still visible a year later: Google ads, Instagram posts and campaigns.'`,
   );
-  js = js.split("__MARCA__").join(NAME);
+  const conAnio = (t: string) => t.split("__Y0__").join(Y0).split("__Y__").join(Y);
+  js = conAnio(js).split("__MARCA__").join(NAME);
 
   // ---------- weeks ----------
   const weeks: Record<string, any[]> = {};
-  for (const y of ["2025", "2026"] as const) {
+  for (const y of [Y0, Y]) {
     const wsArr: any[] = [];
     for (let w = PER.WMIN; w <= PER.WMAX; w++) {
-      const start = suma(PER.D0[y], 7 * w);
+      const start = suma(PER.D0[y]!, 7 * w);
       const future = start > TODAY;
       const partial = !future && suma(start, 6) > TODAY;
       const units: Record<string, number> = Object.fromEntries(CH.map((c) => [c, 0]));
@@ -190,9 +193,9 @@ export function armarInforme(E: EntradaInforme): string {
       weeks[y]!.filter((w) => !w.future),
       f,
     );
-  const bwUnits = best("2026", (w) => sum(w.units)),
-    bwSp = best("2026", (w) => ST.reduce((s, t) => s + w.spend[t][1], 0));
-  const bw25 = best("2025", (w) => sum(w.units));
+  const bwUnits = best(Y, (w) => sum(w.units)),
+    bwSp = best(Y, (w) => ST.reduce((s, t) => s + w.spend[t][1], 0));
+  const bw25 = best(Y0, (w) => sum(w.units));
   const wlab = (w: any) => (WLAB[w.w] === "BF" ? "BF week" : wl(w.w)) + `, ${w.label}`;
   const R26 = [
     ["Started preparing", N.prep26 ?? "—", N.prep26_note ?? ""],
@@ -211,7 +214,7 @@ export function armarInforme(E: EntradaInforme): string {
   const R25 = [
     ["Started preparing", N.prep25 ?? "—", N.prep25_note ?? ""],
     ["Biggest push", wlab(bw25), `${sum(bw25.units)} active units`],
-    ["Highest est. spend", "own content", "2025 ads are no longer in the Meta Ad Library"],
+    ["Highest est. spend", "own content", `${Y0} ads are no longer in the Meta Ad Library`],
     ["Result", N.res25 ?? "Sales not public", N.res25_note ?? ""],
   ];
   const data = {
@@ -278,7 +281,7 @@ export function armarInforme(E: EntradaInforme): string {
     let s =
       '<details><summary>See the week-by-week table</summary><div class="tbl"><table class="stack"><thead><tr><th>Week</th><th>What ran</th><th>Units</th><th>Est. spend (range)</th><th>Searches vs. normal</th><th>Views</th></tr></thead><tbody>';
     const omit: string[] = [];
-    for (const wk of weeks["2026"]!) {
+    for (const wk of weeks[Y]!) {
       const lab = `${wl(wk.w)} · ${wk.label}`;
       if (wk.future) {
         s += `<tr><td>${lab}</td><td colspan="5" class="muted">not in yet</td></tr>`;
@@ -309,9 +312,9 @@ export function armarInforme(E: EntradaInforme): string {
   const summary = (tint: string, budget: string, note: string, did: string[], when: string[]) =>
     `<div class="summary"><div class="${tint}"><span class="lbl">Estimated budget</span><span class="big">${budget}</span><span class="muted">${note}</span></div><div class="${tint}"><span class="lbl">What ${esc(NAME)} did</span>${bullets(did)}</div><div class="${tint}"><span class="lbl">When</span>${bullets(when)}</div></div>`;
 
-  const D = difDias(TODAY, PER.D0["2026"]);
-  const s26 = M.search["2026"],
-    s25 = M.search["2025"];
+  const D = difDias(TODAY, PER.D0[Y]!);
+  const s26 = M.search[Y],
+    s25 = M.search[Y0];
   const H: string[] = [];
   const a = (x: string) => H.push(x);
   a(
@@ -338,7 +341,7 @@ export function armarInforme(E: EntradaInforme): string {
     .slice(-4);
   const metaDe = M.meta_total && M.meta_total !== M.meta_ads ? ` of ${M.meta_total}` : "";
   a(`<header class="hero">
-<div class="badges"><span class="pill solid">${LEG ? "D" + D : weeks["2026"]!.length + " weeks"}</span><span class="lbl">Colombia · ${TIT} · read on ${LEIDO}</span></div>
+<div class="badges"><span class="pill solid">${LEG ? "D" + D : weeks[Y]!.length + " weeks"}</span><span class="lbl">Colombia · ${TIT} · read on ${LEIDO}</span></div>
 <h1>${esc(NAME)}: marketing teardown, ${TIT}</h1>
 <p>${N.hero}</p>
 <div class="badges"><span class="lbl">Verdict</span><span class="pill verdict">${!LEG && CERRADO ? "No sales data" : "Too early to tell"}</span><span class="muted" style="font-size:13px">${esc(N.verdict_line)}</span></div>
@@ -346,11 +349,11 @@ export function armarInforme(E: EntradaInforme): string {
 <div class="kpi"><span>Active Meta ads</span><b>${M.meta_ads}${metaDe}</b><span>${N.kpi_ads_note ?? ""}</span></div>
 ${kpiCat}
 <div class="kpi"><span>Estimated spend, ${RANGO_TXT}</span><b>${usd(tot[0 + 1])}</b><span>range ${usd(tot[0])} to ${usd(tot[2])}</span></div>
-<div class="kpi"><span>Median Instagram views</span><b>${n(M.ig_median_26)}</b><span>same months of 2025: ${n(M.ig_median_25)}</span></div>
+<div class="kpi"><span>Median Instagram views</span><b>${n(M.ig_median_26)}</b><span>same months of ${Y0}: ${n(M.ig_median_25)}</span></div>
 </div>
 <div class="print-only toc-print"><span class="lbl">Contents</span><ol>
 <li><b>${cap1(MESES)} calendar.</b> Every offer and campaign, in order.</li>
-<li><b>Part 1 · What ${esc(NAME)} did.</b> The 2026 and 2025 timelines and each channel week by week.</li>
+<li><b>Part 1 · What ${esc(NAME)} did.</b> The ${Y} and ${Y0} timelines and each channel week by week.</li>
 <li><b>Prices and moves.</b> Catalog discounts and every dated move.</li>
 <li><b>Part 2 · Did it work?</b> Sales signals, searches and the verdict with its six tests.</li>
 <li><b>What to copy and what to avoid.</b> Concrete plays to apply.</li></ol>
@@ -370,7 +373,7 @@ ${kpiCat}
   const timelineBlock = (pre: string, title: string) => {
     const seg = pre
       ? ""
-      : `<div class="seg"><div class="opts" role="tablist" aria-label="Season" id="seasonSeg"><button role="tab" aria-selected="true" data-s="2026">${cap1(TIT)}</button><button role="tab" aria-selected="false" data-s="2025">${cap1(MESES)} 2025</button></div></div>`;
+      : `<div class="seg"><div class="opts" role="tablist" aria-label="Season" id="seasonSeg"><button role="tab" aria-selected="true" data-s="${Y}">${cap1(TIT)}</button><button role="tab" aria-selected="false" data-s="${Y0}">${cap1(MESES)} ${Y0}</button></div></div>`;
     return `<div class="card ${pre ? "print-only" : ""}"><div class="pane-title">${title}</div>${seg}<p class="cap" id="${pre}seasonCap"></p><div class="readouts" id="${pre}readouts"></div><div class="chart" id="${pre}tlChart"></div><div class="legend" id="${pre}tlLegend"></div>
 <h3 style="margin-top:6px">Where the money most likely went, in order</h3><div id="${pre}moneyOrder" class="note" style="color:var(--fg)"></div><div class="lanes" id="${pre}lanes"></div></div>`;
   };
@@ -378,9 +381,9 @@ ${kpiCat}
     `<section id="timeline"><h2>Week by week: when ${esc(NAME)} pushed, where, and what it cost</h2>`,
   );
   a(timelineBlock("", cap1(TIT)));
-  a(timelineBlock("p25_", cap1(MESES) + " 2025"));
+  a(timelineBlock("p25_", cap1(MESES) + ` ${Y0}`));
   a(`<div class="note"><span><b>Rates used (all are estimates).</b> Meta ads and boosted TikTok videos: USD 23 per active ad per day (USD 8 to USD 62), a rate adjusted to the cost of advertising in Colombia. Own content: USD 500 per post (USD 150 to 1,500). A post with a creator or co-author: USD 1,500 (USD 750 to 2,500) when their size is unknown; otherwise by follower count (from USD 75 for accounts under 10k to USD 10,000 for over a million). Gifted product: about USD 35. Store prices are in Colombian pesos and are converted at COP 4,000 per dollar.</span>
-<span><b>Not estimated:</b> Google Ads (there is no budget source for Colombia; its active ads only count as units), discounts, shipping, email, SMS, WhatsApp and team hours. <b>No data:</b> 2025 Meta ads (outside the EU, the library only keeps active ones) and 2025 TikTok creators.</span></div></section>`);
+<span><b>Not estimated:</b> Google Ads (there is no budget source for Colombia; its active ads only count as units), discounts, shipping, email, SMS, WhatsApp and team hours. <b>No data:</b> ${Y0} Meta ads (outside the EU, the library only keeps active ones) and ${Y0} TikTok creators.</span></div></section>`);
 
   // ---------- channels ----------
   const ttv = M.tt_views,
@@ -499,18 +502,18 @@ ${kpiCat}
     usd(spv("Making owned posts")),
     `${usd(spv("Making owned posts", 0))} to ${usd(spv("Making owned posts", 2))} · own posts on Instagram and TikTok × USD 500.`,
     [
-      `${M.ig_posts_26} Instagram posts between ${fecha(S26)} and ${fecha(FIN)}, 2026, against ${M.ig_posts_25} over the same days of 2025.`,
-      `By topic in 2026: ${t26.launch ?? 0} launch, ${t26.offer ?? 0} offer, ${t26.holiday ?? 0} seasonal (Black Friday) and ${t26.brand ?? 0} brand. In 2025: ${t25.launch ?? 0}, ${t25.offer ?? 0}, ${t25.holiday ?? 0} and ${t25.brand ?? 0}.`,
-      `Median views per post: ${n(M.ig_median_26)}, against ${n(M.ig_median_25)} in 2025 (${M.ig_median_26 >= M.ig_median_25 ? "+" : ""}${pyRound((M.ig_median_26 / Math.max(M.ig_median_25, 1) - 1) * 100)}%). On TikTok, ${ttk.owned ?? 0} own videos with ${n(ttv.owned ?? 0)} views.`,
+      `${M.ig_posts_26} Instagram posts between ${fecha(S26)} and ${fecha(FIN)}, ${Y}, against ${M.ig_posts_25} over the same days of ${Y0}.`,
+      `By topic in ${Y}: ${t26.launch ?? 0} launch, ${t26.offer ?? 0} offer, ${t26.holiday ?? 0} seasonal (Black Friday) and ${t26.brand ?? 0} brand. In ${Y0}: ${t25.launch ?? 0}, ${t25.offer ?? 0}, ${t25.holiday ?? 0} and ${t25.brand ?? 0}.`,
+      `Median views per post: ${n(M.ig_median_26)}, against ${n(M.ig_median_25)} in ${Y0} (${M.ig_median_26 >= M.ig_median_25 ? "+" : ""}${pyRound((M.ig_median_26 / Math.max(M.ig_median_25, 1) - 1) * 100)}%). On TikTok, ${ttk.owned ?? 0} own videos with ${n(ttv.owned ?? 0)} views.`,
       ...(NA["Owned social"] ?? []),
     ],
     [
       M.ig_first_holiday_26
-        ? `First seasonal post in 2026: ${fechaLarga(M.ig_first_holiday_26)}.`
-        : "No Black Friday posts in 2026 so far.",
+        ? `First seasonal post in ${Y}: ${fechaLarga(M.ig_first_holiday_26)}.`
+        : `No Black Friday posts in ${Y} so far.`,
       M.ig_first_holiday_25
-        ? `In 2025: ${fechaLarga(M.ig_first_holiday_25)}.`
-        : "It didn't post about Black Friday on Instagram in 2025 either.",
+        ? `In ${Y0}: ${fechaLarga(M.ig_first_holiday_25)}.`
+        : `It didn't post about Black Friday on Instagram in ${Y0} either.`,
       "Still posting.",
     ],
   );
@@ -531,7 +534,7 @@ ${kpiCat}
   }
   p += "</div>";
   if (PK.ig_holiday?.length) {
-    p += '<h3>Offer and seasonal posts, 2025 and 2026</h3><div class="cards cards4">';
+    p += `<h3>Offer and seasonal posts, ${Y0} and ${Y}</h3><div class="cards cards4">`;
     for (const code of PK.ig_holiday.slice(0, 4)) {
       const r = igc.get(code);
       if (r)
@@ -589,15 +592,15 @@ ${kpiCat}
     "Not estimated",
     "No new paid search campaign was found.",
     [
-      `Brand searches in Colombia (1× = a normal week ${LEG ? "in August and September" : "before the period"}): ${sw.map((w) => `${wl(w)} ${xf(s26[String(w)])}`).join(", ")} in 2026.`,
-      `Same weeks in 2025: ${sw
+      `Brand searches in Colombia (1× = a normal week ${LEG ? "in August and September" : "before the period"}): ${sw.map((w) => `${wl(w)} ${xf(s26[String(w)])}`).join(", ")} in ${Y}.`,
+      `Same weeks in ${Y0}: ${sw
         .filter((w) => s25[String(w)] != null)
         .map((w) => `${wl(w)} ${xf(s25[String(w)])}`)
         .join(", ")}` +
         (LEG
           ? `; and ${xf(s25["-1"])} the week before Black Friday 2025 and ${xf(s25["0"])} Black Friday week.`
           : "."),
-      `ChatGPT names it in ${aiN} of 3 clothes-shopping questions in Colombia.`,
+      `ChatGPT names it in ${aiN} of 3 clothes-shopping questions in Colombia${notaIA(Y)}.`,
       ...(NA["Search & PR"] ?? []),
     ],
     LEG
@@ -677,7 +680,7 @@ ${kpiCat}
   );
   for (const m of timeline)
     a(
-      `<tr data-season="${m.season}" data-ch="${esc(CH_ES[m.channel])}"><td class="mono">${fechaLarga(m.date)}</td><td>${m.season}</td><td>${+m.week === 0 ? "BF" : "W" + m.week}</td><td>${esc(CH_ES[m.channel])}</td><td>${esc(m.move)}</td><td><span class="pill seen">SEEN</span></td></tr>`,
+      `<tr data-season="${m.season}" data-ch="${esc(CH_ES[m.channel])}"><td class="mono">${fechaLarga(m.date)}</td><td>${m.season}</td><td>${etiqueta(PER, +m.week, m.season)}</td><td>${esc(CH_ES[m.channel])}</td><td>${esc(m.move)}</td><td><span class="pill seen">SEEN</span></td></tr>`,
     );
   a("</tbody></table></div></div></section>");
 
@@ -687,8 +690,8 @@ ${kpiCat}
     (CFG.catalog_note ?? "").charAt(0).toUpperCase() + (CFG.catalog_note ?? "").slice(1);
   a(`<section id="sales"><h2>Sales so far: what can be counted and what can’t</h2><div class="card"><div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">
 <div class="tile"><span class="lbl">Catalog, ${fecha(TODAY)}</span><b>${C ? n(C.products) + " products checked" : "no data"}</b><span>${esc(catNote || "No catalog")}.${C ? (LEG ? " Units sold need a second snapshot after Nov 30." : " Units sold need a second catalog snapshot.") : ""}</span><span class="pill seen" style="justify-self:start">SEEN</span></div>
-<div class="tile"><span class="lbl">Brand searches, ${wl(REFW, "W-2")}</span><b>${xf(srchNow)} normal</b><span>Same week in 2025: ${xf(srchThen)}</span><span class="pill seen" style="justify-self:start">SEEN</span></div>
-<div class="tile"><span class="lbl">ChatGPT</span><b>Names it in ${aiN} of 3</b><span>Clothes-shopping questions in Colombia</span><span class="pill seen" style="justify-self:start">SEEN</span></div></div>
+<div class="tile"><span class="lbl">Brand searches, ${wl(REFW, "W-2")}</span><b>${xf(srchNow)} normal</b><span>Same week in ${Y0}: ${xf(srchThen)}</span><span class="pill seen" style="justify-self:start">SEEN</span></div>
+<div class="tile"><span class="lbl">ChatGPT</span><b>Names it in ${aiN} of 3</b><span>Clothes-shopping questions in Colombia${notaIA(Y)}</span><span class="pill seen" style="justify-self:start">SEEN</span></div></div>
 <p class="note">${NAME} doesn’t publish its sales. There are no public units sold on marketplaces and no traffic data for its website or stores, so no sales range is drawn: it would only show guesses.</p></div></section>`);
   a(`<section id="verdict"><h2>Verdict: did ${esc(NAME)}’s ${MESES} strategy work?</h2>
 <div class="card"><div class="badges"><span class="pill verdict" style="font-size:14px">Too early to tell</span><span>${esc(N.verdict_line)}</span></div>
@@ -767,7 +770,7 @@ ${pl.por ? `<h4>Why it works <span class="pill inf">INFERRED</span></h4><p>${esc
   a('</div><div class="tip" id="tip" hidden></div>');
   a("<script>const DATA=" + JSON.stringify(data).replace(/</g, "\\u003c") + ";</script>");
   const movesJs = Object.fromEntries(
-    (["2025", "2026"] as const).map((y) => [
+    [Y0, Y].map((y) => [
       y,
       timeline
         .filter((m) => m.season === y)
@@ -780,6 +783,6 @@ ${pl.por ? `<h4>Why it works <span class="pill inf">INFERRED</span></h4><p>${esc
     ]),
   );
   a(js.replace("__MOVES__", JSON.stringify(movesJs).replace(/</g, "\\u003c")));
-  a(IX_JS);
+  a(conAnio(IX_JS));
   return H.join("\n").replace(NOUSD, "");
 }

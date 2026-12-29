@@ -55,14 +55,14 @@ export async function calcular(
   PER: Ventana,
   searchRows: any[] | null,
 ): Promise<Resultado> {
+  const { Y, Y0 } = PER;
   const TODAY = PER.TODAY,
     D0 = PER.D0,
     WMIN = PER.WMIN,
     WMAX = PER.WMAX;
-  const wk = (d: Fecha, y: Temporada) => divPiso(difDias(d, D0[y]), 7);
+  const wk = (d: Fecha, y: Temporada) => divPiso(difDias(d, D0[y]!), 7);
   const season = (d: Fecha): Temporada | null => {
-    for (const y of ["2025", "2026"] as Temporada[])
-      if (WMIN <= wk(d, y) && wk(d, y) <= WMAX && d <= PER.end[y]) return y;
+    for (const y of [Y0, Y]) if (WMIN <= wk(d, y) && wk(d, y) <= WMAX && d <= PER.end[y]!) return y;
     return null;
   };
   const vol = new Map<string, { units: number; views: number }>();
@@ -97,7 +97,7 @@ export async function calcular(
   const diasPorSemana = (s0: Fecha, e1: Fecha) => {
     const c = new Map<number, number>();
     for (let i = 0; i <= difDias(e1, s0); i++) {
-      const w = wk(suma(s0, i), "2026");
+      const w = wk(suma(s0, i), Y);
       c.set(w, (c.get(w) ?? 0) + 1);
     }
     return c;
@@ -138,13 +138,13 @@ export async function calcular(
       link: `https://www.facebook.com/ads/library/?id=${a.id}`,
       img: a.media ? ((a.media[0] ?? {}).url ?? "") : "",
     });
-    const s0 = max(s, suma(D0["2026"], 7 * WMIN)),
-      e1 = min(e, PER.end["2026"]);
+    const s0 = max(s, suma(D0[Y]!, 7 * WMIN)),
+      e1 = min(e, PER.end[Y]!);
     if (s0 > e1) continue;
     for (const [w, n] of diasPorSemana(s0, e1)) {
       const [lo, mid, hi] = RATE.ad;
       add(
-        "2026",
+        Y,
         w,
         "Paid ads",
         1,
@@ -176,13 +176,13 @@ export async function calcular(
     tt_followers = null;
   }
   for (const r of tta) {
-    const s0 = max(r.date, suma(D0["2026"], 7 * WMIN)),
-      e1 = min(TODAY, PER.end["2026"]);
+    const s0 = max(r.date, suma(D0[Y]!, 7 * WMIN)),
+      e1 = min(TODAY, PER.end[Y]!);
     if (s0 > e1) continue;
     for (const [w, n] of diasPorSemana(s0, e1)) {
       const [lo, mid, hi] = RATE.ad;
       add(
-        "2026",
+        Y,
         w,
         "Paid ads",
         1,
@@ -201,9 +201,9 @@ export async function calcular(
     gads = [];
   }
   for (const a of gads)
-    for (const y of ["2025", "2026"] as Temporada[])
+    for (const y of [Y0, Y])
       for (let w = WMIN; w <= WMAX; w++) {
-        const wsd = suma(D0[y], 7 * w),
+        const wsd = suma(D0[y]!, 7 * w),
           we = suma(wsd, 6);
         if (a.start <= we && a.last_seen >= wsd && wsd <= TODAY)
           add(y, w, "Paid ads", 1, 0, `Google ${a.format} creative (since ${a.start})`);
@@ -242,7 +242,7 @@ export async function calcular(
       st = a.statistics ?? {};
     const d = deTimestamp(a.create_time ?? 0),
       author = (au.unique_id ?? "").toLowerCase();
-    if (a.region !== "CO" || season(d) !== "2026") continue;
+    if (a.region !== "CO" || season(d) !== Y) continue;
     if (!nameRx.test(desc) && author !== handle) continue;
     if (author !== handle && !fashion.test(desc)) continue;
     const dl = desc.toLowerCase();
@@ -274,10 +274,10 @@ export async function calcular(
       url: `https://www.tiktok.com/@${author}/video/${vid}`,
     };
     tt.push(r);
-    const w = wk(d, "2026");
+    const w = wk(d, Y);
     if (kind === "creator")
       add(
-        "2026",
+        Y,
         w,
         "Social media collabs",
         1,
@@ -288,7 +288,7 @@ export async function calcular(
       );
     else if (kind === "owned")
       add(
-        "2026",
+        Y,
         w,
         "Owned social",
         1,
@@ -298,7 +298,7 @@ export async function calcular(
         "Making owned posts",
       );
     else if (kind === "reseller")
-      add("2026", w, "Retail & prices", 1, r.views, `@${author}: ${corte(r.desc, 60)}`);
+      add(Y, w, "Retail & prices", 1, r.views, `@${author}: ${corte(r.desc, 60)}`);
   }
   // ---------- Instagram propio ----------
   const P: any[] = (await A.leer(`data/ig_${CFG.ig}_raw.json`)) ?? [];
@@ -404,19 +404,19 @@ export async function calcular(
   for (const r of rows) starts.set(r.start, (starts.get(r.start) ?? 0) + 1);
   const startsSorted = [...starts.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
   for (const [d, n] of startsSorted) {
-    if (n >= 5 && season(d) === "2026") {
+    if (n >= 5 && season(d) === Y) {
       const kc = new Map<string, number>();
       for (const r of rows) if (r.start === d) kc.set(r.kind, (kc.get(r.kind) ?? 0) + 1);
       const ks = [...kc.entries()].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
       moves.push({
         date: d,
-        season: "2026",
+        season: Y,
         channel: "Paid ads",
         move: `${n} new Meta ads in one day (main message: ${({ holiday: "seasonal", offer: "offer", launch: "launch", brand: "brand" } as any)[ks]})`,
       });
     }
   }
-  for (const y of ["2025", "2026"] as Temporada[]) {
+  for (const y of [Y0, Y]) {
     const first = ig.find((r) => season(r.date) === y && r.tag === "holiday");
     if (first)
       moves.push({
@@ -484,12 +484,12 @@ export async function calcular(
     };
   });
   // ---------- métricas ----------
-  const ig26 = ig.filter((r) => season(r.date) === "2026"),
-    ig25 = ig.filter((r) => season(r.date) === "2025");
+  const ig26 = ig.filter((r) => season(r.date) === Y),
+    ig25 = ig.filter((r) => season(r.date) === Y0);
   const byt = new Map<string, [number, number, number]>();
   for (const [k, s] of spend) {
     const [y, , t] = k.split("|");
-    if (y === "2026") {
+    if (y === Y) {
       const b = byt.get(t!) ?? [0, 0, 0];
       b[0] += s[0];
       b[1] += s[1];
@@ -501,7 +501,7 @@ export async function calcular(
   const sx = (y: Temporada, w: number): number | null => {
     const r = search.find((r) => r.season === y && +r.week === w);
     if (!r || r.x_baseline === "" || r.x_baseline == null) return null;
-    if (y === "2026" && (PER.legacy ? w >= -1 : suma(D0["2026"], 7 * w + 6) > TODAY)) return null;
+    if (y === Y && (PER.legacy ? w >= -1 : suma(D0[Y]!, 7 * w + 6) > TODAY)) return null;
     return +r.x_baseline;
   };
   const ai: Record<string, boolean> = {};
@@ -527,7 +527,7 @@ export async function calcular(
     meta_starts: startsSorted,
     meta_first: startsSorted.length ? startsSorted[0]![0] : null,
     meta_new_oct_nov: startsSorted
-      .filter(([d]) => d >= (PER.month_start ?? "2026-10-01"))
+      .filter(([d]) => d >= (PER.month_start ?? `${Y}-10-01`))
       .reduce((s, [, n]) => s + n, 0),
     tt_ads: tta.length,
     tt_ads_views: tta.reduce((s, r) => s + r.views, 0),
@@ -550,7 +550,7 @@ export async function calcular(
       [...byt.entries()].map(([k, v]) => [k, v.map((x) => Math.round(x))]),
     ),
     search: Object.fromEntries(
-      (["2025", "2026"] as Temporada[]).map((y) => [
+      [Y0, Y].map((y) => [
         y,
         Object.fromEntries(
           Array.from({ length: WMAX - WMIN + 1 }, (_, i) => [String(WMIN + i), sx(y, WMIN + i)]),

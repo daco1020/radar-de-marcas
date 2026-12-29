@@ -166,7 +166,7 @@ export async function tick(db: SupabaseClient, token: string): Promise<string> {
       const name: string = rep.brand_name;
       const ig = rep.ig_username || slug(name);
       const nl = name.toLowerCase();
-      const bf = /oct-nov|_2026-1[12]/.test(rep.period ?? "");
+      const bf = /oct-nov|_\d{4}-1[12]/.test(rep.period ?? "");
       return {
         key: slug(name) + rep.id.replace(/-/g, "").slice(0, 6),
         name,
@@ -249,8 +249,8 @@ export async function tick(db: SupabaseClient, token: string): Promise<string> {
             ig: r.ig_owned,
             tt: r.tiktok_labeled,
             cat: r.catalog_norm,
-            W26: [PER.start["2026"], PER.end["2026"]],
-            W25: [PER.start["2025"], PER.end["2025"]],
+            W26: [PER.start[PER.Y]!, PER.end[PER.Y]!],
+            W25: [PER.start[PER.Y0]!, PER.end[PER.Y0]!],
           },
           dl,
         );

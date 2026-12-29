@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import {
-  ANIO,
   MAX_MESES,
   MESES,
   MESES_CORTOS,
   aPeriodo,
+  anios,
   incluyeMesActual,
   leerPeriodo,
   nombrePeriodo,
@@ -14,8 +14,8 @@ import {
 } from "@/lib/periodo";
 
 /**
- * Month picker: one click sets the first month and another the last (up to 3 months of 2026).
- * Months that haven't started yet are disabled.
+ * Month picker: one click sets the first month and another the last (up to 3 months of the same year).
+ * From 2027 on, a row of buttons switches the year. Months that haven't started yet are disabled.
  */
 export function MonthRangePicker({
   value,
@@ -24,8 +24,11 @@ export function MonthRangePicker({
   value: string;
   onChange: (p: string) => void;
 }) {
-  const tope = ultimoMes();
   const sel = leerPeriodo(value);
+  const lista = anios();
+  const [anioElegido, setAnio] = useState<number | null>(null); // año en pantalla, si no es el del periodo
+  const anio = anioElegido ?? sel?.anio ?? lista[lista.length - 1]!;
+  const tope = ultimoMes(anio);
   const [ancla, setAncla] = useState<number | null>(null); // primer clic, esperando el segundo
   const [hover, setHover] = useState<number | null>(null);
 
@@ -33,7 +36,7 @@ export function MonthRangePicker({
     if (m > tope) return;
     if (ancla == null) {
       setAncla(m);
-      onChange(aPeriodo(m, m));
+      onChange(aPeriodo(anio, m, m));
       return;
     }
     const desde = Math.min(ancla, m),
@@ -46,15 +49,15 @@ export function MonthRangePicker({
         : null;
     onChange(
       recortado == null
-        ? aPeriodo(desde, hasta)
-        : aPeriodo(Math.min(ancla, recortado), Math.max(ancla, recortado)),
+        ? aPeriodo(anio, desde, hasta)
+        : aPeriodo(anio, Math.min(ancla, recortado), Math.max(ancla, recortado)),
     );
     setAncla(null);
     setHover(null);
   }
 
   // Rango que se ve resaltado: el elegido o, mientras se elige, el que quedaría con el mouse encima.
-  let vista = sel;
+  let vista: { desde: number; hasta: number } | null = sel?.anio === anio ? sel : null;
   if (ancla != null && hover != null) {
     let a = Math.min(ancla, hover),
       b = Math.max(ancla, hover);
@@ -66,10 +69,14 @@ export function MonthRangePicker({
   }
 
   const atajos = [
-    { t: "Last month", p: ultimosMeses(1) },
-    { t: "Last 2 months", p: ultimosMeses(2) },
-    { t: "Last 3 months", p: ultimosMeses(3) },
-  ].filter((x) => x.p);
+    { t: "Last month", n: 1, p: ultimosMeses(1) },
+    { t: "Last 2 months", n: 2, p: ultimosMeses(2) },
+    { t: "Last 3 months", n: 3, p: ultimosMeses(3) },
+  ].filter((x) => {
+    // A comienzos de año, un atajo que no cabe entero en el mismo año no se muestra.
+    const r = leerPeriodo(x.p);
+    return !!r && r.hasta - r.desde + 1 === x.n;
+  });
 
   return (
     <div className="space-y-3">
@@ -80,6 +87,7 @@ export function MonthRangePicker({
             type="button"
             onClick={() => {
               setAncla(null);
+              setAnio(null);
               onChange(x.p!);
             }}
             className={cn(
@@ -93,10 +101,34 @@ export function MonthRangePicker({
           </button>
         ))}
       </div>
+      {lista.length > 1 && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Year">
+          {lista.map((y) => (
+            <button
+              key={y}
+              type="button"
+              aria-pressed={y === anio}
+              onClick={() => {
+                setAncla(null);
+                setHover(null);
+                setAnio(y);
+              }}
+              className={cn(
+                "inline-flex h-9 items-center rounded-[10px] border px-4 text-sm transition-colors",
+                y === anio
+                  ? "border-primary/40 bg-primary/[.12] font-semibold text-foreground"
+                  : "text-muted-foreground hover:border-foreground/25 hover:text-foreground",
+              )}
+            >
+              {y}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12"
         role="group"
-        aria-label={`Months of ${ANIO}`}
+        aria-label={`Months of ${anio}`}
         onMouseLeave={() => setHover(null)}
       >
         {MESES_CORTOS.map((corto, i) => {
@@ -112,7 +144,7 @@ export function MonthRangePicker({
               onClick={() => pulsar(m)}
               onMouseEnter={() => setHover(m)}
               aria-pressed={dentro}
-              aria-label={`${MESES[i]} ${ANIO}${futuro ? " (hasn't started yet)" : ""}`}
+              aria-label={`${MESES[i]} ${anio}${futuro ? " (hasn't started yet)" : ""}`}
               className={cn(
                 "h-11 rounded-[10px] border text-sm capitalize transition-[background-color,border-color,color,transform] duration-200 active:scale-[.97]",
                 futuro &&
@@ -141,7 +173,7 @@ export function MonthRangePicker({
             <b>{nombrePeriodo(value)}</b>
             <span className="text-muted-foreground">
               {" "}
-              · compared with the same months of {ANIO - 1}.
+              · compared with the same months of {sel.anio - 1}.
             </span>
             {incluyeMesActual(value) && (
               <span className="text-progress">
@@ -152,7 +184,7 @@ export function MonthRangePicker({
           </span>
         ) : (
           <span className="text-muted-foreground">
-            Pick 1 to {MAX_MESES} months of {ANIO}.
+            Pick 1 to {MAX_MESES} months of the same year.
           </span>
         )}
       </div>

@@ -1,10 +1,3 @@
-import type { Fecha } from "./fechas";
-
-export const BF_LEGADO: { "2025": Fecha; "2026": Fecha } = {
-  "2025": "2025-11-28",
-  "2026": "2026-11-27",
-};
-
 // Tarifas (estimaciones en USD por unidad; el informe las muestra en dólares). Igual que compute_generic.py.
 // COP_POR_USD solo se usa para pasar a dólares los precios de tiendas colombianas.
 export const RATE = { ad: [8, 23, 62] as const, owned: [150, 500, 1500] as const };

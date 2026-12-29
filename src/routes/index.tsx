@@ -56,7 +56,7 @@ const FUENTES = [
 const PASOS = [
   {
     t: "Enter the brand and its website",
-    d: "Pick 1 to 3 months of 2026. The report compares them with the same months of 2025.",
+    d: "Pick 1 to 3 months of the same year. The report compares them with the same months of the year before.",
   },
   {
     t: "Confirm its page",
@@ -102,7 +102,7 @@ const FAQ = [
   },
   {
     q: "Which months can I analyze?",
-    a: "1 to 3 months of 2026, up to the current month. Each report compares them with the same months of 2025.",
+    a: "1 to 3 months of the same year, from January 2026 up to the current month. Each report compares them with the same months of the year before.",
   },
   {
     q: "How much does it cost?",
@@ -596,7 +596,7 @@ function Landing() {
           <span className="disp font-semibold" style={{ color: "var(--fg)" }}>
             REA <span style={{ color: "var(--acc)" }}>Marketing</span>
           </span>
-          <span>© 2026 REA Marketing · Colombia</span>
+          <span>© {new Date().getFullYear()} REA Marketing · Colombia</span>
           <span className="flex gap-5">
             <Link to="/blog" className="navlink">
               Blog
