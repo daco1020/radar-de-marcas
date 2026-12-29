@@ -2,6 +2,7 @@
 title: "Google Ads Transparency Center: See Any Brand's Google Ads"
 description: "How to use the Google Ads Transparency Center to find a competitor's Search, YouTube and Display ads, read each ad's details, and track them over time."
 date: 2026-12-14
+updated: 2026-12-29
 keyword: google ads transparency center
 tags: [Google ads, Competitor research, Guides]
 author: REA Marketing
@@ -55,9 +56,11 @@ Like every ad library, it leaves out the numbers you would most like to see:
 
 - **No spend for commercial ads.** Only political ads show spend information.
 - **No keywords.** You see the ad text, but not which keywords triggered it or how much the brand bids.
-- **No results.** Clicks, impressions and conversions are never shown.
-- **No targeting** for commercial ads: you can't see who an ad was aimed at.
-- **A last-shown date, not a start date.** The center tells you when an ad last ran, which is great for knowing what's live, but it doesn't show how long the ad has been running. For that, you need to check back over time.
+- **No clicks or conversions.** You can't see how an ad performed.
+- **No targeting or impressions in most countries.** Ads shown in Europe, Türkiye and Brazil are the exception: Google adds audience categories and, after 90 days, a range of times shown.
+- **A last-shown date, not a start date, in the US.** The center tells you when an ad last ran, which is great for knowing what's live. To see a first-shown date, switch the region to a European country where the brand also advertises. Otherwise, check back over time.
+- **No landing page.** Ads in the center are not meant to be clicked through, according to [Google's FAQ](https://adstransparency.google.com/faq).
+- **No old ads.** Google keeps an ad for one year after it was last shown.
 
 ## Four ways to use it for competitor research
 
@@ -67,7 +70,7 @@ Filter to text ads and step through the variations. Write down the offers, proof
 
 ### 2. Map their YouTube creative
 
-Filter to video ads to see what a competitor runs on YouTube. Note the length, the hook in the first seconds and the offer at the end. Videos that keep showing up week after week are the ones worth studying closely.
+Filter to video ads to see what a competitor runs on YouTube. Note the length, the hook in the first seconds and the offer at the end. Videos that keep showing up week after week are the ones worth studying closely. The [YouTube ad library guide](/blog/youtube-ad-library-guide) goes through this step by step.
 
 ### 3. Spot launches and seasonal pushes
 
@@ -85,7 +88,7 @@ Look up the same brand in the [Meta Ad Library](/blog/meta-ad-library-guide). Br
 4. Record the approximate ad count for each brand.
 5. Note new offers, landing pages and formats.
 
-Because the center shows the last-shown date rather than the start date, your own weekly notes are what reveal how long a message keeps running. A month of notes shows what each competitor tested and what it kept.
+Because the US view shows the last-shown date rather than the start date, your own weekly notes are what reveal how long a message keeps running. A month of notes shows what each competitor tested and what it kept.
 
 ## When you need the full picture
 
@@ -113,7 +116,7 @@ Yes. Google built it to cover ads on Search, YouTube and Display. Filter by form
 
 ### Can I see old ads, or only active ones?
 
-You can set the date range to "any time" and see past ads along with live ones. Each ad shows the last date it was shown, so you can tell which ones are still running.
+You can set the date range to "any time" and see past ads along with live ones, up to one year after an ad was last shown. Each ad shows the last date it was shown, so you can tell which ones are still running.
 
 ### Why does a brand show several advertiser accounts?
 

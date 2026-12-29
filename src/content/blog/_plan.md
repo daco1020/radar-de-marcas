@@ -17,12 +17,12 @@ Not a post: files starting with "_" are skipped by the blog.
 | 2026-12-23 | competitor-marketing-analysis-example | competitor marketing analysis | 320 | 22 |
 | 2026-12-24 | black-friday-marketing-strategy | black friday marketing strategy | 260 | 3 |
 | 2026-12-28 | valentines-day-marketing-ideas | valentine's day marketing ideas | 260 | 8 |
+| 2026-12-29 | youtube-ad-library-guide | youtube ad library | 590 | 14 |
 
 ## Next up (highest value first)
 
 | Keyword | Volume | KD | Angle |
 |---|---|---|---|
-| youtube ad library | 590 | 14 | How to find any brand's YouTube ads (Google Ads Transparency Center, format filter); short post, don't repeat the Google guide |
 | competitor analysis framework | 320 | 15 | Frameworks compared (SWOT, 4 Ps, Porter, positioning map) and which one fits marketing; link the template |
 | free competitor analysis tool | 210 | 37 | Free tools by job: ads, SEO, social, pricing; honest limits of each |
 | tiktok ad spy | 50 | 3 | Fold into the "ad spy tool" comparison |
@@ -42,3 +42,5 @@ Not a post: files starting with "_" are skipped by the blog.
 - Related searches for "black friday marketing strategy": "black friday marketing strategy examples", "black friday ideas for small businesses", "black friday marketing ideas" (check volumes; use them to refresh that post in September 2027).
 - Checked Dec 28, 2026: "valentines day marketing" (140, KD 1), "valentine's day promotion ideas" (90, KD 11) and "valentines day marketing campaigns" (40, KD 1) belong to the Valentine's post; use them when refreshing it in December 2027.
 - Method for seasonal posts: the Meta Ad Library keeps UK, EU and Brazil ads for one year, so last season's real ads can be read there. Works for Mother's Day (US: May 9, 2027; publish by late March) and Easter.
+- Checked Dec 29, 2026: "youtube ads library" (590, KD 49), "how to find youtube ads" (110, KD 7) and "youtube ads transparency" (70, KD 9) belong to the YouTube post; use them when refreshing it. "youtube ads examples" (210, KD 8) could be its own post: real YouTube ads from the Transparency Center, grouped by angle.
+- Method for Google and YouTube ads: with the region set to an EU country, the Ads Transparency Center shows the first-shown date, audience categories and (after 90 days) a range of times shown. Useful for the "competitor ad analysis" and "competitor ad spend" posts.
