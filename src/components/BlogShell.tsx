@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { PRIVACIDAD_VISIBLE } from "@/lib/privacidad";
 
 // Shell for the public blog: same dark world as the landing (Schibsted Grotesk + Hanken Grotesk,
 // green accent), tuned for reading (Read mode): a calm measure, generous leading, no motion in the text.
@@ -85,6 +86,11 @@ export function BlogShell({ children, actual }: { children: ReactNode; actual?: 
             <Link to="/blog" className="navlink">
               Blog
             </Link>
+            {PRIVACIDAD_VISIBLE && (
+              <Link to="/privacy" className="navlink">
+                Privacy
+              </Link>
+            )}
             <Link to="/login" className="navlink">
               Log in
             </Link>

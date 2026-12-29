@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ArrowRight, Check, FileDown, Plus, ShieldCheck, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { PRIVACIDAD_VISIBLE } from "@/lib/privacidad";
 
 // REA Marketing public landing. Classic SaaS style (craft reference: Linear, Vercel), chosen by the user.
 // One action: create an account and order a report. Every claim comes from what the product does today;
@@ -600,6 +601,11 @@ function Landing() {
             <Link to="/blog" className="navlink">
               Blog
             </Link>
+            {PRIVACIDAD_VISIBLE && (
+              <Link to="/privacy" className="navlink">
+                Privacy
+              </Link>
+            )}
             <Link to="/login" className="navlink">
               Log in
             </Link>

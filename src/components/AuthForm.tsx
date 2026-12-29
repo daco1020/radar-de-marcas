@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
 import { contarCuentaCreada, esCuentaNueva } from "@/lib/anuncios";
 import { mensajeAuth } from "@/lib/auth-errors";
+import { PRIVACIDAD_VISIBLE, RESPONSABLE } from "@/lib/privacidad";
 
 export function AuthForm({ mode }: { mode: "login" | "registro" }) {
   const navigate = useNavigate();
@@ -35,7 +36,15 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
         password,
         options: {
           emailRedirectTo: window.location.origin,
-          data: { full_name: fullName, company },
+          data: {
+            full_name: fullName,
+            company,
+            // Proof of consent (Law 1581): when it was given and to which version.
+            ...(PRIVACIDAD_VISIBLE && {
+              privacy_accepted_at: new Date().toISOString(),
+              privacy_version: RESPONSABLE.vigente,
+            }),
+          },
         },
       });
       setLoading(false);
@@ -157,6 +166,27 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
               </p>
             )}
           </div>
+          {registro && PRIVACIDAD_VISIBLE && (
+            <label className="flex items-start gap-3 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                name="privacy"
+                required
+                className="mt-0.5 size-4 shrink-0 accent-primary"
+              />
+              <span>
+                I have read the{" "}
+                <Link
+                  to="/privacy"
+                  target="_blank"
+                  className="text-foreground underline underline-offset-4"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                and authorize REA Marketing to process my personal data as it describes.
+              </span>
+            </label>
+          )}
           {err && (
             <p
               className="rounded-lg border border-destructive/30 bg-destructive/[.08] px-3 py-2 text-sm text-destructive"

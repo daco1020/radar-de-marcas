@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { posts, SITE } from "@/lib/blog";
+import { privacidadLista } from "@/lib/privacidad";
 
 // Sitemap for search engines. New blog posts show up here as soon as they are published.
 export const Route = createFileRoute("/sitemap.xml")({
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             prioridad: "0.7",
           })),
           { loc: `${SITE}/signup`, prioridad: "0.5" },
+          ...(privacidadLista() ? [{ loc: `${SITE}/privacy`, prioridad: "0.2" }] : []),
         ];
         const xml =
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
