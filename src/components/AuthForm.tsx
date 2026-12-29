@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
+import { contarCuentaCreada, esCuentaNueva } from "@/lib/anuncios";
 import { mensajeAuth } from "@/lib/auth-errors";
 
 export function AuthForm({ mode }: { mode: "login" | "registro" }) {
@@ -39,6 +40,7 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
       });
       setLoading(false);
       if (error) return setErr(mensajeAuth(error));
+      if (esCuentaNueva(data.user)) contarCuentaCreada();
       if (data.session) navigate({ to: "/panel" });
       else setMsg("Check your inbox to confirm your account, then log in.");
     }

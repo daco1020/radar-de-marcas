@@ -14,6 +14,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { iniciarAnuncios } from "../lib/anuncios";
 import { registrarVisita } from "../lib/visitas";
 
 function NotFoundComponent() {
@@ -136,6 +137,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const ruta = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => iniciarAnuncios(), []);
   useEffect(() => registrarVisita(ruta), [ruta]);
 
   return (
