@@ -74,6 +74,8 @@ select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_job
   (`paquetes.tipo = 'mensual'`). Los paquetes sueltos quedaron inactivos. El precio también está escrito en la
   portada (`src/routes/index.tsx`), el panel (`panel.tsx`) y `/credits` (`credits.tsx`). El plan mensual no cobra solo: cada pago suma 30 créditos y extiende
   `creditos.mensual_hasta` un mes.
+- Los créditos vencen en `mensual_hasta`, menos los de `creditos.sin_vencer` (`creditos_disponibles()` en la base,
+  `saldoVigente()` en la app). Quien renueva después de vencer empieza de 30; quien renueva antes conserva los que le quedan.
 - Aviso de renovación (`src/lib/renovacion.ts`, `AvisoRenovacion.tsx`): sale en la app desde 5 días antes hasta 7 días
   después de `mensual_hasta`, menos en `/credits`. No envía correos.
 - Tablas: `paquetes` (precios en USD, editables sin tocar código), `creditos` (saldo; `ilimitado` para el equipo),

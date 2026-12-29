@@ -8,6 +8,7 @@ export const db = supabase as unknown as SupabaseClient;
 
 export type Cuenta = {
   ilimitado: boolean;
+  /** Créditos vigentes; los vencidos no cuentan. */
   saldo: number;
   /** Fecha hasta la que está activo el plan mensual (null si nunca lo ha tenido). */
   mensualHasta: string | null;
@@ -26,15 +27,26 @@ export type Paquete = {
   tipo: "paquete" | "mensual";
 };
 
+/** Créditos que sirven hoy: vencen con el plan, menos los `sinVencer`. Igual que creditos_disponibles() en la base. */
+export function saldoVigente(
+  saldo: number,
+  mensualHasta: string | null,
+  sinVencer: number,
+  ahora: Date = new Date(),
+): number {
+  if (!mensualHasta || new Date(mensualHasta) > ahora) return saldo;
+  return Math.min(saldo, sinVencer);
+}
+
 async function leerCuenta(): Promise<Cuenta> {
   const { data: c, error } = await db
     .from("creditos")
-    .select("saldo, ilimitado, mensual_hasta")
+    .select("saldo, ilimitado, mensual_hasta, sin_vencer")
     .maybeSingle();
   if (error) throw error;
   const ilimitado = !!c?.ilimitado;
-  const saldo = Number(c?.saldo ?? 0);
   const mensualHasta = (c?.mensual_hasta as string | null) ?? null;
+  const saldo = saldoVigente(Number(c?.saldo ?? 0), mensualHasta, Number(c?.sin_vencer ?? 0));
   const mensualActivo = !!mensualHasta && new Date(mensualHasta).getTime() > Date.now();
   return {
     ilimitado,

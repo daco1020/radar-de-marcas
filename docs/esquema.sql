@@ -177,3 +177,59 @@ begin
   end if;
   raise exception 'SIN_CREDITOS' using errcode = 'P0001', hint = 'No tienes créditos. Suscríbete para pedir un informe.';
 end; $function$;
+
+
+-- ---------- los créditos vencen con el plan (29 dic 2026) ----------
+-- Pasada mensual_hasta, el saldo deja de servir, menos los `sin_vencer`: los comprados antes de esta fecha, cuando la
+-- página decía que no vencían, y los devueltos por un informe que falló con el plan ya vencido. Al renovar después de
+-- vencer se empieza de 30; al renovar antes, los que quedan pasan al mes nuevo.
+alter table public.creditos add column if not exists sin_vencer integer not null default 0 check (sin_vencer >= 0);
+-- Una sola vez, al activar la regla: update public.creditos set sin_vencer = saldo where not ilimitado and saldo > 0;
+create or replace function public.creditos_disponibles(c public.creditos)
+ returns integer language sql stable set search_path to ''
+as $function$
+  select case when c.mensual_hasta is null or c.mensual_hasta > now() then c.saldo else least(c.saldo, c.sin_vencer) end
+$function$;
+create or replace function public.cobrar_informe()
+ returns trigger language plpgsql security definer set search_path to ''
+as $function$
+declare c public.creditos%rowtype; d integer;
+begin
+  select * into c from public.creditos where user_id = new.user_id for update;
+  if found and c.ilimitado then new.uso := 'ilimitado'; return new; end if;
+  d := public.creditos_disponibles(c);
+  if d > 0 then
+    update public.creditos set saldo = d - 1, sin_vencer = least(sin_vencer, d - 1), actualizado = now() where user_id = new.user_id;
+    new.uso := 'credito'; return new;
+  end if;
+  raise exception 'SIN_CREDITOS' using errcode = 'P0001', hint = 'No tienes créditos. Suscríbete para pedir un informe.';
+end; $function$;
+create or replace function public.devolver_credito()
+ returns trigger language plpgsql security definer set search_path to ''
+as $function$
+begin
+  if new.status = 'error' and old.status <> 'error' and new.uso = 'credito' then
+    update public.creditos c set saldo = public.creditos_disponibles(c) + 1,
+      sin_vencer = c.sin_vencer + case when c.mensual_hasta <= now() then 1 else 0 end, actualizado = now()
+     where c.user_id = new.user_id;
+  end if;
+  return new;
+end; $function$;
+create or replace function public.acreditar_pago(p_order text, p_payment text)
+ returns integer language plpgsql security definer set search_path to ''
+as $function$
+declare p public.pagos%rowtype; t text;
+begin
+  update public.pagos set estado = 'aprobado', bold_payment_id = coalesce(p_payment, bold_payment_id), actualizado = now()
+   where order_id = p_order and estado <> 'aprobado' returning * into p;
+  if not found then return 0; end if;
+  select tipo into t from public.paquetes where id = p.paquete_id;
+  insert into public.creditos as c (user_id, saldo) values (p.user_id, p.informes)
+  on conflict (user_id) do update set saldo = public.creditos_disponibles(c) + excluded.saldo, actualizado = now();
+  if t = 'mensual' then
+    update public.creditos
+       set mensual_hasta = greatest(coalesce(mensual_hasta, now()), now()) + interval '1 month', actualizado = now()
+     where user_id = p.user_id;
+  end if;
+  return p.informes;
+end; $function$;
