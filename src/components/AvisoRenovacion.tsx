@@ -43,9 +43,8 @@ export function AvisoRenovacion({ c }: { c: Cuenta }) {
             <b className="font-semibold">{texto}</b>{" "}
             <span className="text-muted-foreground">
               {c.mensualActivo
-                ? "Si renuevas ahora, el mes nuevo empieza cuando termine este."
-                : "Renueva para recibir créditos por otro mes."}{" "}
-              Los créditos que te quedan siguen en tu cuenta.
+                ? "Los créditos vencen con el plan. Si renuevas ahora, el mes nuevo empieza cuando termine este."
+                : "Renueva para recibir 30 créditos por otro mes."}
             </span>
           </span>
         </p>

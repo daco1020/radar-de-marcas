@@ -106,7 +106,7 @@ const FAQ = [
   },
   {
     q: "¿Cuánto cuesta?",
-    a: "Hay un solo plan: USD 19 al mes por 30 créditos, y cada informe usa 1. Pagas con Bold (tarjeta, PSE o Nequi) y tú renuevas cada mes, sin cobros automáticos. Los créditos que no uses no vencen y, si un informe falla, el crédito vuelve a tu cuenta.",
+    a: "Hay un solo plan: USD 19 al mes por 30 créditos, y cada informe usa 1. Pagas con Bold (tarjeta, PSE o Nequi) y tú renuevas cada mes, sin cobros automáticos. Los créditos vencen al terminar el mes que pagaste y, si un informe falla, el crédito vuelve a tu cuenta.",
   },
   {
     q: "¿En qué formato llega?",

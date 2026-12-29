@@ -68,9 +68,9 @@ const EN_CADA_INFORME = [
   "Versión web y PDF",
 ];
 const TUS_CREDITOS = [
-  "No vencen: los que no uses se quedan en tu cuenta",
+  "Vencen al terminar el mes que pagaste",
   "Si un informe falla, recuperas el crédito",
-  "Se suman a los que ya tengas cuando renuevas",
+  "Cada mes que renuevas recibes 30 nuevos",
 ];
 
 const fecha = (iso: string) =>
