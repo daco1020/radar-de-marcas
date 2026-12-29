@@ -82,6 +82,12 @@ select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_job
   (SHA-256 de orden + monto + moneda + llave secreta) y la app abre el checkout de Bold. Al volver, `confirmarPago`
   consulta la venta en Bold; además el webhook `src/routes/api/public/bold-webhook.ts` verifica `x-bold-signature`
   (HMAC-SHA256 de Base64 del cuerpo). Ambos acreditan con `acreditar_pago()`, que suma una sola vez por orden.
+- Recorrido de compra: registro → `/credits?motivo=bienvenida` → Bold → `/panel?pago=aprobado` (formulario de la marca).
+  El webhook no puede mover el navegador: marca la orden en `pagos`, y `/credits` espera ese estado y lleva al panel.
+  Si falla al sumar los créditos responde 500, para que Bold reintente. Quien inicia sesión sin haber comprado nunca
+  también entra a `/credits` (`src/lib/regreso.ts`).
+- Bold devuelve a la misma dirección donde se compró (`origenDeRegreso`): reamarketing.co es un proxy de lovable.app y
+  la sesión no se comparte entre las dos. Si se agrega otro dominio, sumarlo a esa lista.
 
 Para activarlo:
 

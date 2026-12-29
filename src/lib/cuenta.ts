@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { destinoAlEntrar } from "@/lib/regreso";
 
 // Las tablas de créditos aún no están en los tipos generados por Lovable.
 export const db = supabase as unknown as SupabaseClient;
@@ -25,29 +26,48 @@ export type Paquete = {
   tipo: "paquete" | "mensual";
 };
 
+async function leerCuenta(): Promise<Cuenta> {
+  const { data: c, error } = await db
+    .from("creditos")
+    .select("saldo, ilimitado, mensual_hasta")
+    .maybeSingle();
+  if (error) throw error;
+  const ilimitado = !!c?.ilimitado;
+  const saldo = Number(c?.saldo ?? 0);
+  const mensualHasta = (c?.mensual_hasta as string | null) ?? null;
+  const mensualActivo = !!mensualHasta && new Date(mensualHasta).getTime() > Date.now();
+  return {
+    ilimitado,
+    saldo,
+    mensualHasta,
+    mensualActivo,
+    puede: ilimitado || saldo > 0,
+  };
+}
+
 /** Lo que la persona puede pedir: sus créditos o acceso sin límite. */
 export function useCuenta() {
-  return useQuery({
-    queryKey: ["cuenta"],
-    queryFn: async (): Promise<Cuenta> => {
-      const { data: c } = await db
-        .from("creditos")
-        .select("saldo, ilimitado, mensual_hasta")
-        .maybeSingle();
-      const ilimitado = !!c?.ilimitado;
-      const saldo = Number(c?.saldo ?? 0);
-      const mensualHasta = (c?.mensual_hasta as string | null) ?? null;
-      const mensualActivo = !!mensualHasta && new Date(mensualHasta).getTime() > Date.now();
-      return {
-        ilimitado,
-        saldo,
-        mensualHasta,
-        mensualActivo,
-        puede: ilimitado || saldo > 0,
-      };
-    },
-    staleTime: 15_000,
-  });
+  return useQuery({ queryKey: ["cuenta"], queryFn: leerCuenta, staleTime: 15_000 });
+}
+
+/** A dónde llevar a quien acaba de iniciar sesión. Si algo falla, a sus informes. */
+export async function paginaAlEntrar(): Promise<"/credits" | "/panel"> {
+  try {
+    const [c, r] = await Promise.all([
+      leerCuenta(),
+      supabase.from("reports").select("id", { count: "exact", head: true }),
+    ]);
+    if (r.error) return "/panel";
+    return destinoAlEntrar({ ...c, informes: r.count ?? 0 });
+  } catch {
+    return "/panel";
+  }
+}
+
+/** Estado de una orden en la base: el webhook de Bold la marca como aprobada. */
+export async function estadoOrden(orderId: string): Promise<string | null> {
+  const { data } = await db.from("pagos").select("estado").eq("order_id", orderId).maybeSingle();
+  return (data?.estado as string | undefined) ?? null;
 }
 
 export function usePaquetes() {

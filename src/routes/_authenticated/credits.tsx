@@ -2,20 +2,12 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Tile } from "@/components/Tile";
-import {
-  Check,
-  FileText,
-  Loader2,
-  Megaphone,
-  RotateCcw,
-  ShieldCheck,
-  Timer,
-  Wallet,
-} from "lucide-react";
+import { FileText, Loader2, Megaphone, RotateCcw, ShieldCheck, Timer, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { confirmarPago, crearOrden, type Checkout } from "@/lib/pagos.functions";
-import { textoCuenta, useCuenta, usePaquetes } from "@/lib/cuenta";
+import { estadoOrden, textoCuenta, useCuenta, usePaquetes } from "@/lib/cuenta";
+import { guardarOrden, olvidarOrden, ordenPendiente } from "@/lib/regreso";
 import { cn } from "@/lib/utils";
 
 // Muro de pago: cada informe cuesta 1 crédito. Los créditos vienen con el plan mensual y se pagan con Bold.
@@ -89,45 +81,66 @@ function Creditos() {
   const cuenta = useCuenta();
   const paquetes = usePaquetes();
   const [comprando, setComprando] = useState(false);
-  const [resultado, setResultado] = useState<null | { estado: string; informes?: number }>(null);
-  const orden = search["bold-order-id"];
+  const [resultado, setResultado] = useState<null | { estado: string }>(null);
+  const deBold = search["bold-order-id"];
+  const [orden, setOrden] = useState(() => deBold ?? ordenPendiente());
 
-  // De vuelta de Bold: confirma el pago. Bold puede tardar un par de minutos en confirmar la venta, así que
-  // reintenta durante ~2 minutos (cada 3 s al principio y luego cada 6 s).
+  // Espera a que se apruebe la orden y lleva al panel para escribir la marca. Quien la aprueba es el webhook de Bold,
+  // que marca la orden en la base; confirmarPago la consulta directo en Bold por si el aviso tarda o no llega.
+  // Al volver de Bold se muestra el avance; si solo hay una orden abierta en este navegador, espera en silencio.
   useEffect(() => {
     if (!orden) return;
+    const visible = orden === deBold;
     let vivo = true;
     (async () => {
-      setResultado({ estado: "verificando" });
+      if (visible) setResultado({ estado: "verificando" });
       const inicio = Date.now();
-      while (vivo && Date.now() - inicio < 120_000) {
-        const r = await confirmarPago({ data: { orderId: orden } }).catch(() => ({
-          estado: "pendiente" as const,
-        }));
-        if (r.estado !== "pendiente") {
-          if (vivo) setResultado(r);
-          qc.invalidateQueries({ queryKey: ["cuenta"] });
+      for (let n = 0; vivo && Date.now() - inicio < 30 * 60_000; n++) {
+        const reciente = Date.now() - inicio < 120_000;
+        const estado =
+          (visible && reciente) || n % 12 === 0
+            ? await confirmarPago({ data: { orderId: orden } }).then(
+                (r) => r.estado,
+                () => "pendiente",
+              )
+            : await estadoOrden(orden).catch(() => "pendiente");
+        if (!vivo) return;
+        if (estado === "aprobado") {
+          olvidarOrden(orden);
+          await qc.invalidateQueries({ queryKey: ["cuenta"] });
+          if (vivo) navigate({ to: "/panel", search: { pago: "aprobado" }, replace: true });
           return;
         }
+        // En silencio sigue esperando tras un rechazo: en la ventana de Bold se puede reintentar con la misma orden.
+        if (estado === "desconocido" || (estado === "rechazado" && visible)) {
+          olvidarOrden(orden);
+          if (visible) setResultado({ estado });
+          return;
+        }
+        if (visible && !reciente) setResultado({ estado: "pendiente" });
         await new Promise((ok) => setTimeout(ok, Date.now() - inicio < 30_000 ? 3000 : 6000));
       }
-      if (vivo) setResultado({ estado: "pendiente" });
     })();
     return () => {
       vivo = false;
     };
-  }, [orden, qc]);
+  }, [orden, deBold, qc, navigate]);
 
   async function comprar(id: string) {
     setComprando(true);
     try {
-      const r = await crearOrden({ data: { paquete: id } });
+      const r = await crearOrden({
+        data: { paquete: id, origen: window.location.origin },
+      });
       if (!r.checkout) {
         toast.error(r.error ?? "No se pudo iniciar el pago.");
         return;
       }
       await cargarBold();
       const c: Checkout = r.checkout;
+      guardarOrden(c.orderId);
+      setResultado(null);
+      setOrden(c.orderId);
       const Bold = window.BoldCheckout!;
       new Bold({ ...c }).open();
     } catch {
@@ -152,6 +165,13 @@ function Creditos() {
         </p>
       </div>
 
+      {search.motivo === "bienvenida" && !resultado && !c?.puede && (
+        <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
+          <b className="font-semibold">Tu cuenta está lista.</b> Compra tus 30 créditos y, apenas se
+          apruebe el pago, escribes la marca que quieres analizar.
+        </div>
+      )}
+
       {search.motivo === "limite" && !resultado && (
         <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
           Necesitas créditos para pedir un informe. Suscríbete y recibes 30.
@@ -162,7 +182,6 @@ function Creditos() {
         <div
           className={cn(
             "rise flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm",
-            resultado.estado === "aprobado" && "border-success/40 bg-success/10",
             resultado.estado === "rechazado" && "border-destructive/40 bg-destructive/10",
           )}
           role="status"
@@ -174,29 +193,17 @@ function Creditos() {
                 Bold… puede tardar hasta 2 minutos, no cierres esta página.
               </>
             )}
-            {resultado.estado === "aprobado" && (
-              <>
-                <Check className="size-4 text-success" aria-hidden /> Pago aprobado: sumamos{" "}
-                {resultado.informes} {resultado.informes === 1 ? "crédito" : "créditos"} a tu
-                cuenta.
-              </>
-            )}
             {resultado.estado === "rechazado" && (
               <>El pago fue rechazado. No se te cobró; puedes intentar con otro medio.</>
             )}
             {resultado.estado === "pendiente" && (
               <>
-                Bold todavía está procesando el pago. Tus créditos se suman apenas se apruebe;
-                puedes volver al panel o recargar esta página en unos minutos.
+                Bold todavía está procesando el pago. Apenas lo apruebe sumamos tus créditos y te
+                llevamos a escribir la marca. También puedes cerrar esta página y volver más tarde.
               </>
             )}
             {resultado.estado === "desconocido" && <>No encontramos esa orden en tu cuenta.</>}
           </span>
-          {resultado.estado === "aprobado" && (
-            <Button size="sm" onClick={() => navigate({ to: "/panel" })}>
-              Pedir un informe →
-            </Button>
-          )}
         </div>
       )}
 
@@ -241,7 +248,9 @@ function Creditos() {
               onClick={() => comprar(plan.id)}
             >
               {comprando && <Loader2 className="size-4 animate-spin" aria-hidden />}
-              {activo ? "Renovar otro mes" : `Suscribirme por USD ${plan.precio_usd}`}
+              {activo
+                ? "Renovar otro mes"
+                : `Comprar ${plan.informes} créditos por USD ${plan.precio_usd}`}
             </Button>
             <p className="mt-3 text-[13px] text-muted-foreground">
               Sin cobros automáticos: tú renuevas cada mes con un clic.

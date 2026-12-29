@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
 import { contarCuentaCreada, esCuentaNueva } from "@/lib/anuncios";
 import { mensajeAuth } from "@/lib/auth-errors";
+import { paginaAlEntrar } from "@/lib/cuenta";
 import { PRIVACIDAD_VISIBLE, RESPONSABLE } from "@/lib/privacidad";
 
 export function AuthForm({ mode }: { mode: "login" | "registro" }) {
@@ -27,15 +28,19 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
     setMsg(null);
     if (mode === "login") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        setLoading(false);
+        return setErr(mensajeAuth(error, "Correo o contraseña incorrectos."));
+      }
+      const destino = await paginaAlEntrar();
       setLoading(false);
-      if (error) return setErr(mensajeAuth(error, "Correo o contraseña incorrectos."));
-      navigate({ to: "/panel" });
+      navigate({ to: destino });
     } else {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          emailRedirectTo: window.location.origin,
+          emailRedirectTo: `${window.location.origin}/credits?motivo=bienvenida`,
           data: {
             full_name: fullName,
             company,
@@ -50,7 +55,7 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
       setLoading(false);
       if (error) return setErr(mensajeAuth(error));
       if (esCuentaNueva(data.user)) contarCuentaCreada();
-      if (data.session) navigate({ to: "/panel" });
+      if (data.session) navigate({ to: "/credits", search: { motivo: "bienvenida" } });
       else setMsg("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
     }
   }

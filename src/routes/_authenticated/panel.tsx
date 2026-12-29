@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
-import { ArrowRight, FileDown } from "lucide-react";
+import { ArrowRight, Check, FileDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,12 +13,15 @@ import { nombreCorto, nombrePeriodo, periodoValido, ultimosMeses } from "@/lib/p
 import { PASOS } from "@/lib/pasos";
 import { abrirArchivo, abrirPdf } from "@/lib/archivos";
 import { cn } from "@/lib/utils";
-import { usoSiguiente, useCuenta } from "@/lib/cuenta";
+import { textoCuenta, usoSiguiente, useCuenta } from "@/lib/cuenta";
 import { SaldoCreditos } from "@/components/SaldoCreditos";
 import { Tile } from "@/components/Tile";
 import { Pasos } from "@/components/Pasos";
 
 export const Route = createFileRoute("/_authenticated/panel")({
+  // "pago=aprobado": llega de comprar créditos.
+  validateSearch: (s: Record<string, unknown>): { pago?: "aprobado" } =>
+    s["pago"] === "aprobado" ? { pago: "aprobado" } : {},
   head: () => ({
     meta: [
       { title: "Panel · REA Marketing" },
@@ -92,6 +95,7 @@ function Panel() {
   }, [qc]);
 
   const acceso = useCuenta();
+  const recienPagado = Route.useSearch().pago === "aprobado" && !!acceso.data?.puede;
   const valido =
     name.trim().length >= 2 && limpiarDominio(domain).includes(".") && periodoValido(period);
 
@@ -133,6 +137,19 @@ function Panel() {
 
   return (
     <div className="space-y-16">
+      {recienPagado && (
+        <div
+          className="rise mb-8 flex items-start gap-2.5 rounded-xl border border-success/40 bg-success/10 px-4 py-3 text-sm"
+          role="status"
+        >
+          <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+          <span>
+            <b className="font-semibold">Pago aprobado.</b> Ya tienes{" "}
+            {textoCuenta(acceso.data).replace(" · plan mensual activo", "")}. Escribe la marca que
+            quieres analizar.
+          </span>
+        </div>
+      )}
       <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
         <div className="space-y-4">
           <h1 className="rise max-w-[680px] text-[34px] leading-[1.05] font-semibold sm:text-[48px]">
@@ -183,6 +200,7 @@ function Panel() {
               <Input
                 id="m"
                 required
+                autoFocus={recienPagado}
                 minLength={2}
                 placeholder="Ej.: Koaj"
                 value={name}

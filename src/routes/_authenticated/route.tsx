@@ -106,7 +106,7 @@ function Layout() {
               <Link
                 to="/credits"
                 className={cn(
-                  "inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[13px] transition-colors",
+                  "inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[13px] whitespace-nowrap transition-colors",
                   !c.ilimitado && n === 0
                     ? "border-primary/50 bg-primary/10 text-primary hover:bg-primary/15"
                     : "border-border text-muted-foreground hover:border-foreground/25 hover:text-foreground",
@@ -117,7 +117,12 @@ function Layout() {
                   ? "Sin límite"
                   : n === 0
                     ? "Conseguir créditos"
-                    : `${n} ${n === 1 ? "informe disponible" : "informes disponibles"}`}
+                    : `${n} ${n === 1 ? "informe" : "informes"}`}
+                {!c.ilimitado && !!n && (
+                  <span className="-ml-1 hidden sm:inline">
+                    {n === 1 ? "disponible" : "disponibles"}
+                  </span>
+                )}
               </Link>
             )}
             <span className="hidden max-w-[200px] truncate px-2 text-muted-foreground lg:inline">

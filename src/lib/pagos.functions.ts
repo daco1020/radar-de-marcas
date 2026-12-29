@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { consultarVenta, firmaIntegridad, montoCoincide } from "@/lib/bold";
+import { origenDeRegreso } from "@/lib/regreso";
 
 // Compra de créditos con Bold. Las llaves viven solo en el servidor (secretos BOLD_IDENTITY_KEY y BOLD_SECRET_KEY).
 const MONEDA = "USD";
@@ -32,7 +32,10 @@ export type Checkout = {
 /** Crea la orden de compra de un paquete y devuelve los datos firmados para abrir el checkout de Bold. */
 export const crearOrden = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { paquete: string }) => ({ paquete: String(d?.paquete ?? "") }))
+  .inputValidator((d: { paquete: string; origen: string }) => ({
+    paquete: String(d?.paquete ?? ""),
+    origen: String(d?.origen ?? ""),
+  }))
   .handler(async ({ data, context }): Promise<{ checkout?: Checkout; error?: string }> => {
     const { identidad, secreta } = llaves();
     if (!identidad || secreta == null)
@@ -57,7 +60,6 @@ export const crearOrden = createServerFn({ method: "POST" })
       informes: p.informes,
     });
     if (error) return { error: "No se pudo crear la orden. Intenta de nuevo." };
-    const origen = new URL(getRequest().url).origin;
     return {
       checkout: {
         orderId,
@@ -66,7 +68,7 @@ export const crearOrden = createServerFn({ method: "POST" })
         apiKey: identidad,
         integritySignature: await firmaIntegridad(orderId, p.precio_usd, MONEDA, secreta),
         description: `REA Marketing · ${p.nombre}`,
-        redirectionUrl: `${origen}/credits`,
+        redirectionUrl: `${origenDeRegreso(data.origen)}/credits`,
       },
     };
   });
@@ -84,12 +86,14 @@ export const confirmarPago = createServerFn({ method: "POST" })
       informes?: number;
     }> => {
       const db = await admin();
-      const { data: pago } = await db
+      const { data: pago, error: errorPago } = await db
         .from("pagos")
         .select("*")
         .eq("order_id", data.orderId)
         .eq("user_id", context.userId)
         .maybeSingle();
+      // Una falla de la base no es "no existe": la página sigue esperando.
+      if (errorPago) return { estado: "pendiente" };
       if (!pago) return { estado: "desconocido" };
       if (pago.estado === "aprobado") return { estado: "aprobado", informes: pago.informes };
       const { identidad } = llaves();
@@ -97,10 +101,12 @@ export const confirmarPago = createServerFn({ method: "POST" })
       const venta = await consultarVenta(pago.order_id, identidad).catch(() => null);
       const st = venta?.payment_status;
       if (st === "APPROVED" && montoCoincide(Number(venta?.total), pago.monto, pago.moneda)) {
-        await db.rpc("acreditar_pago", {
+        const { error } = await db.rpc("acreditar_pago", {
           p_order: pago.order_id,
           p_payment: venta?.transaction_id ?? null,
         });
+        // Sin créditos sumados no está aprobado: la página vuelve a preguntar.
+        if (error) return { estado: "pendiente" };
         return { estado: "aprobado", informes: pago.informes };
       }
       if (st === "REJECTED" || st === "FAILED" || st === "VOIDED") {
@@ -111,6 +117,6 @@ export const confirmarPago = createServerFn({ method: "POST" })
           .eq("estado", "pendiente");
         return { estado: "rechazado" };
       }
-      return { estado: "pendiente" };
+      return { estado: pago.estado === "rechazado" ? "rechazado" : "pendiente" };
     },
   );
