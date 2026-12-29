@@ -1,16 +1,26 @@
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const PASOS = ["Marca y meses", "Página de Meta", "Informe"] as const;
+const INFORME = ["Marca y meses", "Página de Meta", "Informe"] as const;
+export const INICIO = ["Cuenta creada", "Comprar créditos", "Elegir la marca"] as const;
 
-/** Los 3 pasos para pedir un informe, con el riel de la landing. `actual` va de 1 a 3. */
-export function Pasos({ actual, className }: { actual: 1 | 2 | 3; className?: string }) {
+/** Riel de 3 pasos: los del informe o, con `pasos={INICIO}`, los de una cuenta nueva. `actual` va de 1 a 3. */
+export function Pasos({
+  actual,
+  pasos = INFORME,
+  className,
+}: {
+  actual: 1 | 2 | 3;
+  pasos?: readonly string[];
+  className?: string;
+}) {
+  const inicio = pasos === INICIO;
   return (
     <ol
       className={cn("flex items-center gap-2 text-[13px]", className)}
-      aria-label="Pasos del informe"
+      aria-label={inicio ? "Pasos para empezar" : "Pasos del informe"}
     >
-      {PASOS.map((t, i) => {
+      {pasos.map((t, i) => {
         const n = i + 1;
         const hecho = n < actual;
         const on = n === actual;
@@ -37,7 +47,10 @@ export function Pasos({ actual, className }: { actual: 1 | 2 | 3; className?: st
               {hecho ? <Check className="size-3.5" aria-hidden /> : n}
             </span>
             <span
-              className={cn("hidden md:inline", on ? "text-foreground" : "text-muted-foreground")}
+              className={cn(
+                inicio && on ? "inline" : "hidden md:inline",
+                on ? "text-foreground" : "text-muted-foreground",
+              )}
             >
               {t}
             </span>

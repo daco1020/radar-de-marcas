@@ -1,12 +1,12 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type CSSProperties } from "react";
-import { Tile } from "@/components/Tile";
-import { FileText, Loader2, Megaphone, RotateCcw, ShieldCheck, Timer, Wallet } from "lucide-react";
+import { INICIO, Pasos } from "@/components/Pasos";
+import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { confirmarPago, crearOrden, type Checkout } from "@/lib/pagos.functions";
-import { estadoOrden, textoCuenta, useCuenta, usePaquetes } from "@/lib/cuenta";
+import { estadoOrden, textoCuenta, useCuenta, usePaquetes, useSinEstrenar } from "@/lib/cuenta";
 import { guardarOrden, olvidarOrden, ordenPendiente } from "@/lib/regreso";
 import { cn } from "@/lib/utils";
 
@@ -61,12 +61,16 @@ function cargarBold(): Promise<void> {
   });
 }
 
-const INCLUYE = [
-  { icono: Megaphone, t: "Anuncios de Meta, Instagram, descuentos y búsquedas" },
-  { icono: Wallet, t: "Gasto estimado por canal" },
-  { icono: FileText, t: "Informe en la web y en PDF" },
-  { icono: Timer, t: "Los créditos no vencen" },
-  { icono: RotateCcw, t: "Si un informe falla, recuperas el crédito" },
+const EN_CADA_INFORME = [
+  "Anuncios de Meta y TikTok, Instagram, descuentos y búsquedas",
+  "Gasto estimado por canal, semana a semana",
+  "Las jugadas que puedes copiar, con sus pasos",
+  "Versión web y PDF",
+];
+const TUS_CREDITOS = [
+  "No vencen: los que no uses se quedan en tu cuenta",
+  "Si un informe falla, recuperas el crédito",
+  "Se suman a los que ya tengas cuando renuevas",
 ];
 
 const fecha = (iso: string) =>
@@ -153,139 +157,198 @@ function Creditos() {
   const c = cuenta.data;
   const plan = paquetes.data?.find((p) => p.tipo === "mensual");
   const activo = !!c?.mensualActivo;
+  // Mientras se averigua, quien llega del registro ya ve su versión.
+  const nueva = useSinEstrenar() ?? search.motivo === "bienvenida";
   return (
-    <div className="space-y-10">
-      <div className="rise space-y-4">
-        <h1 className="max-w-[720px] text-[34px] leading-[1.05] font-semibold sm:text-[48px]">
-          Un solo plan: 30 informes al mes
-        </h1>
-        <p className="max-w-[620px] text-[16.5px] leading-relaxed text-muted-foreground">
-          Cada informe usa 1 crédito de tu plan mensual. Los créditos que no uses se quedan en tu
-          cuenta.
-        </p>
-      </div>
+    <div className="space-y-8 sm:space-y-10">
+      {nueva && <Pasos actual={2} pasos={INICIO} className="rise" />}
 
-      {search.motivo === "bienvenida" && !resultado && !c?.puede && (
-        <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
-          <b className="font-semibold">Tu cuenta está lista.</b> Compra tus 30 créditos y, apenas se
-          apruebe el pago, escribes la marca que quieres analizar.
-        </div>
-      )}
-
-      {search.motivo === "limite" && !resultado && (
-        <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
-          Necesitas créditos para pedir un informe. Suscríbete y recibes 30.
-        </div>
-      )}
-
-      {resultado && (
-        <div
-          className={cn(
-            "rise flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm",
-            resultado.estado === "rechazado" && "border-destructive/40 bg-destructive/10",
+      <div className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="rise space-y-4 lg:pt-2">
+          <h1 className="max-w-[640px] text-[34px] leading-[1.05] font-semibold sm:text-[48px]">
+            {nueva
+              ? "Compra tus créditos y pide tu primer informe"
+              : "Un solo plan: 30 informes al mes"}
+          </h1>
+          <p className="max-w-[540px] text-[16.5px] leading-relaxed text-muted-foreground">
+            {nueva
+              ? "Cada crédito es un informe completo de la marca que elijas. Apenas se apruebe el pago, escribes la primera."
+              : "Cada crédito es un informe completo de la marca que elijas."}
+          </p>
+          {!nueva && (
+            <p className="text-[15px]">
+              Tienes <b className="font-semibold">{textoCuenta(c) || "…"}</b>
+              {search.motivo === "limite" && !c?.puede && ". Compra más para pedir otro informe."}
+            </p>
           )}
-          role="status"
-        >
-          <span className="flex items-center gap-2">
-            {resultado.estado === "verificando" && (
-              <>
-                <Loader2 className="size-4 animate-spin" aria-hidden /> Confirmando tu pago con
-                Bold… puede tardar hasta 2 minutos, no cierres esta página.
-              </>
-            )}
-            {resultado.estado === "rechazado" && (
-              <>El pago fue rechazado. No se te cobró; puedes intentar con otro medio.</>
-            )}
-            {resultado.estado === "pendiente" && (
-              <>
-                Bold todavía está procesando el pago. Apenas lo apruebe sumamos tus créditos y te
-                llevamos a escribir la marca. También puedes cerrar esta página y volver más tarde.
-              </>
-            )}
-            {resultado.estado === "desconocido" && <>No encontramos esa orden en tu cuenta.</>}
-          </span>
         </div>
-      )}
 
-      <div className="flex flex-wrap items-center gap-3 text-sm">
-        <span className="inline-flex h-8 items-center gap-2 rounded-full border px-3">
-          <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-          <span className="text-muted-foreground">Tienes:</span>
-          <b className="font-medium">{cuenta.isLoading ? "…" : textoCuenta(c) || "0 créditos"}</b>
-        </span>
-      </div>
-
-      {plan ? (
-        <Tile
-          style={{ "--d": "70ms" } as CSSProperties}
-          className="rise grid max-w-[860px] gap-8 border-primary/50 p-7 hover:border-primary/70 sm:p-9 md:grid-cols-2 md:gap-12"
-        >
-          <div className="flex flex-col">
-            <h2 className="text-lg font-semibold">{plan.nombre}</h2>
-            <p className="mt-5 flex items-baseline gap-1.5">
-              <span className="text-sm text-muted-foreground">USD</span>
-              <span className="font-display text-6xl font-semibold tabular-nums">
-                {plan.precio_usd}
-              </span>
-              <span className="text-sm text-muted-foreground">/ mes</span>
-            </p>
-            <p className="mt-3 text-[15px]">
-              <b className="font-semibold">{plan.informes} créditos por cada mes que pagues.</b>{" "}
-              <span className="text-muted-foreground">
-                1 crédito es 1 informe completo: {usd(plan.precio_usd / plan.informes)} cada uno.
-              </span>
-            </p>
-            {activo && c?.mensualHasta && (
-              <p className="mt-4 text-sm font-medium text-primary">
-                Activo hasta el {fecha(c.mensualHasta)}
-              </p>
-            )}
-            <Button
-              className="mt-6"
-              size="lg"
-              variant="accent"
-              disabled={comprando}
-              onClick={() => comprar(plan.id)}
+        <div className="space-y-3 lg:row-span-2">
+          {resultado && (
+            <div
+              className={cn(
+                "rise flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm",
+                resultado.estado === "rechazado" && "border-destructive/40 bg-destructive/10",
+              )}
+              role="status"
             >
-              {comprando && <Loader2 className="size-4 animate-spin" aria-hidden />}
-              {activo
-                ? "Renovar otro mes"
-                : `Comprar ${plan.informes} créditos por USD ${plan.precio_usd}`}
-            </Button>
-            <p className="mt-3 text-[13px] text-muted-foreground">
-              Sin cobros automáticos: tú renuevas cada mes con un clic.
-            </p>
-          </div>
-          <ul className="space-y-3.5 border-t pt-6 text-sm md:border-t-0 md:border-l md:pt-1 md:pl-12">
-            {INCLUYE.map(({ icono: Icono, t }) => (
-              <li key={t} className="flex items-start gap-2.5">
-                <Icono className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </Tile>
-      ) : paquetes.isLoading ? (
-        <div className="h-80 max-w-[860px] animate-pulse rounded-2xl border bg-card" />
-      ) : (
-        <p className="text-sm text-muted-foreground" role="alert">
-          No pudimos cargar el plan. Recarga la página para intentarlo de nuevo.
-        </p>
-      )}
+              <span className="flex items-center gap-2">
+                {resultado.estado === "verificando" && (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden /> Confirmando tu pago con
+                    Bold… puede tardar hasta 2 minutos, no cierres esta página.
+                  </>
+                )}
+                {resultado.estado === "rechazado" && (
+                  <>El pago fue rechazado. No se te cobró; puedes intentar con otro medio.</>
+                )}
+                {resultado.estado === "pendiente" && (
+                  <>
+                    Bold todavía está procesando el pago. Apenas lo apruebe sumamos tus créditos y
+                    te llevamos a escribir la marca. También puedes cerrar esta página y volver más
+                    tarde.
+                  </>
+                )}
+                {resultado.estado === "desconocido" && <>No encontramos esa orden en tu cuenta.</>}
+              </span>
+            </div>
+          )}
 
-      <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        <ShieldCheck className="size-4 text-primary" aria-hidden />
-        El pago se hace con Bold, por tarjeta, PSE o Nequi. Nunca vemos ni guardamos los datos de tu
-        tarjeta. El precio está en dólares (USD).
-      </p>
-      <p className="text-sm">
-        <Link
-          to="/panel"
-          className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          {plan ? (
+            <section
+              aria-labelledby="plan"
+              className="rise rounded-2xl border border-primary/45 bg-card p-6 shadow-[0_24px_48px_-28px_rgb(14_138_95_/_0.35)] sm:p-8"
+              style={{ "--d": "70ms" } as CSSProperties}
+            >
+              <h2 id="plan" className="text-lg font-semibold">
+                {plan.nombre}
+              </h2>
+              {activo && c?.mensualHasta && (
+                <p className="mt-1 text-sm font-medium text-primary">
+                  Activo hasta el {fecha(c.mensualHasta)}
+                </p>
+              )}
+              <p className="mt-4 flex items-baseline gap-2">
+                <span className="font-display text-[56px] leading-none font-semibold tracking-[-0.04em] tabular-nums">
+                  {usd(plan.precio_usd)}
+                </span>
+                <span className="text-muted-foreground">al mes</span>
+              </p>
+              <dl className="mt-6 divide-y border-y text-[15px]">
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-muted-foreground">Recibes</dt>
+                  <dd className="font-medium">{plan.informes} créditos</dd>
+                </div>
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-muted-foreground">Cada informe te sale en</dt>
+                  <dd className="font-medium tabular-nums">
+                    {usd(plan.precio_usd / plan.informes)}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4 py-3">
+                  <dt className="text-muted-foreground">Renovación</dt>
+                  <dd className="text-right font-medium">La haces tú, sin cobro automático</dd>
+                </div>
+              </dl>
+              <Button
+                className="mt-6 w-full"
+                size="lg"
+                variant="accent"
+                disabled={comprando}
+                onClick={() => comprar(plan.id)}
+              >
+                {comprando && <Loader2 className="size-4 animate-spin" aria-hidden />}
+                {activo ? "Renovar otro mes" : `Comprar ${plan.informes} créditos`}
+              </Button>
+              <p className="mt-4 flex gap-2.5 text-[13px] leading-relaxed text-muted-foreground">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                Pagas en Bold con tarjeta, PSE o Nequi. Nunca vemos ni guardamos los datos de tu
+                tarjeta.
+              </p>
+            </section>
+          ) : paquetes.isLoading ? (
+            <div className="h-[400px] animate-pulse rounded-2xl border bg-card" />
+          ) : (
+            <p className="text-sm text-muted-foreground" role="alert">
+              No pudimos cargar el plan. Recarga la página para intentarlo de nuevo.
+            </p>
+          )}
+        </div>
+
+        <div className="rise space-y-9" style={{ "--d": "120ms" } as CSSProperties}>
+          <TreintaInformes />
+          <div className="grid gap-8 sm:grid-cols-2">
+            <Lista titulo="En cada informe" items={EN_CADA_INFORME} />
+            <Lista titulo="Tus créditos" items={TUS_CREDITOS} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Lista({ titulo, items }: { titulo: string; items: string[] }) {
+  return (
+    <div>
+      <h2 className="text-[17px] font-semibold">{titulo}</h2>
+      <ul className="mt-3 space-y-2.5 text-[15px] leading-snug text-muted-foreground">
+        {items.map((t) => (
+          <li key={t} className="flex gap-2.5">
+            <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Lo que se compra, dibujado: una hoja de informe por crédito. La primera es la que se pide en el paso siguiente. */
+function TreintaInformes() {
+  return (
+    <div
+      className="grid max-w-[600px] grid-cols-10 gap-1.5 sm:gap-2.5"
+      role="img"
+      aria-label="30 créditos, 30 informes"
+    >
+      {Array.from({ length: 30 }, (_, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 30 40"
+          className={i ? "text-primary/45" : "text-primary-foreground"}
+          aria-hidden
         >
-          ← Volver a mis informes
-        </Link>
-      </p>
+          <rect
+            x=".5"
+            y=".5"
+            width="29"
+            height="39"
+            rx="3.5"
+            className={i ? "fill-card stroke-input" : "fill-primary stroke-primary"}
+          />
+          <path
+            d="M6 8h11M6 12h7"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity=".7"
+          />
+          {[0, 1, 2, 3].map((b) => {
+            const h = 5 + ((i * 7 + b * 5 + i * b) % 12);
+            return (
+              <rect
+                key={b}
+                x={6 + b * 5}
+                y={34 - h}
+                width="3"
+                height={h}
+                rx=".8"
+                fill="currentColor"
+              />
+            );
+          })}
+        </svg>
+      ))}
     </div>
   );
 }

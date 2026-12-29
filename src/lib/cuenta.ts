@@ -64,6 +64,16 @@ export async function paginaAlEntrar(): Promise<"/credits" | "/panel"> {
   }
 }
 
+/** ¿Va en el paso de compra, sin créditos ni informes todavía? `undefined` mientras se averigua. */
+export function useSinEstrenar(): boolean | undefined {
+  const { data } = useQuery({
+    queryKey: ["cuenta", "entrada"],
+    queryFn: paginaAlEntrar,
+    staleTime: 15_000,
+  });
+  return data && data === "/credits";
+}
+
 /** Estado de una orden en la base: el webhook de Bold la marca como aprobada. */
 export async function estadoOrden(orderId: string): Promise<string | null> {
   const { data } = await db.from("pagos").select("estado").eq("order_id", orderId).maybeSingle();

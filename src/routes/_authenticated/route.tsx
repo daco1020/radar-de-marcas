@@ -12,7 +12,7 @@ import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AvisoRenovacion } from "@/components/AvisoRenovacion";
 import { Logo } from "@/components/Logo";
-import { disponibles, useCuenta } from "@/lib/cuenta";
+import { disponibles, useCuenta, useSinEstrenar } from "@/lib/cuenta";
 import { cn } from "@/lib/utils";
 import { useEsAdmin } from "@/lib/admin";
 
@@ -63,6 +63,8 @@ function Layout() {
   }
 
   const c = acceso.data;
+  // Recién registrado y en la compra: aún no hay informes ni saldo que mostrar arriba.
+  const enCompra = useSinEstrenar() !== false && ruta.startsWith("/credits");
   const n = c ? disponibles(c) : null;
 
   return (
@@ -79,7 +81,10 @@ function Layout() {
             <Link to="/panel" aria-label="REA Marketing, tus informes">
               <Logo />
             </Link>
-            <nav className="hidden items-center gap-1 sm:flex" aria-label="Secciones">
+            <nav
+              className={cn("hidden items-center gap-1", !enCompra && "sm:flex")}
+              aria-label="Secciones"
+            >
               {NAV.map((x) => {
                 const on =
                   ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/report"));
@@ -102,7 +107,7 @@ function Layout() {
             </nav>
           </div>
           <div className="flex items-center gap-2 text-sm">
-            {c && (
+            {c && !enCompra && (
               <Link
                 to="/credits"
                 className={cn(
@@ -139,7 +144,10 @@ function Layout() {
           </div>
         </div>
         <nav
-          className="mx-auto flex max-w-[1160px] gap-1 px-5 pb-2 sm:hidden"
+          className={cn(
+            "mx-auto flex max-w-[1160px] gap-1 px-5 pb-2 sm:hidden",
+            enCompra && "hidden",
+          )}
           aria-label="Secciones"
         >
           {NAV.map((x) => {
