@@ -27,8 +27,8 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 const NAV_BASE = [
-  { to: "/panel", t: "Reports" },
-  { to: "/credits", t: "Credits" },
+  { to: "/panel", t: "Informes" },
+  { to: "/credits", t: "Créditos" },
 ] as const;
 const NAV_ADMIN = [...NAV_BASE, { to: "/admin", t: "CRM" }] as const;
 
@@ -76,10 +76,10 @@ function Layout() {
       >
         <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-5">
           <div className="flex items-center gap-8">
-            <Link to="/panel" aria-label="REA Marketing, your reports">
+            <Link to="/panel" aria-label="REA Marketing, tus informes">
               <Logo />
             </Link>
-            <nav className="hidden items-center gap-1 sm:flex" aria-label="Sections">
+            <nav className="hidden items-center gap-1 sm:flex" aria-label="Secciones">
               {NAV.map((x) => {
                 const on =
                   ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/report"));
@@ -114,10 +114,10 @@ function Layout() {
               >
                 <span className="size-1.5 rounded-full bg-primary" aria-hidden />
                 {c.ilimitado
-                  ? "Unlimited"
+                  ? "Sin límite"
                   : n === 0
-                    ? "Get credits"
-                    : `${n} ${n === 1 ? "report available" : "reports available"}`}
+                    ? "Conseguir créditos"
+                    : `${n} ${n === 1 ? "informe disponible" : "informes disponibles"}`}
               </Link>
             )}
             <span className="hidden max-w-[200px] truncate px-2 text-muted-foreground lg:inline">
@@ -126,8 +126,8 @@ function Layout() {
             <button
               onClick={salir}
               className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[.06] hover:text-foreground"
-              aria-label="Log out"
-              title="Log out"
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
             >
               <LogOut className="size-4" aria-hidden />
             </button>
@@ -135,7 +135,7 @@ function Layout() {
         </div>
         <nav
           className="mx-auto flex max-w-[1160px] gap-1 px-5 pb-2 sm:hidden"
-          aria-label="Sections"
+          aria-label="Secciones"
         >
           {NAV.map((x) => {
             const on = ruta.startsWith(x.to) || (x.to === "/panel" && ruta.startsWith("/report"));

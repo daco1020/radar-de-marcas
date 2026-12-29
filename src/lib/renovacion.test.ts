@@ -13,17 +13,17 @@ describe("avisoRenovacion", () => {
   });
   it("avisa desde 5 días antes, no antes", () => {
     expect(avisoRenovacion(cuenta(en(5.1)), ahora)).toBeNull();
-    expect(avisoRenovacion(cuenta(en(5)), ahora)).toBe("Your monthly plan ends in 5 days.");
-    expect(avisoRenovacion(cuenta(en(1.5)), ahora)).toBe("Your monthly plan ends in 2 days.");
+    expect(avisoRenovacion(cuenta(en(5)), ahora)).toBe("Tu plan mensual vence en 5 días.");
+    expect(avisoRenovacion(cuenta(en(1.5)), ahora)).toBe("Tu plan mensual vence en 2 días.");
   });
   it("el último día habla de menos de 24 horas", () => {
     expect(avisoRenovacion(cuenta(en(0.5)), ahora)).toBe(
-      "Your monthly plan ends in less than 24 hours.",
+      "Tu plan mensual vence en menos de 24 horas.",
     );
   });
   it("avisa hasta 7 días después de vencido", () => {
-    expect(avisoRenovacion(cuenta(en(0)), ahora)).toBe("Your monthly plan has ended.");
-    expect(avisoRenovacion(cuenta(en(-6.9)), ahora)).toBe("Your monthly plan has ended.");
+    expect(avisoRenovacion(cuenta(en(0)), ahora)).toBe("Tu plan mensual venció.");
+    expect(avisoRenovacion(cuenta(en(-6.9)), ahora)).toBe("Tu plan mensual venció.");
     expect(avisoRenovacion(cuenta(en(-7.1)), ahora)).toBeNull();
   });
 });

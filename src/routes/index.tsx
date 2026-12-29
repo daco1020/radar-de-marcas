@@ -11,9 +11,9 @@ import { ArrowRight, Check, FileDown, Plus, ShieldCheck, X } from "lucide-react"
 import { supabase } from "@/integrations/supabase/client";
 import { PRIVACIDAD_VISIBLE } from "@/lib/privacidad";
 
-// REA Marketing public landing. Classic SaaS style (craft reference: Linear, Vercel), chosen by the user.
-// One action: create an account and order a report. Every claim comes from what the product does today;
-// the report preview and charts use sample data and say so.
+// Landing pública de REA Marketing. Estilo SaaS clásico (referencia de oficio: Linear, Vercel), elegido por el usuario.
+// Una sola acción: crear cuenta y pedir un informe. Todo lo que afirma sale de lo que el producto hace hoy;
+// la vista del informe y las gráficas usan datos de ejemplo y lo dicen.
 export const Route = createFileRoute("/")({
   head: () => ({
     links: [
@@ -23,20 +23,20 @@ export const Route = createFileRoute("/")({
       },
     ],
     meta: [
-      { title: "REA Marketing · Your competitors' marketing, in one report" },
+      { title: "REA Marketing · El marketing de tu competencia, en un solo informe" },
       {
         name: "description",
         content:
-          "Enter a brand and its website. Within minutes you get a report with its Meta and TikTok ads, its Instagram, its discounts, its estimated weekly ad spend and the plays you can copy.",
+          "Escribe una marca y su web. En minutos recibes un informe en español con sus anuncios de Meta y TikTok, su Instagram, sus descuentos, el gasto estimado semana a semana y las jugadas que puedes copiar.",
       },
       {
         property: "og:title",
-        content: "REA Marketing · Your competitors' marketing, in one report",
+        content: "REA Marketing · El marketing de tu competencia, en un solo informe",
       },
       {
         property: "og:description",
         content:
-          "Ads, social posts, discounts and estimated ad spend for any brand selling in Colombia, in one report.",
+          "Anuncios, redes, descuentos y gasto estimado de cualquier marca en Colombia, en un informe en español.",
       },
     ],
   }),
@@ -44,77 +44,77 @@ export const Route = createFileRoute("/")({
 });
 
 const FUENTES = [
-  "Meta Ad Library",
-  "TikTok Ad Library",
-  "Google Ads Transparency Center",
+  "Biblioteca de anuncios de Meta",
+  "Biblioteca de anuncios de TikTok",
+  "Centro de transparencia de Google Ads",
   "Instagram",
   "TikTok",
-  "Store catalog",
-  "Google searches in Colombia",
+  "Catálogo de la tienda",
+  "Búsquedas de Google en Colombia",
 ];
 
 const PASOS = [
   {
-    t: "Enter the brand and its website",
-    d: "Pick 1 to 3 months of the same year. The report compares them with the same months of the year before.",
+    t: "Escribe la marca y su web",
+    d: "Elige de 1 a 3 meses del mismo año. El informe los compara con los mismos meses del año anterior.",
   },
   {
-    t: "Confirm its page",
-    d: "We read the brand's website to find its official Facebook and Instagram. You pick the right page.",
+    t: "Confirma su página",
+    d: "Leemos la web de la marca para encontrar su Facebook e Instagram oficiales. Tú eliges la página correcta.",
   },
   {
-    t: "Get the report",
-    d: "View it online, with filters and charts, and save it as a PDF. You can close the page while it builds.",
+    t: "Recibe el informe",
+    d: "Lo ves en la web, con filtros y gráficas, y lo guardas en PDF. Puedes cerrar la página mientras se arma.",
   },
 ];
 
 const PARA = [
   {
-    t: "Brand owners and online stores",
-    d: "Before your big season, see what your competitor did last year and what it's running today.",
+    t: "Dueños de marca y tiendas en línea",
+    d: "Antes de tu temporada fuerte, mira qué hizo tu competidor el año pasado y qué está corriendo hoy.",
   },
   {
-    t: "Agencies",
-    d: "Walk into the meeting with your client's competitor analysis already done, as a PDF with sources.",
+    t: "Agencias",
+    d: "Llega a la reunión con el análisis de la competencia de tu cliente ya armado, en PDF y con fuentes.",
   },
   {
-    t: "Marketing teams",
-    d: "Defend your budget with your competitors' estimated ad spend, week by week.",
+    t: "Equipos de marketing",
+    d: "Defiende tu presupuesto con el gasto estimado de tus competidores, semana a semana.",
   },
 ];
 
 const FAQ = [
   {
-    q: "Where does the data come from?",
-    a: "Public sources: the Meta, TikTok and Google ad libraries, public Instagram and TikTok profiles, the store's public catalog and Google search trends in Colombia.",
+    q: "¿De dónde salen los datos?",
+    a: "De fuentes públicas: las bibliotecas de anuncios de Meta, TikTok y Google, los perfiles públicos de Instagram y TikTok, el catálogo público de la tienda y las tendencias de búsqueda de Google en Colombia.",
   },
   {
-    q: "Do I need access to the brand's accounts?",
-    a: "No. We only use information anyone can see. We never ask for passwords or third-party access.",
+    q: "¿Necesito acceso a las cuentas de la marca?",
+    a: "No. Solo usamos información que cualquiera puede ver. Nunca pedimos contraseñas ni accesos de terceros.",
   },
   {
-    q: "How accurate is the spend estimate?",
-    a: "It's an estimate. We count what's visible (active ads per day, posts and creators) and multiply it by reference rates for the Colombian market. That's why it always comes with a low and high range, and the report explains the rates it used.",
+    q: "¿Qué tan exacto es el gasto?",
+    a: "Es una estimación. Contamos lo que se ve (anuncios activos por día, publicaciones y creadores) y lo multiplicamos por tarifas de referencia del mercado colombiano. Por eso siempre va con un rango bajo y alto, y el informe explica las tarifas usadas.",
   },
   {
-    q: "How long does a report take?",
-    a: "Between 5 and 30 minutes, depending on how much the brand posts. It's built in the cloud: you can close the page and come back from your history.",
+    q: "¿Cuánto tarda un informe?",
+    a: "Entre 5 y 30 minutos, según cuánto publique la marca. Se arma en la nube: puedes cerrar la página y volver desde tu historial.",
   },
   {
-    q: "Which months can I analyze?",
-    a: "1 to 3 months of the same year, from January 2026 up to the current month. Each report compares them with the same months of the year before.",
+    q: "¿Qué meses puedo analizar?",
+    a: "De 1 a 3 meses del mismo año, desde enero de 2026 hasta el mes en curso. Cada informe los compara con los mismos meses del año anterior.",
   },
   {
-    q: "How much does it cost?",
-    a: "Your first report is free. After that there's one plan: USD 19 a month for 30 credits, and each report uses 1. You pay through Bold (card, PSE or Nequi) and renew each month yourself, with no automatic charges. Credits you don't use don't expire, and if a report fails, the credit goes back to your account.",
+    q: "¿Cuánto cuesta?",
+    a: "Hay un solo plan: USD 19 al mes por 30 créditos, y cada informe usa 1. Pagas con Bold (tarjeta, PSE o Nequi) y tú renuevas cada mes, sin cobros automáticos. Los créditos que no uses no vencen y, si un informe falla, el crédito vuelve a tu cuenta.",
   },
   {
-    q: "What format does it come in?",
-    a: "As an interactive web page and as a PDF. Money figures are in US dollars (USD).",
+    q: "¿En qué formato llega?",
+    a: "Como página web interactiva y en PDF, en español. Los valores de dinero están en dólares (USD).",
   },
 ];
 
-// Sample data for the report preview (labeled as a sample on screen).
+// Datos de ejemplo de la vista del informe (marcados como ejemplo en pantalla).
 const SEMANAS = [18, 22, 20, 26, 24, 31, 38, 52, 74];
 
 const CSS = `
@@ -184,7 +184,7 @@ const CSS = `
 }
 `;
 
-/** Adds .motion to the container (animations only kick in when JS runs) and observes [data-reveal] and .win. */
+/** Marca .motion en el contenedor (las animaciones solo se activan si corre JS) y observa [data-reveal] y .win. */
 function useMotion() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -207,7 +207,7 @@ function useMotion() {
   return ref;
 }
 
-/** Counts up to `to` when the report window scrolls into view. */
+/** Cuenta hasta `to` cuando la ventana del informe entra en pantalla. */
 function Contador({
   to,
   prefix = "",
@@ -253,7 +253,7 @@ function Contador({
   return (
     <span ref={ref} className="num">
       {prefix}
-      {v.toLocaleString("en-US")}
+      {v.toLocaleString("es-CO")}
       {suffix}
     </span>
   );
@@ -286,7 +286,7 @@ function Landing() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const destino = conSesion ? "/panel" : "/signup";
-  const textoCta = conSesion ? "Go to my dashboard" : "Create my account and get my free report";
+  const textoCta = conSesion ? "Ir a mi panel" : "Crear mi cuenta";
 
   return (
     <div ref={root} className="lp min-h-screen">
@@ -295,18 +295,22 @@ function Landing() {
 
       <header className="nav" data-scrolled={scrolled ? "" : undefined}>
         <div className="wrap flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="disp text-[17px] font-semibold" aria-label="REA Marketing, home">
+          <Link
+            to="/"
+            className="disp text-[17px] font-semibold"
+            aria-label="REA Marketing, inicio"
+          >
             REA <span style={{ color: "var(--acc)" }}>Marketing</span>
           </Link>
-          <nav className="hidden items-center gap-7 text-[14px] md:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-7 text-[14px] md:flex" aria-label="Secciones">
             <a href="#producto" className="navlink">
-              Product
+              Producto
             </a>
             <a href="#como" className="navlink">
-              How it works
+              Cómo funciona
             </a>
             <a href="#preguntas" className="navlink">
-              FAQ
+              Preguntas
             </a>
             <Link to="/blog" className="navlink">
               Blog
@@ -315,11 +319,11 @@ function Landing() {
           <div className="flex items-center gap-2">
             {!conSesion && (
               <Link to="/login" className="navlink hidden px-3 text-[14px] sm:inline">
-                Log in
+                Iniciar sesión
               </Link>
             )}
             <Link to={destino} className="btn btn-pri btn-sm">
-              {conSesion ? "My dashboard" : "Create account"}
+              {conSesion ? "Mi panel" : "Crear cuenta"}
             </Link>
           </div>
         </div>
@@ -331,16 +335,17 @@ function Landing() {
             data-reveal
             className="disp mx-auto max-w-[920px] text-[40px] font-semibold leading-[1.03] sm:text-[64px] lg:text-[76px]"
           >
-            See the ads your competitors ran, <span style={mut}>when, and what they cost</span>
+            Mira qué anuncios corrió tu competencia,{" "}
+            <span style={mut}>cuándo y cuánto le costó</span>
           </h1>
           <p
             data-reveal
             style={{ "--d": ".08s", ...mut } as CSSProperties}
             className="mx-auto mt-6 max-w-[640px] text-[17px] leading-relaxed sm:text-[19px]"
           >
-            Enter a brand name and its website, and pick 1 to 3 months. In under half an hour you
-            get a report with its Meta and TikTok ads, its Instagram, its discounts, its estimated
-            ad spend and the plays you can copy.
+            Escribe el nombre de una marca y su web, y elige de 1 a 3 meses. En menos de media hora
+            recibes un informe en español con sus anuncios de Meta y TikTok, su Instagram, sus
+            descuentos, el gasto estimado y las jugadas que puedes copiar.
           </p>
           <div
             data-reveal
@@ -352,7 +357,7 @@ function Landing() {
             </Link>
             {!conSesion && (
               <Link to="/login" className="btn btn-sec btn-lg w-full sm:w-auto">
-                I have an account
+                Ya tengo cuenta
               </Link>
             )}
           </div>
@@ -362,17 +367,17 @@ function Landing() {
             className="mt-5 flex items-center justify-center gap-2 text-[13.5px]"
           >
             <ShieldCheck className="size-4 shrink-0" style={{ color: "var(--acc)" }} aria-hidden />
-            Your first report is free. We only use public data and never ask for access to anyone's
-            accounts.
+            30 informes al mes por USD 19. Solo usamos datos públicos y nunca pedimos acceso a las
+            cuentas de nadie.
           </p>
           <div className="stage mx-auto max-w-[1040px] text-left">
             <VentanaInforme />
           </div>
         </section>
 
-        <section className="mt-20 sm:mt-24" aria-label="Public sources">
+        <section className="mt-20 sm:mt-24" aria-label="Fuentes públicas">
           <p className="wrap text-center text-[13px]" style={{ color: "var(--mut2)" }}>
-            The report is built from public data from
+            El informe se arma con datos públicos de
           </p>
           <div className="marquee mt-5 overflow-hidden">
             <ul className="track text-[15px]" style={mut}>
@@ -392,7 +397,7 @@ function Landing() {
 
         <section className="wrap mt-24 sm:mt-32 grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
-            Doing it by hand takes an afternoon and still leaves gaps
+            Hacerlo a mano te toma una tarde y queda a medias
           </h2>
           <div
             data-reveal
@@ -400,13 +405,13 @@ function Landing() {
             className="space-y-5 text-[17px] leading-relaxed"
           >
             <p style={mut}>
-              You open the Meta Ad Library and go through it ad by ad. You jump to their Instagram
-              and TikTok without knowing what was paid and what was organic. In the end you guess
-              the budget, because no tool gives it to you.
+              Abres la biblioteca de anuncios de Meta y revisas anuncio por anuncio. Pasas a su
+              Instagram y a su TikTok sin saber qué fue pauta y qué fue orgánico. Al final adivinas
+              el presupuesto, porque ninguna herramienta te lo da completo.
             </p>
             <p>
-              REA Marketing does that legwork for you, lays it out week by week and tells you what's
-              worth copying.
+              REA Marketing hace ese recorrido por ti, lo ordena semana a semana y te dice qué vale
+              la pena copiar.
             </p>
           </div>
         </section>
@@ -416,51 +421,52 @@ function Landing() {
             data-reveal
             className="disp max-w-[720px] text-[32px] font-semibold leading-[1.08] sm:text-[44px]"
           >
-            Everything the brand did in those months, in one report
+            Todo lo que hizo la marca en esos meses, en un solo informe
           </h2>
           <div className="mt-12 grid gap-3 md:grid-cols-6">
             <Tile className="p-7 md:col-span-4">
-              <h3 className="disp text-[20px] font-semibold">Estimated spend, week by week</h3>
+              <h3 className="disp text-[20px] font-semibold">Gasto estimado semana a semana</h3>
               <p className="mt-2 max-w-[460px] text-[14.5px]" style={mut}>
-                How much it put into ads, creators and its own content, with a low and high range.
+                Cuánto movió en anuncios, creadores y contenido propio, en dólares y con un rango
+                bajo y alto.
               </p>
               <MiniGasto />
             </Tile>
             <Tile className="p-7 md:col-span-2">
-              <h3 className="disp text-[20px] font-semibold">Plays to copy</h3>
+              <h3 className="disp text-[20px] font-semibold">Jugadas para copiar</h3>
               <p className="mt-2 text-[14.5px]" style={mut}>
-                What the brand did, why it works, the steps, and what it would cost you.
+                Lo que hizo la marca, por qué funciona, los pasos y cuánto te costaría.
               </p>
               <MiniPasos />
             </Tile>
             <Tile className="p-7 md:col-span-2">
-              <h3 className="disp text-[20px] font-semibold">Every channel on its own</h3>
+              <h3 className="disp text-[20px] font-semibold">Cada canal por separado</h3>
               <p className="mt-2 text-[14.5px]" style={mut}>
-                Meta, TikTok, collabs, Instagram, website and search, with real examples.
+                Meta, TikTok, colaboraciones, Instagram, web y búsquedas, con ejemplos reales.
               </p>
               <MiniCanales />
             </Tile>
             <Tile className="p-7 md:col-span-2">
-              <h3 className="disp text-[20px] font-semibold">Season calendar</h3>
+              <h3 className="disp text-[20px] font-semibold">Calendario de la temporada</h3>
               <p className="mt-2 text-[14.5px]" style={mut}>
-                Every offer and campaign in date order, with the copy exactly as published.
+                Cada oferta y campaña en orden de fecha, con el texto tal como lo publicó.
               </p>
               <MiniCalendario />
             </Tile>
             <Tile className="p-7 md:col-span-2">
-              <h3 className="disp text-[20px] font-semibold">A verdict from six tests</h3>
+              <h3 className="disp text-[20px] font-semibold">Veredicto con seis pruebas</h3>
               <p className="mt-2 text-[14.5px]" style={mut}>
-                Searches, reach and price against the same months last year.
+                Búsquedas, alcance y precio frente a los mismos meses del año anterior.
               </p>
               <MiniVeredicto />
             </Tile>
             <Tile className="p-7 md:col-span-6">
               <div className="grid items-center gap-6 md:grid-cols-[1fr_1.4fr]">
                 <div>
-                  <h3 className="disp text-[20px] font-semibold">Catalog discounts</h3>
+                  <h3 className="disp text-[20px] font-semibold">Descuentos del catálogo</h3>
                   <p className="mt-2 text-[14.5px]" style={mut}>
-                    How much of its store is on sale and how deep the discounts go, when the catalog
-                    is public.
+                    Qué parte de su tienda está rebajada y qué tan profundo es el descuento, cuando
+                    el catálogo es público.
                   </p>
                 </div>
                 <MiniDescuentos />
@@ -468,7 +474,7 @@ function Landing() {
             </Tile>
           </div>
           <p className="mt-3 text-right text-[12px]" style={{ color: "var(--mut2)" }}>
-            The charts on this page use sample data.
+            Las gráficas de esta página usan datos de ejemplo.
           </p>
         </section>
 
@@ -476,7 +482,7 @@ function Landing() {
 
         <section className="wrap mt-24 sm:mt-32">
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
-            Built for anyone competing for the same customer
+            Hecho para quien compite por el mismo cliente
           </h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
             {PARA.map((x, i) => (
@@ -497,7 +503,7 @@ function Landing() {
 
         <section className="wrap mt-24 sm:mt-32">
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
-            What the report tells you, and what it doesn't
+            Lo que el informe te dice y lo que no
           </h2>
           <div
             className="mt-12 grid overflow-hidden rounded-2xl md:grid-cols-2"
@@ -506,26 +512,29 @@ function Landing() {
             <div className="p-8" style={{ background: "var(--bg2)" }}>
               <h3 className="flex items-center gap-2 text-[16px] font-semibold">
                 <Check className="size-5" style={{ color: "var(--acc)" }} aria-hidden />
-                What you see
+                Lo que sí ves
               </h3>
               <ul className="mt-5 space-y-3.5 text-[15px]" style={mut}>
-                <li>The brand's active ads and the day each one started.</li>
-                <li>Its Instagram and TikTok posts, with views and co-authors.</li>
-                <li>The discounts in its public catalog.</li>
-                <li>How much people search for it on Google compared with a normal week.</li>
+                <li>Los anuncios activos de la marca y el día en que empezó cada uno.</li>
+                <li>Sus publicaciones de Instagram y TikTok, con vistas y coautorías.</li>
+                <li>Los descuentos de su catálogo público.</li>
+                <li>Cuánto la buscan en Google frente a una semana normal.</li>
               </ul>
             </div>
             <div className="p-8 max-md:border-t md:border-l" style={{ borderColor: "var(--line)" }}>
               <h3 className="flex items-center gap-2 text-[16px] font-semibold">
                 <X className="size-5" style={{ color: "var(--bad)" }} aria-hidden />
-                What the report says it doesn't know
+                Lo que el informe aclara que no sabe
               </h3>
               <ul className="mt-5 space-y-3.5 text-[15px]" style={mut}>
-                <li>Its actual sales, because brands don't publish them.</li>
-                <li>Its exact budget: spend is an estimate, with a range and the rates shown.</li>
+                <li>Sus ventas reales, porque las marcas no las publican.</li>
                 <li>
-                  Last year's Meta ads it has since turned off, because the library only keeps
-                  active ones.
+                  Su presupuesto exacto: el gasto es una estimación con rango y con las tarifas a la
+                  vista.
+                </li>
+                <li>
+                  Los anuncios de Meta del año pasado que ya apagó, porque la biblioteca solo guarda
+                  los activos.
                 </li>
               </ul>
             </div>
@@ -538,7 +547,7 @@ function Landing() {
           style={{ maxWidth: 860 }}
         >
           <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
-            Frequently asked questions
+            Preguntas frecuentes
           </h2>
           <div className="mt-12" style={{ borderBottom: "1px solid var(--line)" }}>
             {FAQ.map((f) => (
@@ -560,15 +569,15 @@ function Landing() {
               data-reveal
               className="disp mx-auto max-w-[720px] text-[34px] font-semibold leading-[1.05] sm:text-[52px]"
             >
-              Order your main competitor's report today
+              Pide hoy el informe de tu competidor principal
             </h2>
             <p
               data-reveal
               style={{ "--d": ".08s", ...mut } as CSSProperties}
               className="mx-auto mt-5 max-w-[560px] text-[17px]"
             >
-              Enter its name and website. While you get on with your day, the report builds itself
-              from its ads, its social accounts and its estimated spend.
+              Escribe su nombre y su web. Mientras tú sigues con tu día, el informe se arma con sus
+              anuncios, sus redes y su gasto estimado.
             </p>
             <div
               data-reveal
@@ -576,13 +585,13 @@ function Landing() {
               className="mt-9 flex justify-center"
             >
               <Link to={destino} className="btn btn-acc btn-lg">
-                {conSesion ? "Go to my dashboard" : "Create my account"}{" "}
+                {conSesion ? "Ir a mi panel" : "Crear mi cuenta"}{" "}
                 <ArrowRight className="arr size-4" aria-hidden />
               </Link>
             </div>
             <p className="mt-5 flex items-center justify-center gap-2 text-[13.5px]" style={mut}>
-              <FileDown className="size-4 shrink-0" aria-hidden /> Report online and as a PDF, with
-              money in US dollars.
+              <FileDown className="size-4 shrink-0" aria-hidden /> Informe en la web y en PDF, en
+              español y con los valores en dólares.
             </p>
           </div>
         </section>
@@ -603,11 +612,11 @@ function Landing() {
             </Link>
             {PRIVACIDAD_VISIBLE && (
               <Link to="/privacy" className="navlink">
-                Privacy
+                Privacidad
               </Link>
             )}
             <Link to="/login" className="navlink">
-              Log in
+              Iniciar sesión
             </Link>
           </span>
         </div>
@@ -616,19 +625,22 @@ function Landing() {
   );
 }
 
-/** The sample report window: it tilts forward and assembles piece by piece (the hero moment). */
+/** La ventana del informe de ejemplo: se inclina hacia el frente y se arma por partes (momento principal). */
 function VentanaInforme() {
   const max = Math.max(...SEMANAS);
   const pts = SEMANAS.map(
     (v, i) => `${(i / (SEMANAS.length - 1)) * 100},${100 - (v / max) * 82}`,
   ).join(" ");
   const jugadas: [string, string][] = [
-    ["A batch of 40 ads launched on the same day, 9 days before its big season.", "1.45s"],
-    ["Creators with under 100,000 followers showing the purchase first-hand.", "1.6s"],
-    ["A co-authored post with a partner brand every week.", "1.75s"],
+    [
+      "Una tanda de 40 anuncios lanzada el mismo día, 9 días antes de su temporada fuerte.",
+      "1.45s",
+    ],
+    ["Creadores con menos de 100.000 seguidores mostrando la compra en primera persona.", "1.6s"],
+    ["Publicaciones en coautoría con una marca aliada cada semana.", "1.75s"],
   ];
   return (
-    <figure className="win" aria-label="Sample view of a REA Marketing report">
+    <figure className="win" aria-label="Vista de ejemplo de un informe de REA Marketing">
       <div
         className="flex items-center gap-3 px-4 py-3"
         style={{ borderBottom: "1px solid var(--line)" }}
@@ -643,19 +655,19 @@ function VentanaInforme() {
           ))}
         </div>
         <span className="truncate text-[12.5px]" style={mut}>
-          Report · September and October 2026
+          Informe · septiembre y octubre 2026
         </span>
-        <span className="chip ml-auto">Sample</span>
+        <span className="chip ml-auto">Ejemplo</span>
       </div>
       <div className="grid md:grid-cols-[1.55fr_1fr]">
         <div className="p-5 sm:p-7 md:border-r" style={{ borderColor: "var(--line)" }}>
-          <p className="disp text-[22px] font-semibold">Sample brand</p>
+          <p className="disp text-[22px] font-semibold">Marca de ejemplo</p>
           <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
             {(
               [
-                ["Active ads", <Contador key="a" to={142} />],
-                ["Est. spend, USD", <Contador key="g" to={24} suffix="K" />],
-                ["Products on sale", <Contador key="p" to={38} suffix="%" />],
+                ["Anuncios activos", <Contador key="a" to={142} />],
+                ["Gasto est., USD", <Contador key="g" to={24} suffix="K" />],
+                ["Productos rebajados", <Contador key="p" to={38} suffix="%" />],
               ] as const
             ).map(([k, v]) => (
               <div
@@ -674,7 +686,7 @@ function VentanaInforme() {
           </div>
           <div className="mt-6">
             <div className="flex items-baseline justify-between gap-3">
-              <p className="text-[12.5px] font-medium">Estimated spend per week</p>
+              <p className="text-[12.5px] font-medium">Gasto estimado por semana</p>
               <p className="text-[11.5px]" style={{ color: "var(--mut2)" }}>
                 USD
               </p>
@@ -683,7 +695,7 @@ function VentanaInforme() {
               <div
                 className="absolute inset-0 flex items-end gap-1.5 sm:gap-2"
                 role="img"
-                aria-label="Sample chart: spend rises in the last few weeks"
+                aria-label="Gráfica de ejemplo: el gasto sube en las últimas semanas"
               >
                 {SEMANAS.map((v, i) => (
                   <div
@@ -722,12 +734,12 @@ function VentanaInforme() {
               className="mt-2 flex justify-between gap-2 text-[11px]"
               style={{ color: "var(--mut2)" }}
             >
-              <span>W1</span>
+              <span>S1</span>
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-px w-4" style={{ background: "var(--warm)" }} />
-                searches vs. normal
+                búsquedas vs. lo normal
               </span>
-              <span>W9</span>
+              <span>S9</span>
             </div>
           </div>
         </div>
@@ -735,7 +747,7 @@ function VentanaInforme() {
           className="space-y-3 p-5 max-md:border-t sm:p-7"
           style={{ borderColor: "var(--line)" }}
         >
-          <p className="text-[12.5px] font-medium">Plays to copy</p>
+          <p className="text-[12.5px] font-medium">Jugadas para copiar</p>
           {jugadas.map(([t, d], i) => (
             <div
               key={i}
@@ -760,7 +772,7 @@ function VentanaInforme() {
             </div>
           ))}
           <p className="fadein pt-1 text-[12px]" style={{ "--d": "1.9s", ...mut } as CSSProperties}>
-            Each play comes with steps to apply it and a reference cost.
+            Cada jugada trae pasos para aplicarla y costo de referencia en dólares.
           </p>
         </div>
       </div>
@@ -787,7 +799,7 @@ function MiniGasto() {
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
       role="img"
-      aria-label="Sample estimated spend with a low and high range"
+      aria-label="Ejemplo de gasto estimado con rango bajo y alto"
     >
       {[25, 50, 75].map((y) => (
         <line
@@ -816,35 +828,33 @@ function MiniGasto() {
 function MiniPasos() {
   return (
     <ul className="mt-6 space-y-2.5 text-[13px]">
-      {[
-        "Prepare 10 to 20 creatives",
-        "Launch them the same day",
-        "Turn off the ones that don't sell",
-      ].map((t, i) => (
-        <li
-          key={t}
-          className="flex items-center gap-2.5 rounded-lg px-3 py-2.5"
-          style={{ background: "rgba(255,255,255,.03)", border: "1px solid var(--line)" }}
-        >
-          <span
-            className="grid size-4 shrink-0 place-items-center rounded-[5px]"
-            style={{
-              background: i < 2 ? "var(--acc)" : "transparent",
-              border: i < 2 ? "none" : "1px solid var(--line2)",
-            }}
+      {["Prepara de 10 a 20 piezas", "Lánzalas el mismo día", "Apaga las que no venden"].map(
+        (t, i) => (
+          <li
+            key={t}
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2.5"
+            style={{ background: "rgba(255,255,255,.03)", border: "1px solid var(--line)" }}
           >
-            {i < 2 && <Check className="size-3" style={{ color: "var(--accink)" }} aria-hidden />}
-          </span>
-          <span
-            style={{
-              color: i < 2 ? "var(--mut)" : "var(--fg)",
-              textDecoration: i < 2 ? "line-through" : "none",
-            }}
-          >
-            {t}
-          </span>
-        </li>
-      ))}
+            <span
+              className="grid size-4 shrink-0 place-items-center rounded-[5px]"
+              style={{
+                background: i < 2 ? "var(--acc)" : "transparent",
+                border: i < 2 ? "none" : "1px solid var(--line2)",
+              }}
+            >
+              {i < 2 && <Check className="size-3" style={{ color: "var(--accink)" }} aria-hidden />}
+            </span>
+            <span
+              style={{
+                color: i < 2 ? "var(--mut)" : "var(--fg)",
+                textDecoration: i < 2 ? "line-through" : "none",
+              }}
+            >
+              {t}
+            </span>
+          </li>
+        ),
+      )}
     </ul>
   );
 }
@@ -872,7 +882,7 @@ function MiniCanales() {
   const d = datos[i]!;
   return (
     <div className="mt-6">
-      <div className="seg" role="tablist" aria-label="Sample channel">
+      <div className="seg" role="tablist" aria-label="Canal de ejemplo">
         <span className="pill" style={{ left: pill.left, width: pill.width }} aria-hidden />
         {tabs.map((t, k) => (
           <button
@@ -910,9 +920,9 @@ function MiniCanales() {
 
 function MiniCalendario() {
   const ev = [
-    ["Oct 3", "Special price days"],
-    ["Oct 17", "Collection launch"],
-    ["Nov 9", "40 ads in one day"],
+    ["3 oct", "Días de precios especiales"],
+    ["17 oct", "Lanzamiento de colección"],
+    ["9 nov", "40 anuncios en un día"],
   ];
   return (
     <ol
@@ -937,15 +947,15 @@ function MiniCalendario() {
 
 function MiniVeredicto() {
   const t = [
-    ["Demand went up", "yes"],
-    ["Cheap reach", "yes"],
-    ["Held its prices", "mixed"],
-    ["Sales went up", "unknown"],
+    ["Subió la demanda", "sí"],
+    ["Alcance barato", "sí"],
+    ["Sostuvo el precio", "mixto"],
+    ["Subieron las ventas", "no se sabe"],
   ];
   const color: Record<string, string> = {
-    yes: "var(--acc)",
-    mixed: "var(--warm)",
-    unknown: "var(--mut)",
+    sí: "var(--acc)",
+    mixto: "var(--warm)",
+    "no se sabe": "var(--mut)",
   };
   return (
     <ul className="mt-6 space-y-2 text-[13px]">
@@ -967,10 +977,10 @@ function MiniVeredicto() {
 
 function MiniDescuentos() {
   const b = [
-    ["No discount", 62],
-    ["10 to 20%", 14],
-    ["30 to 40%", 15],
-    ["50% or more", 9],
+    ["Sin descuento", 62],
+    ["10 a 20%", 14],
+    ["30 a 40%", 15],
+    ["50% o más", 9],
   ] as const;
   return (
     <div className="space-y-2.5">
@@ -985,7 +995,7 @@ function MiniDescuentos() {
               className="block h-full rounded-full"
               style={{
                 width: `${v}%`,
-                background: k === "No discount" ? "rgba(255,255,255,.28)" : "var(--warm)",
+                background: k === "Sin descuento" ? "rgba(255,255,255,.28)" : "var(--warm)",
               }}
             />
           </span>
@@ -996,7 +1006,7 @@ function MiniDescuentos() {
   );
 }
 
-/** Three steps with a line that fills as you scroll (the sequence matters). */
+/** Tres pasos con una línea que se llena al hacer scroll (la secuencia sí importa). */
 function Pasos({ destino, textoCta }: { destino: string; textoCta: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
@@ -1019,7 +1029,7 @@ function Pasos({ destino, textoCta }: { destino: string; textoCta: string }) {
   return (
     <section id="como" className="wrap mt-24 sm:mt-32 scroll-mt-24">
       <h2 data-reveal className="disp text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
-        Three steps, nothing to install
+        Tres pasos y no instalas nada
       </h2>
       <div ref={ref} className="relative mt-12">
         <div className="rail hidden md:block" aria-hidden>

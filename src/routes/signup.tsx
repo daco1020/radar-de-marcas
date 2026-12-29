@@ -4,13 +4,13 @@ import { AuthForm } from "@/components/AuthForm";
 export const Route = createFileRoute("/signup")({
   head: () => ({
     meta: [
-      { title: "Create account · REA Marketing" },
+      { title: "Crear cuenta · REA Marketing" },
       {
         name: "description",
-        content: "Create a REA Marketing account to order competitor marketing reports.",
+        content: "Crea una cuenta en REA Marketing para pedir informes de marcas competidoras.",
       },
-      { property: "og:title", content: "Create account · REA Marketing" },
-      { property: "og:description", content: "Marketing reports on competitor brands." },
+      { property: "og:title", content: "Crear cuenta · REA Marketing" },
+      { property: "og:description", content: "Informes de marketing de marcas competidoras." },
     ],
   }),
   component: () => <AuthForm mode="registro" />,

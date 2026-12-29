@@ -10,10 +10,11 @@ export const Route = createFileRoute("/privacy")({
   },
   head: () => ({
     meta: [
-      { title: "Privacy Policy · REA Marketing" },
+      { title: "Política de privacidad · REA Marketing" },
       {
         name: "description",
-        content: "What personal data REA Marketing collects, why, who receives it and your rights.",
+        content:
+          "Qué datos personales recoge REA Marketing, para qué, quién los recibe y cuáles son tus derechos.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE}/privacy` }],
@@ -28,21 +29,21 @@ function Privacidad() {
       <article className="wrap pt-12 pb-24 sm:pt-16">
         <div className="mx-auto max-w-[720px]">
           <h1 className="disp text-[36px] leading-[1.06] font-semibold sm:text-[50px]">
-            Privacy Policy
+            Política de privacidad
           </h1>
           <p className="mut mt-5 text-[14px]">
             {RESPONSABLE.vigente ? (
               <>
-                Last updated{" "}
+                Última actualización:{" "}
                 <time dateTime={RESPONSABLE.vigente}>{fechaLarga(RESPONSABLE.vigente)}</time>
               </>
             ) : (
-              "Last updated [DATE]"
+              "Última actualización: [FECHA]"
             )}
           </p>
           {!privacidadLista() && (
             <p className="card mt-6 p-4 text-[15px]" role="note">
-              Draft. The details in brackets are missing, so this page isn't public yet.
+              Borrador. Faltan los datos entre corchetes, así que esta página todavía no es pública.
             </p>
           )}
           <div className="prose mt-10" dangerouslySetInnerHTML={{ __html: html }} />

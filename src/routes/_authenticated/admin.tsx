@@ -8,12 +8,12 @@ import { CLAVE_NO_CONTAR } from "@/lib/visitas";
 import { useEsAdmin } from "@/lib/admin";
 import { cn } from "@/lib/utils";
 
-// Internal dashboard: how many people reach the site and how many use the platform.
-// Data comes from the resumen_analitica RPC, which refuses anyone not listed in public.admins.
+// Tablero interno: cuánta gente llega al sitio y cuánta usa la plataforma.
+// Los datos salen del RPC resumen_analitica, que rechaza a quien no esté en public.admins.
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
-    meta: [{ title: "Traffic & usage · REA Marketing" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Tráfico y uso · REA Marketing" }, { name: "robots", content: "noindex" }],
   }),
   component: Admin,
 });
@@ -46,6 +46,11 @@ type Resumen = {
   ultimos_registros: { creado: string; informes: number }[];
 };
 
+const DISPOSITIVO: Record<string, string> = {
+  mobile: "celular",
+  tablet: "tableta",
+  desktop: "computador",
+};
 const RANGOS = [7, 30, 90] as const;
 
 function Admin() {
@@ -68,9 +73,9 @@ function Admin() {
   if (!admin.data)
     return (
       <div className="mx-auto max-w-md py-24 text-center">
-        <h1 className="font-display text-2xl font-semibold">Not available</h1>
+        <h1 className="font-display text-2xl font-semibold">No disponible</h1>
         <p className="mt-2 text-muted-foreground">
-          This page is only for the site's administrators.
+          Esta página es solo para los administradores del sitio.
         </p>
       </div>
     );
@@ -81,20 +86,19 @@ function Admin() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="space-y-3">
           <h1 className="rise text-[34px] leading-[1.05] font-semibold sm:text-[44px]">
-            Traffic & usage
+            Tráfico y uso
           </h1>
           <p
             className="rise max-w-[620px] text-muted-foreground"
             style={{ "--d": ".06s" } as CSSProperties}
           >
-            Who reaches the site, where they come from, and how many go on to sign up, order a
-            report and pay.
+            Quién llega al sitio, de dónde viene y cuántos se registran, piden un informe y pagan.
           </p>
         </div>
         <div
           className="rise flex rounded-xl border p-1"
           role="group"
-          aria-label="Date range"
+          aria-label="Rango de fechas"
           style={{ "--d": ".1s" } as CSSProperties}
         >
           {RANGOS.map((d) => (
@@ -109,7 +113,7 @@ function Admin() {
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
-              Last {d} days
+              Últimos {d} días
             </button>
           ))}
         </div>
@@ -117,7 +121,7 @@ function Admin() {
 
       {q.isError && (
         <p className="rounded-xl border border-destructive/40 p-4 text-sm text-destructive">
-          Couldn't load the numbers: {(q.error as Error).message}
+          No se pudieron cargar los datos: {(q.error as Error).message}
         </p>
       )}
       {!r ? (
@@ -145,39 +149,39 @@ function Admin() {
 function Cargando() {
   return (
     <div className="grid place-items-center py-24 text-muted-foreground">
-      <Loader2 className="size-5 animate-spin" aria-label="Loading" />
+      <Loader2 className="size-5 animate-spin" aria-label="Cargando" />
     </div>
   );
 }
 
-const n = (x: number) => x.toLocaleString("en-US");
+const n = (x: number) => x.toLocaleString("es-CO");
 const pct = (a: number, b: number) => (b > 0 ? `${Math.round((a / b) * 100)}%` : "–");
 const dia = (iso: string) =>
-  new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString("en-US", {
+  new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString("es-CO", {
     month: "short",
     day: "numeric",
   });
 
 function AvisoSeguimiento({ desde }: { desde: string | null }) {
   const txt = desde
-    ? `Visit tracking started on ${new Date(desde).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}. Visits before that date aren't here; signups, reports and payments cover the full history.`
-    : "Visit tracking is on, but no visits have been recorded yet. Signups, reports and payments already cover the full history.";
+    ? `El registro de visitas empezó el ${new Date(desde).toLocaleDateString("es-CO", { month: "long", day: "numeric", year: "numeric" })}. Las visitas anteriores no están aquí; los registros, informes y pagos cubren todo el historial.`
+    : "El registro de visitas está activo, pero todavía no hay ninguna. Los registros, informes y pagos ya cubren todo el historial.";
   return <p className="rounded-xl border bg-card px-4 py-3 text-sm text-muted-foreground">{txt}</p>;
 }
 
 function Cifras({ r }: { r: Resumen }) {
   const t = r.totales;
   const items: [string, string, string][] = [
-    ["Visitors", n(t.visitantes), `${n(t.vistas)} page views · ${n(t.sesiones)} visits`],
-    ["Landing page visitors", n(t.visitantes_landing), `${n(t.visitantes_blog)} on the blog`],
-    ["Sign-ups", n(t.registros), `${n(t.usuarios_total)} accounts in total`],
-    ["Active users", n(t.usuarios_activos), "signed in and used the app"],
+    ["Visitantes", n(t.visitantes), `${n(t.vistas)} páginas vistas · ${n(t.sesiones)} visitas`],
+    ["Visitantes de la portada", n(t.visitantes_landing), `${n(t.visitantes_blog)} en el blog`],
+    ["Registros", n(t.registros), `${n(t.usuarios_total)} cuentas en total`],
+    ["Usuarios activos", n(t.usuarios_activos), "entraron y usaron la app"],
     [
-      "Reports ordered",
+      "Informes pedidos",
       n(t.informes),
-      `${n(t.informes_listos)} ready · ${n(t.informes_total)} all time`,
+      `${n(t.informes_listos)} listos · ${n(t.informes_total)} en total`,
     ],
-    ["Payments", n(t.pagos), `USD ${n(t.ingresos_usd)} collected`],
+    ["Pagos", n(t.pagos), `USD ${n(t.ingresos_usd)} recaudados`],
   ];
   return (
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
@@ -192,7 +196,7 @@ function Cifras({ r }: { r: Resumen }) {
   );
 }
 
-/** Daily visitors as bars; hover a day for its full breakdown. */
+/** Visitantes por día en barras; al pasar por un día se ve su detalle. */
 function Grafico({ serie }: { serie: Dia[] }) {
   const [sel, setSel] = useState<number | null>(null);
   const W = 960;
@@ -218,18 +222,18 @@ function Grafico({ serie }: { serie: Dia[] }) {
   return (
     <Tile className="p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-display text-lg font-semibold">Visitors per day</h2>
+        <h2 className="font-display text-lg font-semibold">Visitantes por día</h2>
         <p className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
           {d
-            ? `${dia(d.dia)}: ${n(d.visitantes)} visitors · ${n(d.vistas)} views · ${n(d.registros)} sign-ups · ${n(d.informes)} reports`
-            : "Hover a day for details"}
+            ? `${dia(d.dia)}: ${n(d.visitantes)} visitantes · ${n(d.vistas)} vistas · ${n(d.registros)} registros · ${n(d.informes)} informes`
+            : "Pasa el cursor por un día para ver el detalle"}
         </p>
       </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full"
         role="img"
-        aria-label="Unique visitors per day"
+        aria-label="Visitantes únicos por día"
         onMouseLeave={() => setSel(null)}
       >
         {[0, 0.5, 1].map((f) => (
@@ -295,8 +299,8 @@ function Grafico({ serie }: { serie: Dia[] }) {
         })}
       </svg>
       <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-        <span className="inline-block size-2 rounded-full bg-foreground" aria-hidden /> a dot marks
-        a day with sign-ups
+        <span className="inline-block size-2 rounded-full bg-foreground" aria-hidden /> un punto
+        marca un día con registros
       </p>
     </Tile>
   );
@@ -335,16 +339,16 @@ function Barra({
 function Embudo({ r }: { r: Resumen }) {
   const t = r.totales;
   const pasos: [string, number][] = [
-    ["Visited the site", t.visitantes],
-    ["Signed up", t.registros],
-    ["Ordered a report", t.usuarios_con_informe],
-    ["Paid", t.pagos],
+    ["Visitó el sitio", t.visitantes],
+    ["Se registró", t.registros],
+    ["Pidió un informe", t.usuarios_con_informe],
+    ["Pagó", t.pagos],
   ];
   return (
     <Tile className="p-5 sm:p-6">
-      <h2 className="font-display text-lg font-semibold">Funnel</h2>
+      <h2 className="font-display text-lg font-semibold">Embudo</h2>
       <p className="mt-1 mb-5 text-sm text-muted-foreground">
-        People at each step in the period; the percentage is from the step before.
+        Personas en cada paso del periodo; el porcentaje es sobre el paso anterior.
       </p>
       <ol className="space-y-4">
         {pasos.map(([k, v], i) => (
@@ -367,9 +371,9 @@ function Fuentes({ r }: { r: Resumen }) {
   const totalDisp = disp.reduce((s, [, v]) => s + v, 0);
   return (
     <Tile className="p-5 sm:p-6">
-      <h2 className="font-display text-lg font-semibold">Where visitors come from</h2>
+      <h2 className="font-display text-lg font-semibold">De dónde vienen</h2>
       <p className="mt-1 mb-5 text-sm text-muted-foreground">
-        The referring site or the utm_source tag of each visit.
+        El sitio de origen o la etiqueta utm_source de cada visita.
       </p>
       {r.fuentes.length === 0 ? (
         <Vacio />
@@ -382,7 +386,7 @@ function Fuentes({ r }: { r: Resumen }) {
       )}
       {totalDisp > 0 && (
         <p className="mt-6 text-sm text-muted-foreground">
-          {disp.map(([k, v]) => `${k} ${pct(v, totalDisp)}`).join(" · ")}
+          {disp.map(([k, v]) => `${DISPOSITIVO[k] ?? k} ${pct(v, totalDisp)}`).join(" · ")}
         </p>
       )}
     </Tile>
@@ -392,7 +396,9 @@ function Fuentes({ r }: { r: Resumen }) {
 function Paginas({ r }: { r: Resumen }) {
   return (
     <Tile className="overflow-hidden p-0">
-      <h2 className="px-5 pt-5 font-display text-lg font-semibold sm:px-6 sm:pt-6">Top pages</h2>
+      <h2 className="px-5 pt-5 font-display text-lg font-semibold sm:px-6 sm:pt-6">
+        Páginas más vistas
+      </h2>
       {r.paginas.length === 0 ? (
         <div className="p-5 sm:p-6">
           <Vacio />
@@ -401,9 +407,9 @@ function Paginas({ r }: { r: Resumen }) {
         <table className="mt-3 w-full text-sm">
           <thead className="text-left">
             <tr>
-              <th className="eyebrow px-5 py-2.5 font-medium sm:px-6">Page</th>
-              <th className="eyebrow px-5 py-2.5 text-right font-medium">Visitors</th>
-              <th className="eyebrow px-5 py-2.5 text-right font-medium sm:pr-6">Views</th>
+              <th className="eyebrow px-5 py-2.5 font-medium sm:px-6">Página</th>
+              <th className="eyebrow px-5 py-2.5 text-right font-medium">Visitantes</th>
+              <th className="eyebrow px-5 py-2.5 text-right font-medium sm:pr-6">Vistas</th>
             </tr>
           </thead>
           <tbody>
@@ -429,20 +435,20 @@ function Registros({ r }: { r: Resumen }) {
   return (
     <Tile className="overflow-hidden p-0">
       <h2 className="px-5 pt-5 font-display text-lg font-semibold sm:px-6 sm:pt-6">
-        Latest sign-ups
+        Últimos registros
       </h2>
       <table className="mt-3 w-full text-sm">
         <thead className="text-left">
           <tr>
-            <th className="eyebrow px-5 py-2.5 font-medium sm:px-6">Signed up</th>
-            <th className="eyebrow px-5 py-2.5 text-right font-medium sm:pr-6">Reports</th>
+            <th className="eyebrow px-5 py-2.5 font-medium sm:px-6">Fecha</th>
+            <th className="eyebrow px-5 py-2.5 text-right font-medium sm:pr-6">Informes</th>
           </tr>
         </thead>
         <tbody>
           {r.ultimos_registros.map((u) => (
             <tr key={u.creado} className="border-t">
               <td className="px-5 py-2.5 sm:px-6">
-                {new Date(u.creado).toLocaleString("en-US", {
+                {new Date(u.creado).toLocaleString("es-CO", {
                   month: "short",
                   day: "numeric",
                   year: "numeric",
@@ -460,10 +466,10 @@ function Registros({ r }: { r: Resumen }) {
 }
 
 function Vacio() {
-  return <p className="text-sm text-muted-foreground">No visits recorded in this period yet.</p>;
+  return <p className="text-sm text-muted-foreground">Todavía no hay visitas en este periodo.</p>;
 }
 
-/** Lets the admin keep their own browsing out of the numbers. */
+/** Permite al administrador dejar sus propias visitas fuera de las cifras. */
 function NoContar() {
   const [off, setOff] = useState(() => localStorage.getItem(CLAVE_NO_CONTAR) === "1");
   function cambiar() {
@@ -474,7 +480,7 @@ function NoContar() {
   return (
     <label className="flex items-center gap-3 text-sm text-muted-foreground">
       <input type="checkbox" checked={off} onChange={cambiar} className="size-4 accent-primary" />
-      Don't count my own visits from this browser
+      No contar mis visitas desde este navegador
     </label>
   );
 }

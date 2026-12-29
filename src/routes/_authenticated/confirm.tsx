@@ -22,13 +22,13 @@ export const Route = createFileRoute("/_authenticated/confirm")({
   }),
   head: () => ({
     meta: [
-      { title: "Confirm page · REA Marketing" },
+      { title: "Confirmar cuentas · REA Marketing" },
       {
         name: "description",
-        content: "Pick the brand's Meta page to generate its report.",
+        content: "Elige la página de Meta de la marca para generar su informe.",
       },
-      { property: "og:title", content: "Confirm page · REA Marketing" },
-      { property: "og:description", content: "Pick the brand's Meta page." },
+      { property: "og:title", content: "Confirmar cuentas · REA Marketing" },
+      { property: "og:description", content: "Elige la página de Meta de la marca." },
     ],
   }),
   component: Confirmar,
@@ -80,7 +80,7 @@ function Confirmar() {
       return;
     }
     if (error || !data) {
-      toast.error("We couldn't create the report. Try again in a moment.");
+      toast.error("No pudimos crear el informe. Intenta de nuevo en un momento.");
       return;
     }
     navigate({ to: "/report/$id", params: { id: data.id } });
@@ -100,15 +100,15 @@ function Confirmar() {
         setManual((m) => [c, ...m.filter((x) => x.page_id !== c.page_id)]);
         setElegida(c.page_id);
         setEnlace("");
-      } else setErrManual(r.error ?? "Couldn't find that page.");
+      } else setErrManual(r.error ?? "No encontré esa página.");
     } catch {
-      setErrManual("Couldn't look up that page. Please try again.");
+      setErrManual("No se pudo buscar esa página. Intenta de nuevo.");
     } finally {
       setBuscando(false);
     }
   }
 
-  const err = q.data?.error ?? (q.error ? "The search failed. Please try again." : null);
+  const err = q.data?.error ?? (q.error ? "La búsqueda falló. Intenta de nuevo." : null);
   const hayWeb = !!(redes?.facebook || redes?.instagram || redes?.tiktok);
 
   return (
@@ -116,22 +116,22 @@ function Confirmar() {
       <div className="rise space-y-4">
         <Pasos actual={2} />
         <h1 className="text-[32px] leading-[1.08] font-semibold sm:text-[44px]">
-          Which page belongs to {name}?
+          ¿Cuál es la página de {name}?
         </h1>
         <p className="max-w-[640px] text-[16px] leading-relaxed text-muted-foreground">
-          Pick its official Meta page: that's where its ads come from. The report covers{" "}
-          <b className="font-medium text-foreground">{nombrePeriodo(period)}</b> for {domain}.
+          Elige su página oficial de Meta: de ahí salen sus anuncios. El informe cubre{" "}
+          <b className="font-medium text-foreground">{nombrePeriodo(period)}</b> de {domain}.
         </p>
         {!periodoValido(period) && (
           <p className="mt-2 text-sm text-destructive">
-            Those months aren't valid. Go back and pick 1 to 3 months of the same year.
+            Esos meses no son válidos. Vuelve y elige de 1 a 3 meses del mismo año.
           </p>
         )}
       </div>
 
       {!q.isLoading && hayWeb && (
         <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
-          <b>{domain}</b> links to{" "}
+          <b>{domain}</b> enlaza a{" "}
           {[
             redes?.facebook &&
               `Facebook ${redes.facebook.replace(/^https:\/\/www\.facebook\.com\//, "")}`,
@@ -140,14 +140,14 @@ function Confirmar() {
           ]
             .filter(Boolean)
             .join(" · ")}
-          . Matching pages are listed first.
+          . Pusimos primero las páginas que coinciden.
         </div>
       )}
 
       {q.isLoading ? (
         <div className="space-y-3">
           <p className="text-sm text-muted-foreground">
-            Reading {domain || "the website"} and searching the Meta Ad Library for its page…
+            Leyendo {domain || "la web"} y buscando su página en la biblioteca de anuncios de Meta…
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {[0, 1, 2, 3].map((i) => (
@@ -161,8 +161,8 @@ function Confirmar() {
         </p>
       ) : !cands.length ? (
         <p className="rounded-2xl border bg-card p-6 text-muted-foreground">
-          We didn't find any Meta pages for “{name}”. Paste its Facebook page link below and we'll
-          look it up.
+          No encontramos páginas de Meta para «{name}». Pega abajo el enlace de su página de
+          Facebook y la buscamos.
         </p>
       ) : (
         <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
@@ -195,11 +195,11 @@ function Confirmar() {
                   <span className="font-medium">{c.name}</span>
                   {c.origen === "web" ? (
                     <span className="rounded-full bg-primary px-2 py-0.5 text-[0.7rem] font-medium text-primary-foreground">
-                      Found on {domain}
+                      Encontrada en {domain}
                     </span>
                   ) : c.coincide ? (
                     <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[0.7rem] font-medium text-primary">
-                      Same Instagram as the website
+                      Mismo Instagram que la web
                     </span>
                   ) : null}
                 </span>
@@ -207,12 +207,12 @@ function Confirmar() {
                   <span className="block text-xs text-muted-foreground">{c.category}</span>
                 )}
                 <span className="block text-sm text-muted-foreground">
-                  {c.ig_username ? `@${c.ig_username}` : "no linked account"}
+                  {c.ig_username ? `@${c.ig_username}` : "sin cuenta vinculada"}
                 </span>
                 <span className="block text-sm tabular-nums">
-                  {c.ig_followers ? `${miles(c.ig_followers)} followers · ` : ""}
+                  {c.ig_followers ? `${miles(c.ig_followers)} seguidores · ` : ""}
                   {miles(c.likes)}{" "}
-                  {c.origen === "web" && !c.ig_followers ? "Facebook followers" : "likes"}
+                  {c.origen === "web" && !c.ig_followers ? "seguidores en Facebook" : "me gusta"}
                 </span>
               </span>
             </button>
@@ -226,17 +226,17 @@ function Confirmar() {
           className="space-y-3 rounded-2xl border border-dashed border-foreground/15 p-5"
         >
           <label htmlFor="fb" className="text-sm font-medium">
-            Not listed? Paste its Facebook page link
+            ¿No aparece? Pega el enlace de su página de Facebook
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input
               id="fb"
-              placeholder="facebook.com/brand"
+              placeholder="facebook.com/marca"
               value={enlace}
               onChange={(e) => setEnlace(e.target.value)}
             />
             <Button type="submit" variant="outline" disabled={buscando || enlace.trim().length < 2}>
-              {buscando ? "Searching…" : "Look up this page"}
+              {buscando ? "Buscando…" : "Buscar esta página"}
             </Button>
           </div>
           {errManual && <p className="text-sm text-destructive">{errManual}</p>}
@@ -245,7 +245,7 @@ function Confirmar() {
 
       <div className="flex flex-wrap items-center gap-3 border-t pt-6">
         <Button size="lg" onClick={generar} disabled={!sel || saving || !periodoValido(period)}>
-          {saving ? "Creating the report…" : "Generate the report"}
+          {saving ? "Creando el informe…" : "Generar el informe"}
           {!saving && (
             <ArrowRight
               className="transition-transform group-hover/btn:translate-x-0.5"
@@ -254,7 +254,7 @@ function Confirmar() {
           )}
         </Button>
         <Button variant="ghost" size="lg" onClick={() => navigate({ to: "/panel" })}>
-          Back
+          Volver
         </Button>
         {acceso.data && (
           <span className="text-sm text-muted-foreground">{usoSiguiente(acceso.data)}</span>

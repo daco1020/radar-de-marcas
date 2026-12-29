@@ -18,8 +18,8 @@ export const Route = createFileRoute("/rss.xml")({
           .join("\n");
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>REA Marketing Blog</title><link>${SITE}/blog</link>
-<description>Competitor ad research, explained.</description><language>en</language>
+<title>Blog de REA Marketing</title><link>${SITE}/blog</link>
+<description>Los anuncios de tu competencia, explicados.</description><language>es</language>
 ${items}
 </channel></rss>
 `;

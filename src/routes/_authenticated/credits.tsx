@@ -18,7 +18,7 @@ import { confirmarPago, crearOrden, type Checkout } from "@/lib/pagos.functions"
 import { textoCuenta, useCuenta, usePaquetes } from "@/lib/cuenta";
 import { cn } from "@/lib/utils";
 
-// Paywall: after the free report, each report costs 1 credit. Credits come with the monthly plan, paid through Bold.
+// Muro de pago: cada informe cuesta 1 crédito. Los créditos vienen con el plan mensual y se pagan con Bold.
 type BusquedaCreditos = { motivo?: string; "bold-order-id"?: string; "bold-tx-status"?: string };
 
 export const Route = createFileRoute("/_authenticated/credits")({
@@ -30,10 +30,10 @@ export const Route = createFileRoute("/_authenticated/credits")({
   },
   head: () => ({
     meta: [
-      { title: "Credits · REA Marketing" },
+      { title: "Créditos · REA Marketing" },
       {
         name: "description",
-        content: "30 marketing reports on your competitors every month for USD 19.",
+        content: "30 informes de marketing de tu competencia cada mes por USD 19.",
       },
     ],
   }),
@@ -56,27 +56,31 @@ function cargarBold(): Promise<void> {
     s.async = true;
     const listo = () => (window.BoldCheckout ? ok() : setTimeout(listo, 100));
     s.addEventListener("load", listo);
-    s.addEventListener("error", () => mal(new Error("Couldn't load Bold")));
-    window.addEventListener("boldCheckoutLoadFailed", () => mal(new Error("Couldn't load Bold")), {
-      once: true,
-    });
+    s.addEventListener("error", () => mal(new Error("No se pudo cargar Bold")));
+    window.addEventListener(
+      "boldCheckoutLoadFailed",
+      () => mal(new Error("No se pudo cargar Bold")),
+      {
+        once: true,
+      },
+    );
     if (!prev) document.head.appendChild(s);
     else listo();
   });
 }
 
 const INCLUYE = [
-  { icono: Megaphone, t: "Meta ads, Instagram, discounts and searches" },
-  { icono: Wallet, t: "Estimated ad spend by channel" },
-  { icono: FileText, t: "Report online and as a PDF" },
-  { icono: Timer, t: "Credits never expire" },
-  { icono: RotateCcw, t: "If a report fails, you get the credit back" },
+  { icono: Megaphone, t: "Anuncios de Meta, Instagram, descuentos y búsquedas" },
+  { icono: Wallet, t: "Gasto estimado por canal" },
+  { icono: FileText, t: "Informe en la web y en PDF" },
+  { icono: Timer, t: "Los créditos no vencen" },
+  { icono: RotateCcw, t: "Si un informe falla, recuperas el crédito" },
 ];
 
 const fecha = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+  new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
 
-const usd = (n: number) => `USD ${Number.isInteger(n) ? n : n.toFixed(2)}`;
+const usd = (n: number) => `USD ${Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")}`;
 
 function Creditos() {
   const search = Route.useSearch();
@@ -88,8 +92,8 @@ function Creditos() {
   const [resultado, setResultado] = useState<null | { estado: string; informes?: number }>(null);
   const orden = search["bold-order-id"];
 
-  // Back from Bold: confirm the payment. Bold can take a couple of minutes to confirm the sale, so this
-  // retries for ~2 minutes (every 3 s at first, then every 6 s).
+  // De vuelta de Bold: confirma el pago. Bold puede tardar un par de minutos en confirmar la venta, así que
+  // reintenta durante ~2 minutos (cada 3 s al principio y luego cada 6 s).
   useEffect(() => {
     if (!orden) return;
     let vivo = true;
@@ -119,7 +123,7 @@ function Creditos() {
     try {
       const r = await crearOrden({ data: { paquete: id } });
       if (!r.checkout) {
-        toast.error(r.error ?? "Couldn't start the payment.");
+        toast.error(r.error ?? "No se pudo iniciar el pago.");
         return;
       }
       await cargarBold();
@@ -127,7 +131,7 @@ function Creditos() {
       const Bold = window.BoldCheckout!;
       new Bold({ ...c }).open();
     } catch {
-      toast.error("Couldn't open the payment. Check your connection and try again.");
+      toast.error("No se pudo abrir el pago. Revisa tu conexión e intenta de nuevo.");
     } finally {
       setComprando(false);
     }
@@ -140,17 +144,17 @@ function Creditos() {
     <div className="space-y-10">
       <div className="rise space-y-4">
         <h1 className="max-w-[720px] text-[34px] leading-[1.05] font-semibold sm:text-[48px]">
-          One plan, 30 reports a month
+          Un solo plan: 30 informes al mes
         </h1>
         <p className="max-w-[620px] text-[16.5px] leading-relaxed text-muted-foreground">
-          Your first report is free. From the second one on, each report uses 1 credit from your
-          monthly plan. Credits you don't use stay in your account.
+          Cada informe usa 1 crédito de tu plan mensual. Los créditos que no uses se quedan en tu
+          cuenta.
         </p>
       </div>
 
       {search.motivo === "limite" && !resultado && (
         <div className="rise rounded-xl border border-primary/25 bg-primary/[.07] px-4 py-3 text-sm">
-          You've used your free report. Subscribe to order the next one.
+          Necesitas créditos para pedir un informe. Suscríbete y recibes 30.
         </div>
       )}
 
@@ -166,33 +170,31 @@ function Creditos() {
           <span className="flex items-center gap-2">
             {resultado.estado === "verificando" && (
               <>
-                <Loader2 className="size-4 animate-spin" aria-hidden /> Confirming your payment with
-                Bold… this can take up to 2 minutes, don't close this page.
+                <Loader2 className="size-4 animate-spin" aria-hidden /> Confirmando tu pago con
+                Bold… puede tardar hasta 2 minutos, no cierres esta página.
               </>
             )}
             {resultado.estado === "aprobado" && (
               <>
-                <Check className="size-4 text-success" aria-hidden /> Payment approved: we added{" "}
-                {resultado.informes} {resultado.informes === 1 ? "credit" : "credits"} to your
-                account.
+                <Check className="size-4 text-success" aria-hidden /> Pago aprobado: sumamos{" "}
+                {resultado.informes} {resultado.informes === 1 ? "crédito" : "créditos"} a tu
+                cuenta.
               </>
             )}
             {resultado.estado === "rechazado" && (
-              <>The payment was declined. You weren't charged; you can try another method.</>
+              <>El pago fue rechazado. No se te cobró; puedes intentar con otro medio.</>
             )}
             {resultado.estado === "pendiente" && (
               <>
-                Bold is still processing the payment. Your credits are added as soon as it's
-                approved; you can go back to the dashboard or reload this page in a few minutes.
+                Bold todavía está procesando el pago. Tus créditos se suman apenas se apruebe;
+                puedes volver al panel o recargar esta página en unos minutos.
               </>
             )}
-            {resultado.estado === "desconocido" && (
-              <>We couldn't find that order in your account.</>
-            )}
+            {resultado.estado === "desconocido" && <>No encontramos esa orden en tu cuenta.</>}
           </span>
           {resultado.estado === "aprobado" && (
             <Button size="sm" onClick={() => navigate({ to: "/panel" })}>
-              Order a report →
+              Pedir un informe →
             </Button>
           )}
         </div>
@@ -201,8 +203,8 @@ function Creditos() {
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <span className="inline-flex h-8 items-center gap-2 rounded-full border px-3">
           <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-          <span className="text-muted-foreground">You have:</span>
-          <b className="font-medium">{cuenta.isLoading ? "…" : textoCuenta(c) || "0 credits"}</b>
+          <span className="text-muted-foreground">Tienes:</span>
+          <b className="font-medium">{cuenta.isLoading ? "…" : textoCuenta(c) || "0 créditos"}</b>
         </span>
       </div>
 
@@ -218,17 +220,17 @@ function Creditos() {
               <span className="font-display text-6xl font-semibold tabular-nums">
                 {plan.precio_usd}
               </span>
-              <span className="text-sm text-muted-foreground">/ month</span>
+              <span className="text-sm text-muted-foreground">/ mes</span>
             </p>
             <p className="mt-3 text-[15px]">
-              <b className="font-semibold">{plan.informes} credits every month you pay for.</b>{" "}
+              <b className="font-semibold">{plan.informes} créditos por cada mes que pagues.</b>{" "}
               <span className="text-muted-foreground">
-                1 credit is 1 full report: {usd(plan.precio_usd / plan.informes)} each.
+                1 crédito es 1 informe completo: {usd(plan.precio_usd / plan.informes)} cada uno.
               </span>
             </p>
             {activo && c?.mensualHasta && (
               <p className="mt-4 text-sm font-medium text-primary">
-                Active until {fecha(c.mensualHasta)}
+                Activo hasta el {fecha(c.mensualHasta)}
               </p>
             )}
             <Button
@@ -239,10 +241,10 @@ function Creditos() {
               onClick={() => comprar(plan.id)}
             >
               {comprando && <Loader2 className="size-4 animate-spin" aria-hidden />}
-              {activo ? "Renew for another month" : `Subscribe for USD ${plan.precio_usd}`}
+              {activo ? "Renovar otro mes" : `Suscribirme por USD ${plan.precio_usd}`}
             </Button>
             <p className="mt-3 text-[13px] text-muted-foreground">
-              No automatic charges: you renew each month with one click.
+              Sin cobros automáticos: tú renuevas cada mes con un clic.
             </p>
           </div>
           <ul className="space-y-3.5 border-t pt-6 text-sm md:border-t-0 md:border-l md:pt-1 md:pl-12">
@@ -258,21 +260,21 @@ function Creditos() {
         <div className="h-80 max-w-[860px] animate-pulse rounded-2xl border bg-card" />
       ) : (
         <p className="text-sm text-muted-foreground" role="alert">
-          We couldn't load the plan. Reload the page to try again.
+          No pudimos cargar el plan. Recarga la página para intentarlo de nuevo.
         </p>
       )}
 
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <ShieldCheck className="size-4 text-primary" aria-hidden />
-        Payments go through Bold, by card, PSE or Nequi. We never see or store your card details.
-        The price is in US dollars (USD).
+        El pago se hace con Bold, por tarjeta, PSE o Nequi. Nunca vemos ni guardamos los datos de tu
+        tarjeta. El precio está en dólares (USD).
       </p>
       <p className="text-sm">
         <Link
           to="/panel"
           className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
-          ← Back to my reports
+          ← Volver a mis informes
         </Link>
       </p>
     </div>

@@ -21,13 +21,13 @@ import { Pasos } from "@/components/Pasos";
 export const Route = createFileRoute("/_authenticated/panel")({
   head: () => ({
     meta: [
-      { title: "Dashboard · REA Marketing" },
+      { title: "Panel · REA Marketing" },
       {
         name: "description",
-        content: "Order marketing reports on competitor brands and review your history.",
+        content: "Pide informes de marketing de marcas competidoras y revisa tu historial.",
       },
-      { property: "og:title", content: "Dashboard · REA Marketing" },
-      { property: "og:description", content: "Order marketing reports on competitor brands." },
+      { property: "og:title", content: "Panel · REA Marketing" },
+      { property: "og:description", content: "Pide informes de marketing de marcas competidoras." },
     ],
   }),
   component: Panel,
@@ -51,11 +51,11 @@ function avance(r: Report): number {
 }
 
 const FILTROS = [
-  ["", "All"],
-  ["done", "Ready"],
-  ["running", "In progress"],
-  ["queued", "Queued"],
-  ["error", "Failed"],
+  ["", "Todos"],
+  ["done", "Listos"],
+  ["running", "En proceso"],
+  ["queued", "En cola"],
+  ["error", "Con error"],
 ] as const;
 
 function Panel() {
@@ -78,7 +78,7 @@ function Panel() {
     },
   });
 
-  // Live progress for reports in progress, without reloading.
+  // Avance en vivo de los informes en proceso, sin recargar.
   useEffect(() => {
     const ch = supabase
       .channel(`reports-${Math.random().toString(36).slice(2)}`)
@@ -136,15 +136,15 @@ function Panel() {
       <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
         <div className="space-y-4">
           <h1 className="rise max-w-[680px] text-[34px] leading-[1.05] font-semibold sm:text-[48px]">
-            Which brand's marketing do you want to see?
+            ¿De qué marca quieres ver el marketing?
           </h1>
           <p
             className="rise max-w-[600px] text-[16.5px] leading-relaxed text-muted-foreground"
             style={{ "--d": ".06s" } as CSSProperties}
           >
-            Enter the brand and its website, then pick the months. We find its official page, pull
-            together its ads, social posts, discounts and searches, and hand you a report with its
-            estimated ad spend.
+            Escribe la marca y su web y elige los meses. Encontramos su página oficial, juntamos sus
+            anuncios, redes, descuentos y búsquedas, y te entregamos un informe en español con el
+            gasto estimado en dólares.
           </p>
         </div>
         <div
@@ -156,9 +156,9 @@ function Panel() {
             <dl className="flex gap-2">
               {(
                 [
-                  ["Ordered", reports.length],
-                  ["Ready", cuenta["done"] ?? 0],
-                  ["In progress", enProceso],
+                  ["Pedidos", reports.length],
+                  ["Listos", cuenta["done"] ?? 0],
+                  ["En proceso", enProceso],
                 ] as const
               ).map(([k, v]) => (
                 <div key={k} className="min-w-[86px] rounded-2xl border bg-card px-4 py-3">
@@ -174,28 +174,28 @@ function Panel() {
       <Tile className="rise p-6 sm:p-8" style={{ "--d": ".16s" } as CSSProperties}>
         <form onSubmit={onSubmit} className="space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-[22px] font-semibold">Order a new report</h2>
+            <h2 className="text-[22px] font-semibold">Pide un informe nuevo</h2>
             <Pasos actual={1} />
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="m">Brand</Label>
+              <Label htmlFor="m">Marca</Label>
               <Input
                 id="m"
                 required
                 minLength={2}
-                placeholder="e.g. Koaj"
+                placeholder="Ej.: Koaj"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 autoComplete="off"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="w">Store website</Label>
+              <Label htmlFor="w">Web de la tienda</Label>
               <Input
                 id="w"
                 required
-                placeholder="e.g. koaj.co"
+                placeholder="Ej.: koaj.co"
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
                 onBlur={() => setDomain(limpiarDominio(domain))}
@@ -203,50 +203,50 @@ function Panel() {
                 aria-describedby="w-ayuda"
               />
               <p id="w-ayuda" className="text-[13px] text-muted-foreground">
-                We use the website to find its official Meta page.
+                Con la web encontramos su página oficial en Meta.
               </p>
             </div>
           </div>
           <div className="space-y-2">
-            <Label>Which months do you want to see?</Label>
+            <Label>¿Qué meses quieres ver?</Label>
             <MonthRangePicker value={period} onChange={setPeriod} />
           </div>
           {sinCredito && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/[.07] px-4 py-3.5">
               <p className="text-sm">
-                <b>You've used your free report.</b>{" "}
+                <b>Necesitas créditos para pedir un informe.</b>{" "}
                 <span className="text-muted-foreground">
-                  Keep going with the monthly plan: 30 reports for USD 19.
+                  Con el plan mensual recibes 30 créditos por USD 19.
                 </span>
               </p>
               <Button asChild size="sm" variant="accent">
-                <Link to="/credits">See the plan</Link>
+                <Link to="/credits">Ver el plan</Link>
               </Button>
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-6">
             <p className="text-sm text-muted-foreground" aria-live="polite">
               {sinCredito ? (
-                "You have no reports available."
+                "No tienes informes disponibles."
               ) : valido ? (
                 <>
-                  Ready to look up <b className="text-foreground">{name.trim()}</b>.{" "}
+                  Todo listo para buscar a <b className="text-foreground">{name.trim()}</b>.{" "}
                   {acceso.data && usoSiguiente(acceso.data)}
                 </>
               ) : (
-                "Enter the brand and its website to continue."
+                "Escribe la marca y su web para seguir."
               )}
             </p>
             {sinCredito ? (
               <Button asChild>
                 <Link to="/credits" search={{ motivo: "limite" }}>
-                  Get credits{" "}
+                  Conseguir créditos{" "}
                   <ArrowRight className="transition-transform group-hover/btn:translate-x-0.5" />
                 </Link>
               </Button>
             ) : (
               <Button type="submit" disabled={!valido} size="lg">
-                Find its page{" "}
+                Buscar su página{" "}
                 <ArrowRight className="transition-transform group-hover/btn:translate-x-0.5" />
               </Button>
             )}
@@ -257,26 +257,26 @@ function Panel() {
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
-            <h2 className="text-[22px] font-semibold">Your reports</h2>
+            <h2 className="text-[22px] font-semibold">Tus informes</h2>
             {!!enProceso && (
               <p className="text-sm text-muted-foreground">
-                Reports in progress update on their own; you can close this page.
+                Los que están en proceso se actualizan solos; puedes cerrar esta página.
               </p>
             )}
           </div>
           {!!reports?.length && (
             <Input
               type="search"
-              placeholder="Search by brand, website or month"
+              placeholder="Buscar por marca, web o mes"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               className="h-10 w-full sm:w-72"
-              aria-label="Search your reports"
+              aria-label="Buscar en el historial"
             />
           )}
         </div>
         {!!reports?.length && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by status">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
             {FILTROS.map(([v, t]) => {
               const n = v ? (cuenta[v] ?? 0) : reports.length;
               if (v && !n) return null;
@@ -301,22 +301,22 @@ function Panel() {
         )}
 
         {isLoading ? (
-          <div className="space-y-2" aria-busy="true" aria-label="Loading reports">
+          <div className="space-y-2" aria-busy="true" aria-label="Cargando informes">
             {[0, 1, 2].map((i) => (
               <div key={i} className="h-16 animate-pulse rounded-2xl border bg-card" />
             ))}
           </div>
         ) : !reports?.length ? (
           <div className="rounded-2xl border border-dashed border-foreground/15 px-6 py-14 text-center">
-            <p className="font-display text-lg font-semibold">You don't have any reports yet</p>
+            <p className="font-display text-lg font-semibold">Aún no tienes informes</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-              Your first one is free. Enter a brand above and in under half an hour it'll be here,
-              ready to view online or download as a PDF.
+              Escribe una marca arriba y en menos de media hora lo tienes aquí, listo para ver en la
+              web o descargar en PDF.
             </p>
           </div>
         ) : !lista.length ? (
           <div className="rounded-2xl border px-4 py-10 text-center text-muted-foreground">
-            No reports match “{q || "that filter"}”.{" "}
+            Ningún informe coincide con «{q || "ese filtro"}».{" "}
             <button
               type="button"
               className="text-foreground underline underline-offset-4"
@@ -325,17 +325,17 @@ function Panel() {
                 setEstado("");
               }}
             >
-              Show all
+              Ver todos
             </button>
           </div>
         ) : (
           <>
-            {/* Desktop: table */}
+            {/* Escritorio: tabla */}
             <div className="hidden overflow-hidden rounded-2xl border bg-card md:block">
               <table className="w-full text-sm">
                 <thead className="text-left">
                   <tr>
-                    {["Brand", "Months", "Status", "Date", ""].map((h) => (
+                    {["Marca", "Meses", "Estado", "Fecha", ""].map((h) => (
                       <th key={h} className="eyebrow px-5 py-3.5 font-medium">
                         {h}
                       </th>
@@ -365,7 +365,7 @@ function Panel() {
                 </tbody>
               </table>
             </div>
-            {/* Mobile: cards */}
+            {/* Celular: tarjetas */}
             <ul className="space-y-3 md:hidden">
               {lista.map((r) => (
                 <li key={r.id} className="space-y-3 rounded-2xl border bg-card p-4">
@@ -413,7 +413,7 @@ function Estado({ r }: { r: Report }) {
   return (
     <div
       className="min-w-[120px] space-y-1"
-      title={`${STATUS_LABEL["running"]}: ${n} of ${PASOS.length} steps`}
+      title={`${STATUS_LABEL["running"]}: ${n} de ${PASOS.length} pasos`}
     >
       <div className="flex items-center justify-between gap-2">
         <StatusBadge status="running" />
@@ -439,14 +439,14 @@ function Acciones({ r }: { r: Report }) {
           <FileDown aria-hidden /> PDF
         </Button>
         <Button size="sm" onClick={() => abrirArchivo(r.html_path)}>
-          Open report
+          Abrir informe
         </Button>
       </div>
     );
   return (
     <Button size="sm" variant="ghost" asChild>
       <Link to="/report/$id" params={{ id: r.id }}>
-        {r.status === "error" ? "See what happened" : "See progress"} <ArrowRight aria-hidden />
+        {r.status === "error" ? "Ver qué pasó" : "Ver avance"} <ArrowRight aria-hidden />
       </Link>
     </Button>
   );

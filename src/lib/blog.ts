@@ -128,7 +128,7 @@ export function post(slug: string): Post | undefined {
 
 export function fechaLarga(iso: string) {
   const [y = 2026, m = 1, d = 1] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("es-CO", {
     year: "numeric",
     month: "long",
     day: "numeric",

@@ -18,9 +18,9 @@ describe("privacy policy", () => {
     const html = privacidadHtml(R);
     expect(html).toContain("Acme SAS");
     expect(html).toContain("privacy@example.com");
-    expect(html).not.toMatch(/\{\{|\[[A-Z ]+\]|undefined/);
+    expect(html).not.toMatch(/\{\{|\[[A-ZÓ ]+\]|undefined/);
   });
   it("marks missing details instead of hiding them", () => {
-    expect(privacidadHtml({ ...R, nombre: "" })).toContain("[LEGAL NAME]");
+    expect(privacidadHtml({ ...R, nombre: "" })).toContain("[NOMBRE LEGAL]");
   });
 });

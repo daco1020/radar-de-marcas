@@ -1,32 +1,32 @@
-// Report periods: "YYYY-MM_YYYY-MM" (1 to 3 months of the same year, from 2026 on).
-// "oct-nov-2026" is the original format and still shows up in the history.
+// Periodos de los informes: "YYYY-MM_YYYY-MM" (de 1 a 3 meses del mismo año, desde 2026).
+// "oct-nov-2026" es el formato original y se sigue mostrando en el historial.
 export const MESES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
 ];
 export const MESES_CORTOS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic",
 ];
 /** First year with reports. */
 export const ANIO_MIN = 2026;
@@ -73,14 +73,14 @@ export function periodoValido(periodo: string, hoy: Date = new Date()): boolean 
 
 function lista(nombres: string[]): string {
   if (nombres.length === 1) return nombres[0]!;
-  return `${nombres.slice(0, -1).join(", ")} and ${nombres[nombres.length - 1]}`;
+  return `${nombres.slice(0, -1).join(", ")} y ${nombres[nombres.length - 1]}`;
 }
 
 function mayus(t: string): string {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
-/** "October and November 2026" */
+/** "Octubre y noviembre 2026" */
 export function nombrePeriodo(periodo: string | null | undefined): string {
   const r = leerPeriodo(periodo);
   if (!r) return periodo ?? "—";
@@ -89,7 +89,7 @@ export function nombrePeriodo(periodo: string | null | undefined): string {
   return `${mayus(lista(ns))} ${r.anio}`;
 }
 
-/** "Oct–Nov 2026" */
+/** "oct–nov 2026" */
 export function nombreCorto(periodo: string | null | undefined): string {
   const r = leerPeriodo(periodo);
   if (!r) return periodo ?? "—";

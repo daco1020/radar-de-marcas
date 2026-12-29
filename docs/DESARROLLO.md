@@ -45,8 +45,9 @@ Los informes se generan dentro de la app, sin ningún computador encendido:
   secreto `motor_secret` del Vault (el secreto no sale de la base; la app lo valida con `motor_secret_ok()`).
 - El PDF se genera en el navegador: el botón «PDF» abre el informe en modo impresión y el usuario elige
   «Guardar como PDF». Los informes viejos hechos con Python conservan su PDF.
-- Desde el 9 dic 2026 la app y el informe están en inglés. `src/motor/plantilla.ts` (CSS y JS del informe) se
-  editan a mano en la app; `gen_plantilla.py` ya no se usa (la volvería a poner en español). El diseño del informe (oscuro en la web,
+- Desde el 29 dic 2026 la app, el blog y el informe están otra vez en español (del 9 al 29 dic estuvieron en inglés);
+  el dinero sigue en dólares y las direcciones no cambiaron (`/signup`, `/credits`, `/report/…`). `src/motor/plantilla.ts` (CSS y JS del informe) se
+  editan a mano en la app; `gen_plantilla.py` ya no se usa (borraría los cambios posteriores). El diseño del informe (oscuro en la web,
   claro en el PDF, mismas fuentes y verde de la landing) está en `CSS` dentro de `plantilla.ts`.
 - El motor sirve para cualquier año desde 2026: las claves de cada temporada salen del periodo (`PER.Y`, el año del
   informe, y `PER.Y0`, el anterior). Los nombres con 26/25 (`ig_posts_26`, `spend_2026`…) son históricos y significan
@@ -54,8 +55,7 @@ Los informes se generan dentro de la app, sin ningún computador encendido:
 - Antes de tocar el motor, guarda una referencia con `bun scripts/instantanea.ts <carpeta> <clave> <salida>`, repite
   después y compara con `diff`.
 - `PARIDAD_HTML=<ruta> bun scripts/paridad.ts …` guarda el informe del motor TS para verlo en el navegador.
-- Para comparar con el motor de Python: `bun scripts/paridad.ts <carpeta del informe> <clave>`. Los números
-  (métricas, semanas, gasto) deben salir iguales; los textos ya no, porque el motor de Python sigue en español.
+- Para comparar con el motor de Python: `bun scripts/paridad.ts <carpeta del informe> <clave>`.
   Para correr un informe completo en local con el CLI de treg: `bun scripts/motor_local.ts …`.
 
 Ver qué está haciendo el motor (SQL en la base):
@@ -65,10 +65,10 @@ select status_code, left(content, 200), created from net._http_response order by
 select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_jobs j join reports r on r.id = j.report_id order by j.actualizado desc;
 ```
 
-## Informe gratis y créditos (Bold)
+## Créditos (Bold)
 
-- Cada cuenta tiene **1 informe gratis**. Desde el segundo, cada informe usa **1 crédito**; sin créditos, la base
-  de datos rechaza el informe (`SIN_CREDITOS`, trigger `cobrar_informe`) y la app lleva a `/creditos`.
+- Cada informe usa **1 crédito** desde el primero (el informe gratis se quitó el 29/12/2026); sin créditos, la base
+  de datos rechaza el informe (`SIN_CREDITOS`, trigger `cobrar_informe`) y la app lleva a `/credits`.
   Si un informe pagado termina en error, el crédito vuelve solo (`devolver_credito`).
 - Un solo plan activo desde el 29/12/2026: suscripción mensual, USD 19 por 30 créditos
   (`paquetes.tipo = 'mensual'`). Los paquetes sueltos quedaron inactivos. El precio también está escrito en la
@@ -77,13 +77,14 @@ select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_job
 - Aviso de renovación (`src/lib/renovacion.ts`, `AvisoRenovacion.tsx`): sale en la app desde 5 días antes hasta 7 días
   después de `mensual_hasta`, menos en `/credits`. No envía correos.
 - Tablas: `paquetes` (precios en USD, editables sin tocar código), `creditos` (saldo; `ilimitado` para el equipo),
-  `pagos` (órdenes de Bold). La columna `reports.uso` dice si el informe fue `gratis`, `credito` o `ilimitado`.
+  `pagos` (órdenes de Bold). La columna `reports.uso` dice si el informe fue `credito` o `ilimitado` (`gratis` solo en informes viejos).
 - Pago: `src/lib/pagos.functions.ts` crea la orden con la firma de integridad
   (SHA-256 de orden + monto + moneda + llave secreta) y la app abre el checkout de Bold. Al volver, `confirmarPago`
   consulta la venta en Bold; además el webhook `src/routes/api/public/bold-webhook.ts` verifica `x-bold-signature`
   (HMAC-SHA256 de Base64 del cuerpo). Ambos acreditan con `acreditar_pago()`, que suma una sola vez por orden.
 
 Para activarlo:
+
 1. En Lovable → Cloud → Secrets: `BOLD_IDENTITY_KEY` (llave de identidad) y `BOLD_SECRET_KEY` (llave secreta).
    Para probar, usa primero las llaves de prueba de Bold (tarjeta de prueba VISA 4111111111111111).
 2. En panel.bold.co → Integraciones → Webhooks: URL `https://radar-de-marcas-rea.lovable.app/api/public/bold-webhook`.

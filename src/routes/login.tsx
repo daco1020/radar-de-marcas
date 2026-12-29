@@ -4,13 +4,13 @@ import { AuthForm } from "@/components/AuthForm";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Log in · REA Marketing" },
+      { title: "Iniciar sesión · REA Marketing" },
       {
         name: "description",
-        content: "Log in to REA Marketing to order competitor marketing reports.",
+        content: "Iniciar sesión en REA Marketing para pedir informes de marcas competidoras.",
       },
-      { property: "og:title", content: "Log in · REA Marketing" },
-      { property: "og:description", content: "Marketing reports on competitor brands." },
+      { property: "og:title", content: "Iniciar sesión · REA Marketing" },
+      { property: "og:description", content: "Informes de marketing de marcas competidoras." },
     ],
   }),
   component: () => <AuthForm mode="login" />,

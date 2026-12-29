@@ -1,31 +1,31 @@
 // Fechas como texto 'YYYY-MM-DD' (UTC) y días desde 1970, igual que datetime.date en Python.
 export const MES3 = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic",
 ];
 export const MESES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
 ];
 
 const DIA = 86_400_000;
@@ -62,10 +62,10 @@ export function finDeMes(y: number, m: number): Fecha {
 }
 export function corta(f: Fecha): string {
   const [, m, d] = f.split("-").map(Number);
-  return `${MES3[m! - 1]} ${d}`;
+  return `${d} ${MES3[m! - 1]}`;
 }
 export function larga(f: Fecha): string {
-  return `${corta(f)}, ${f.slice(0, 4)}`;
+  return `${corta(f)} ${f.slice(0, 4)}`;
 }
 /** Python floor division para negativos. */
 export function divPiso(a: number, b: number): number {

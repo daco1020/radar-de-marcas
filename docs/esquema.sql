@@ -157,3 +157,23 @@ revoke execute on function public.acreditar_pago(text, text) from public, anon, 
 
 -- 9 dic 2026: plan mensual a 30 informes por USD 199.
 update public.paquetes set informes = 30, precio_usd = 199 where id = 'mensual';
+
+-- 29 dic 2026: un solo plan mensual, 30 informes por USD 19; los paquetes sueltos quedan inactivos.
+update public.paquetes set informes = 30, precio_usd = 19 where id = 'mensual';
+update public.paquetes set activo = false where id <> 'mensual';
+
+-- ---------- sin informe gratis (29 dic 2026) ----------
+-- Cada informe usa 1 crédito desde el primero. 'gratis' sigue permitido en reports.uso solo por los informes viejos.
+create or replace function public.cobrar_informe()
+ returns trigger language plpgsql security definer set search_path to ''
+as $function$
+declare c public.creditos%rowtype;
+begin
+  select * into c from public.creditos where user_id = new.user_id for update;
+  if found and c.ilimitado then new.uso := 'ilimitado'; return new; end if;
+  if found and c.saldo > 0 then
+    update public.creditos set saldo = saldo - 1, actualizado = now() where user_id = new.user_id;
+    new.uso := 'credito'; return new;
+  end if;
+  raise exception 'SIN_CREDITOS' using errcode = 'P0001', hint = 'No tienes créditos. Suscríbete para pedir un informe.';
+end; $function$;

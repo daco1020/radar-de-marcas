@@ -2,31 +2,35 @@ import { describe, expect, it } from "vitest";
 import { mensajeAuth } from "./auth-errors";
 
 describe("mensajeAuth", () => {
-  it("explains a weak password by code and by text", () => {
-    expect(mensajeAuth({ code: "weak_password", message: "x" })).toMatch(/public leaks/);
+  it("traduce la contraseña débil por código y por texto", () => {
+    expect(mensajeAuth({ code: "weak_password", message: "x" })).toMatch(/filtraciones públicas/);
     expect(
       mensajeAuth({
         message: "Password is known to be weak and easy to guess, please choose a different one.",
       }),
-    ).toMatch(/public leaks/);
+    ).toMatch(/filtraciones públicas/);
   });
 
-  it("keeps the minimum length", () => {
+  it("conserva el largo mínimo", () => {
     expect(mensajeAuth({ message: "Password should be at least 8 characters." })).toBe(
-      "Your password must be at least 8 characters long.",
+      "La contraseña debe tener al menos 8 caracteres.",
     );
   });
 
-  it("never returns the raw Supabase text", () => {
+  it("nunca devuelve el texto en inglés", () => {
     expect(mensajeAuth({ message: "Something unexpected" })).toBe(
-      "That didn't work. Please try again.",
+      "No se pudo completar. Intenta de nuevo.",
     );
-    expect(mensajeAuth(null, "Wrong email or password.")).toBe("Wrong email or password.");
+    expect(mensajeAuth(null, "Correo o contraseña incorrectos.")).toBe(
+      "Correo o contraseña incorrectos.",
+    );
   });
   it("says when the service can't be reached", () => {
-    expect(mensajeAuth({ status: 503, message: "Service Unavailable" })).toMatch(/can't reach/);
+    expect(mensajeAuth({ status: 503, message: "Service Unavailable" })).toMatch(
+      /No logramos conectar/,
+    );
     expect(mensajeAuth({ name: "AuthRetryableFetchError", message: "Failed to fetch" })).toMatch(
-      /can't reach/,
+      /No logramos conectar/,
     );
   });
 });

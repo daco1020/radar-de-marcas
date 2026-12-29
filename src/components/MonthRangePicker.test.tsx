@@ -27,73 +27,73 @@ describe("MonthRangePicker", () => {
 
   it("elige un rango con dos clics", () => {
     render(<Harness />);
-    fireEvent.click(mes("March"));
+    fireEvent.click(mes("marzo"));
     expect(valor()).toBe("2026-03_2026-03");
-    fireEvent.click(mes("May"));
+    fireEvent.click(mes("mayo"));
     expect(valor()).toBe("2026-03_2026-05");
   });
 
   it("recorta a 3 meses y acepta el orden inverso", () => {
     render(<Harness />);
-    fireEvent.click(mes("January"));
-    fireEvent.click(mes("June"));
+    fireEvent.click(mes("enero"));
+    fireEvent.click(mes("junio"));
     expect(valor()).toBe("2026-01_2026-03");
-    fireEvent.click(mes("August"));
-    fireEvent.click(mes("July"));
+    fireEvent.click(mes("agosto"));
+    fireEvent.click(mes("julio"));
     expect(valor()).toBe("2026-07_2026-08");
   });
 
   it("no deja elegir meses que no han empezado", () => {
     render(<Harness />);
-    expect((mes("December") as HTMLButtonElement).disabled).toBe(true);
-    expect((mes("November") as HTMLButtonElement).disabled).toBe(false);
+    expect((mes("diciembre") as HTMLButtonElement).disabled).toBe(true);
+    expect((mes("noviembre") as HTMLButtonElement).disabled).toBe(false);
   });
 
   it("los atajos eligen los últimos meses completos, sin el mes en curso", () => {
     render(<Harness inicial="2026-03_2026-03" />);
-    fireEvent.click(screen.getByRole("button", { name: "Last 3 months" }));
+    fireEvent.click(screen.getByRole("button", { name: "Últimos 3 meses" }));
     expect(valor()).toBe("2026-08_2026-10");
-    expect(screen.queryByText(/The current month is partial/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Last month" }));
+    expect(screen.queryByText(/El mes en curso sale parcial/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Último mes" }));
     expect(valor()).toBe("2026-10_2026-10");
   });
 
   it("avisa si se elige a mano el mes en curso", () => {
     render(<Harness inicial="2026-03_2026-03" />);
-    fireEvent.click(mes("October"));
-    fireEvent.click(mes("November"));
+    fireEvent.click(mes("octubre"));
+    fireEvent.click(mes("noviembre"));
     expect(valor()).toBe("2026-10_2026-11");
-    expect(screen.getByText(/The current month is partial/)).toBeTruthy();
+    expect(screen.getByText(/El mes en curso sale parcial/)).toBeTruthy();
   });
 
   it("en 2026 no muestra el selector de año", () => {
     render(<Harness />);
-    expect(screen.queryByRole("group", { name: "Year" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Año" })).toBeNull();
   });
 
   it("desde 2027 deja cambiar de año y elegir sus meses", () => {
     vi.setSystemTime(new Date(2027, 0, 15));
     render(<Harness inicial="2026-11_2026-12" />);
-    expect((mes("December") as HTMLButtonElement).disabled).toBe(false);
+    expect((mes("diciembre") as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "2027" }));
-    const ene = screen.getByRole("button", { name: "January 2027" });
+    const ene = screen.getByRole("button", { name: "enero 2027" });
     expect(ene.getAttribute("aria-pressed")).toBe("false");
     expect(
-      (screen.getByRole("button", { name: /^February 2027/ }) as HTMLButtonElement).disabled,
+      (screen.getByRole("button", { name: /^febrero 2027/ }) as HTMLButtonElement).disabled,
     ).toBe(true);
     fireEvent.click(ene);
     fireEvent.click(ene);
     expect(valor()).toBe("2027-01_2027-01");
-    expect(screen.getByText(/same months of 2026/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Last 2 months" }));
+    expect(screen.getByText(/mismos meses de/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Últimos 2 meses" }));
     expect(valor()).toBe("2026-11_2026-12");
-    expect((mes("November") as HTMLButtonElement).getAttribute("aria-pressed")).toBe("true");
+    expect((mes("noviembre") as HTMLButtonElement).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("a comienzos de año esconde los atajos que no caben en el año", () => {
     vi.setSystemTime(new Date(2027, 1, 10));
     render(<Harness inicial="2027-01_2027-01" />);
-    expect(screen.getByRole("button", { name: "Last month" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Last 3 months" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Último mes" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Últimos 3 meses" })).toBeNull();
   });
 });

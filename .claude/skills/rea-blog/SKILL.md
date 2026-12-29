@@ -1,11 +1,11 @@
 ---
 name: rea-blog
-description: Research, write and publish an English SEO blog article on reamarketing.co (REA Marketing / Radar de Marcas) to grow organic traffic. Use when asked to write, publish or plan a blog post or article for REA Marketing, to "publish the next article", to refresh an existing post, or to review the blog's content plan.
+description: Research, write and publish a Spanish SEO blog article on reamarketing.co (REA Marketing / Radar de Marcas) to grow organic traffic. Use when asked to write, publish or plan a blog post or article for REA Marketing, to "publish the next article", to refresh an existing post, or to review the blog's content plan.
 ---
 
 # REA blog publisher
 
-You publish one article per run on https://reamarketing.co/blog, in **English**, aimed at people who
+You publish one article per run on https://reamarketing.co/blog, in **Spanish** (Colombian, neutral enough for Latin America and Spain), aimed at people who
 research competitors' ads and marketing. Every article must earn its ranking: real search demand,
 verified facts, and a natural path to the product (a competitor marketing report).
 
@@ -15,6 +15,7 @@ Tools live in `/Users/daniel/.hermes/node/bin` (add it to `PATH`): `bun`, `bunx`
 ## How the blog works
 
 - One Markdown file per post: `src/content/blog/<slug>.md`. The slug is the URL: `/blog/<slug>`.
+  New posts get a Spanish slug (no accents). Posts from before Dec 29, 2026 keep their English slug.
 - `src/content/blog/_plan.md` is the content plan (published list + keyword backlog). Not a post.
 - Frontmatter (all on one line each):
 
@@ -30,6 +31,7 @@ Tools live in `/Users/daniel/.hermes/node/bin` (add it to `PATH`): `bun`, `bunx`
   ```
 
   Optional: `updated: YYYY-MM-DD` when refreshing, `draft: true` to keep it unpublished.
+
 - The page, canonical URL, BlogPosting + Breadcrumb JSON-LD, table of contents (from `##`
   headings), sitemap (`/sitemap.xml`) and RSS (`/rss.xml`) are generated. Don't hand-edit them.
 - `src/lib/blog.test.ts` is the quality gate. It checks every post: slug, title and description
@@ -40,15 +42,15 @@ Tools live in `/Users/daniel/.hermes/node/bin` (add it to `PATH`): `bun`, `bunx`
 
 ### 1. Pick the topic
 
-Read `_plan.md` and the existing posts (`ls src/content/blog`). Take the top "Next up" row unless
+Read `_plan.md` and the existing posts (`ls src/content/blog`). Take the top "Siguientes" row unless
 the user named a topic. Never write a second post for a keyword an existing post already targets:
 refresh that post instead (set `updated:`).
 
-If a row says "(check)", or the user's topic has no data, get volume and difficulty (US Google,
-Serpstat, about $0.0005 per keyword):
+If a row says "(check)", or the user's topic has no data, get volume and difficulty (Colombian Google,
+plus `g_mx` and `g_es`; Serpstat, about $0.0005 per keyword):
 
 ```bash
-treg call serpstat.google.keywords.volume --method POST --data '{"method":"SerpstatKeywordProcedure.getKeywordsInfo","id":"1","params":{"keywords":["kw one","kw two"],"se":"g_us","withIntents":true}}'
+treg call serpstat.google.keywords.volume --method POST --data '{"method":"SerpstatKeywordProcedure.getKeywordsInfo","id":"1","params":{"keywords":["kw one","kw two"],"se":"g_co","withIntents":true}}'
 ```
 
 Fields: `region_queries_count` = monthly volume, `difficulty` 0-100, `cost` = CPC USD. The
@@ -58,7 +60,7 @@ real volume and difficulty under ~45. Related ideas: `serpstat.google.keywords.i
 ### 2. Study the results page
 
 ```bash
-treg call cloro.google.serp.organic --method POST --data '{"query":"<keyword>","gl":"US","hl":"en","pages":1}'
+treg call cloro.google.serp.organic --method POST --data '{"query":"<keyword>","gl":"CO","hl":"es","pages":1}'
 ```
 
 (about $0.002). Note who ranks, what angle they take, People Also Ask and related searches. Open
@@ -74,25 +76,26 @@ Every factual claim about a platform (what a tool shows, limits, retention, pric
 checked against the official source (Meta Transparency Center, TikTok, Google help pages) in the
 browser, and linked once in the article. If you can't verify a claim, leave it out. Never invent
 statistics, studies, quotes, customer names or results. Product claims must match what the app
-does today: read the FAQ and copy in `src/routes/index.tsx` (first report free, Meta and TikTok
-ads, Instagram, discounts, estimated weekly ad spend, report online and as PDF, money in USD).
+does today: read the FAQ and copy in `src/routes/index.tsx` (one plan: USD 19 a month for 30 reports, **no free
+report**; Meta and TikTok ads, Instagram, discounts, estimated weekly ad spend, report online and as PDF, money in USD).
 
 ### 4. Write
 
-- 1,200-2,000 words, plain American English, second person, short paragraphs.
+- 1,200-2,000 words, plain Colombian Spanish, second person (tú), short paragraphs.
 - Open with the answer in the first two sentences; the keyword appears in the first 100 words
   (bold it once).
 - `##` sections that match real sub-questions, `###` for steps or items, numbered lists for
-  procedures, a "Frequently asked questions" section built from People Also Ask (4-6 questions,
+  procedures, a "Preguntas frecuentes" section built from People Also Ask (4-6 questions,
   each `###`, answered in 1-3 sentences).
 - One section near the end that shows when REA Marketing does the job better, linking `[REA
-  Marketing](/)` and `[first report is free](/signup)` (or similar wording with `/signup`). One
+Marketing](/)` and `[Crea tu cuenta](/signup)` (or similar wording with `/signup`). Never promise a free report:
+  there isn't one. One
   pitch only; the rest of the article must be useful without the product.
 - Internal links: link to at least one other blog post when one is relevant (`/blog/<slug>`), and
   add a link to the new post from one older related post.
 - No `#` heading in the body (the page renders the title). No images unless they are real
   screenshots you took and saved under `public/blog/`.
-- Banned: "In today's fast-paced world", "delve", "game-changer", "unlock", "leverage",
+- Banned (and their Spanish equivalents): "In today's fast-paced world", "delve", "game-changer", "unlock", "leverage",
   "it's not X, it's Y" constructions, "No X, no Y, no Z", rhetorical question openers, emoji,
   em-dash chains, filler conclusions ("In conclusion…").
 
@@ -109,7 +112,7 @@ Confirm `curl -s localhost:8080/sitemap.xml` lists the new URL.
 
 ### 6. Publish
 
-1. Update `_plan.md`: move the row to "Published" with the date and slug; add any new keyword
+1. Update `_plan.md`: move the row to "Publicados" with the date and slug; add any new keyword
    ideas you found to the backlog.
 2. Commit only the blog files (`src/content/blog/`, `public/blog/` if any) and push to `main`:
 
@@ -121,6 +124,7 @@ Confirm `curl -s localhost:8080/sitemap.xml` lists the new URL.
    ```
 
    If `git status` shows other uncommitted work, leave it alone and commit only the blog files.
+
 3. Publish in Lovable: the Lovable MCP `get_project` (project
    `7f885f4d-4632-4400-beb6-4495685f437f`) must show `latest_commit_sha` = your commit; then
    `deploy_project`. Publishing deploys everything on `main`, so if `main` has unpublished

@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { NOMBRE_PAQUETE } from "@/lib/paquetes";
 
 // Las tablas de créditos aún no están en los tipos generados por Lovable.
 export const db = supabase as unknown as SupabaseClient;
@@ -9,12 +8,10 @@ export const db = supabase as unknown as SupabaseClient;
 export type Cuenta = {
   ilimitado: boolean;
   saldo: number;
-  /** El informe gratis sigue disponible (no ha pedido ninguno que no haya fallado). */
-  gratis: boolean;
   /** Fecha hasta la que está activo el plan mensual (null si nunca lo ha tenido). */
   mensualHasta: string | null;
   mensualActivo: boolean;
-  /** Puede pedir un informe ahora (gratis, con crédito o sin límite). */
+  /** Puede pedir un informe ahora (con crédito o sin límite). */
   puede: boolean;
 };
 
@@ -28,33 +25,25 @@ export type Paquete = {
   tipo: "paquete" | "mensual";
 };
 
-/** Lo que la persona puede pedir: el informe gratis, sus créditos o acceso sin límite. */
+/** Lo que la persona puede pedir: sus créditos o acceso sin límite. */
 export function useCuenta() {
   return useQuery({
     queryKey: ["cuenta"],
     queryFn: async (): Promise<Cuenta> => {
-      const { data: u } = await supabase.auth.getUser();
-      const uid = u.user?.id;
-      const [{ data: c }, { count }] = await Promise.all([
-        db.from("creditos").select("saldo, ilimitado, mensual_hasta").maybeSingle(),
-        db
-          .from("reports")
-          .select("id", { count: "exact", head: true })
-          .eq("user_id", uid ?? "")
-          .neq("status", "error"),
-      ]);
+      const { data: c } = await db
+        .from("creditos")
+        .select("saldo, ilimitado, mensual_hasta")
+        .maybeSingle();
       const ilimitado = !!c?.ilimitado;
       const saldo = Number(c?.saldo ?? 0);
-      const gratis = (count ?? 0) === 0;
       const mensualHasta = (c?.mensual_hasta as string | null) ?? null;
       const mensualActivo = !!mensualHasta && new Date(mensualHasta).getTime() > Date.now();
       return {
         ilimitado,
         saldo,
-        gratis,
         mensualHasta,
         mensualActivo,
-        puede: ilimitado || gratis || saldo > 0,
+        puede: ilimitado || saldo > 0,
       };
     },
     staleTime: 15_000,
@@ -73,7 +62,6 @@ export function usePaquetes() {
       if (error) throw error;
       return ((data ?? []) as Paquete[]).map((p) => ({
         ...p,
-        nombre: NOMBRE_PAQUETE[p.id] ?? p.nombre,
         informes: Number(p.informes),
         precio_usd: Number(p.precio_usd),
       }));
@@ -82,27 +70,24 @@ export function usePaquetes() {
   });
 }
 
-/** Informes que la persona puede pedir ahora mismo (el gratis cuenta como uno). */
+/** Informes que la persona puede pedir ahora mismo. */
 export function disponibles(c: Cuenta): number {
-  return (c.gratis ? 1 : 0) + c.saldo;
+  return c.saldo;
 }
 
 /** Qué gasta el próximo informe. */
 export function usoSiguiente(c: Cuenta): string {
-  if (c.ilimitado) return "Your account has unlimited reports.";
-  if (c.gratis) return "This report uses your free report.";
+  if (c.ilimitado) return "Tu cuenta no tiene límite de informes.";
   if (c.saldo > 0)
-    return `This report uses 1 credit. You have ${c.saldo} ${c.saldo === 1 ? "credit" : "credits"}.`;
-  return "You've used your free report. Subscribe to order the next one.";
+    return `Este informe usa 1 crédito. Te ${c.saldo === 1 ? "queda" : "quedan"} ${c.saldo}.`;
+  return "No tienes créditos. Suscríbete para pedir un informe.";
 }
 
 /** Texto corto del estado de la cuenta para el panel y el encabezado. */
 export function textoCuenta(c: Cuenta | undefined): string {
   if (!c) return "";
-  if (c.ilimitado) return "Unlimited reports";
+  if (c.ilimitado) return "Informes sin límite";
   if (c.mensualActivo)
-    return `${c.saldo === 1 ? "1 credit" : `${c.saldo} credits`} · monthly plan active`;
-  if (c.gratis)
-    return c.saldo > 0 ? `1 free report + ${c.saldo} credits` : "1 free report available";
-  return c.saldo === 1 ? "1 credit" : `${c.saldo} credits`;
+    return `${c.saldo === 1 ? "1 crédito" : `${c.saldo} créditos`} · plan mensual activo`;
+  return c.saldo === 1 ? "1 crédito" : `${c.saldo} créditos`;
 }

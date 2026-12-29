@@ -14,8 +14,8 @@ import {
 } from "@/lib/periodo";
 
 /**
- * Month picker: one click sets the first month and another the last (up to 3 months of the same year).
- * From 2027 on, a row of buttons switches the year. Months that haven't started yet are disabled.
+ * Selector de meses: un clic marca el primer mes y otro el último (hasta 3 meses del mismo año).
+ * Desde 2027 una fila de botones cambia el año. Los meses que todavía no empiezan quedan deshabilitados.
  */
 export function MonthRangePicker({
   value,
@@ -69,9 +69,9 @@ export function MonthRangePicker({
   }
 
   const atajos = [
-    { t: "Last month", n: 1, p: ultimosMeses(1) },
-    { t: "Last 2 months", n: 2, p: ultimosMeses(2) },
-    { t: "Last 3 months", n: 3, p: ultimosMeses(3) },
+    { t: "Último mes", n: 1, p: ultimosMeses(1) },
+    { t: "Últimos 2 meses", n: 2, p: ultimosMeses(2) },
+    { t: "Últimos 3 meses", n: 3, p: ultimosMeses(3) },
   ].filter((x) => {
     // A comienzos de año, un atajo que no cabe entero en el mismo año no se muestra.
     const r = leerPeriodo(x.p);
@@ -80,7 +80,7 @@ export function MonthRangePicker({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Period shortcuts">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Atajos de periodo">
         {atajos.map((x) => (
           <button
             key={x.t}
@@ -102,7 +102,7 @@ export function MonthRangePicker({
         ))}
       </div>
       {lista.length > 1 && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Year">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Año">
           {lista.map((y) => (
             <button
               key={y}
@@ -128,7 +128,7 @@ export function MonthRangePicker({
       <div
         className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12"
         role="group"
-        aria-label={`Months of ${anio}`}
+        aria-label={`Meses de ${anio}`}
         onMouseLeave={() => setHover(null)}
       >
         {MESES_CORTOS.map((corto, i) => {
@@ -144,7 +144,7 @@ export function MonthRangePicker({
               onClick={() => pulsar(m)}
               onMouseEnter={() => setHover(m)}
               aria-pressed={dentro}
-              aria-label={`${MESES[i]} ${anio}${futuro ? " (hasn't started yet)" : ""}`}
+              aria-label={`${MESES[i]} ${anio}${futuro ? " (todavía no empieza)" : ""}`}
               className={cn(
                 "h-11 rounded-[10px] border text-sm capitalize transition-[background-color,border-color,color,transform] duration-200 active:scale-[.97]",
                 futuro &&
@@ -165,26 +165,26 @@ export function MonthRangePicker({
       <div className="rounded-xl border bg-foreground/[.02] px-4 py-3 text-sm" aria-live="polite">
         {ancla != null ? (
           <span className="text-muted-foreground">
-            Now pick the last month (up to {MAX_MESES}), or keep just{" "}
-            <b className="text-foreground">{MESES[ancla - 1]}</b>.
+            Ahora elige el último mes (máximo {MAX_MESES}), o deja solo{" "}
+            <b className="text-foreground capitalize">{MESES[ancla - 1]}</b>.
           </span>
         ) : sel ? (
           <span>
             <b>{nombrePeriodo(value)}</b>
             <span className="text-muted-foreground">
               {" "}
-              · compared with the same months of {sel.anio - 1}.
+              · comparado con los mismos meses de {sel.anio - 1}.
             </span>
             {incluyeMesActual(value) && (
               <span className="text-progress">
                 {" "}
-                The current month is partial: weeks that haven't ended yet are flagged.
+                El mes en curso sale parcial: las semanas que no han terminado quedan marcadas.
               </span>
             )}
           </span>
         ) : (
           <span className="text-muted-foreground">
-            Pick 1 to {MAX_MESES} months of the same year.
+            Elige de 1 a {MAX_MESES} meses del mismo año.
           </span>
         )}
       </div>

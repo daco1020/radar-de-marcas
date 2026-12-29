@@ -16,25 +16,25 @@ const CY = 150;
 
 // Sources around the report, and the engine step that reads each one.
 const NODOS: Nodo[] = [
-  { k: "meta", label: "Meta ads", x: 110, y: 64, paso: "ads" },
+  { k: "meta", label: "Anuncios de Meta", x: 110, y: 64, paso: "ads" },
   { k: "tiktok", label: "TikTok", x: 96, y: 168, paso: "ads" },
   { k: "ig", label: "Instagram", x: 160, y: 258, paso: "ads" },
-  { k: "catalog", label: "Store catalog", x: 560, y: 258, paso: "catalog" },
-  { k: "google", label: "Google searches", x: 624, y: 168, paso: "search" },
-  { k: "web", label: "Website", x: 610, y: 64, paso: "site" },
+  { k: "catalog", label: "Catálogo", x: 560, y: 258, paso: "catalog" },
+  { k: "google", label: "Búsquedas", x: 624, y: 168, paso: "search" },
+  { k: "web", label: "Sitio web", x: 610, y: 64, paso: "site" },
 ];
 // Steps that happen in the report itself, once the sources are read.
 const CENTRO = ["compute", "images", "narrative", "report", "pdf"];
 const FRASE: Record<string, string> = {
-  ads: "Reading its ads, TikTok and Instagram",
-  catalog: "Reading the store catalog",
-  search: "Checking Google searches",
-  site: "Reading the homepage",
-  compute: "Crunching the week-by-week numbers",
-  images: "Collecting images",
-  narrative: "Writing findings and the verdict",
-  report: "Putting the report together",
-  pdf: "Preparing the PDF",
+  ads: "Leyendo sus anuncios, TikTok e Instagram",
+  catalog: "Leyendo el catálogo de la tienda",
+  search: "Consultando las búsquedas en Google",
+  site: "Leyendo la página de inicio",
+  compute: "Calculando semana a semana",
+  images: "Reuniendo imágenes",
+  narrative: "Escribiendo hallazgos y veredicto",
+  report: "Armando el informe",
+  pdf: "Preparando el PDF",
 };
 
 function curva(n: Nodo) {
@@ -68,10 +68,10 @@ export function RedTrabajando({
   const actual = [...NODOS.map((n) => n.paso), ...CENTRO].find((p) => st(p) === "running");
   const centroActivo = CENTRO.some((p) => st(p) === "running");
   const frase = enCola
-    ? "Waiting for the engine to pick it up"
+    ? "Esperando a que el motor lo tome"
     : actual
       ? FRASE[actual]
-      : "Connecting to the sources";
+      : "Conectando con las fuentes";
 
   return (
     <figure className="red-trabajando relative" aria-label={`${frase}…`}>

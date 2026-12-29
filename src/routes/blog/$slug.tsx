@@ -46,12 +46,12 @@ export const Route = createFileRoute("/blog/$slug")({
                 mainEntityOfPage: url,
                 author: { "@type": "Organization", name: p.author, url: SITE },
                 publisher: { "@type": "Organization", name: "REA Marketing", url: SITE },
-                inLanguage: "en",
+                inLanguage: "es",
               },
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+                  { "@type": "ListItem", position: 1, name: "Inicio", item: SITE },
                   { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
                   { "@type": "ListItem", position: 3, name: p.title, item: url },
                 ],
@@ -72,7 +72,7 @@ function Articulo() {
       <article className="wrap pt-12 pb-24 sm:pt-16">
         <div className="mx-auto max-w-[720px]">
           <Link to="/blog" className="navlink inline-flex items-center gap-1.5 text-[14px]">
-            <ArrowLeft className="size-4" aria-hidden /> All articles
+            <ArrowLeft className="size-4" aria-hidden /> Todos los artículos
           </Link>
           <h1 className="disp mt-6 text-[36px] leading-[1.06] font-semibold sm:text-[50px]">
             {p.title}
@@ -86,21 +86,23 @@ function Articulo() {
               <>
                 <span aria-hidden>·</span>
                 <span>
-                  Updated <time dateTime={p.updated}>{fechaLarga(p.updated)}</time>
+                  Actualizado el <time dateTime={p.updated}>{fechaLarga(p.updated)}</time>
                 </span>
               </>
             )}
             <span aria-hidden>·</span>
-            <span>{p.minutes} min read</span>
+            <span>{p.minutes} min de lectura</span>
           </div>
 
           {p.headings.length >= 3 && (
             <nav
               className="toc card mt-10 p-6"
-              aria-label="In this article"
+              aria-label="En este artículo"
               style={{ background: "transparent" }}
             >
-              <p className="text-[13px] font-medium tracking-wide uppercase mut">In this article</p>
+              <p className="text-[13px] font-medium tracking-wide uppercase mut">
+                En este artículo
+              </p>
               <ol className="mt-3 space-y-2 text-[15px]">
                 {p.headings.map((h) => (
                   <li key={h.id}>
@@ -117,7 +119,7 @@ function Articulo() {
 
           {otros.length > 0 && (
             <section className="mt-16">
-              <h2 className="disp text-[22px] font-semibold">Keep reading</h2>
+              <h2 className="disp text-[22px] font-semibold">Sigue leyendo</h2>
               <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {otros.map((o) => (
                   <li key={o.slug}>

@@ -21,12 +21,12 @@ describe("periodo", () => {
     expect(leerPeriodo("basura")).toBeNull();
   });
 
-  it("names the months in English", () => {
-    expect(nombrePeriodo("2026-10_2026-11")).toBe("October and November 2026");
-    expect(nombrePeriodo("2026-03_2026-05")).toBe("March, April and May 2026");
-    expect(nombrePeriodo("2026-07_2026-07")).toBe("July 2026");
-    expect(nombrePeriodo("oct-nov-2026")).toBe("October and November 2026");
-    expect(nombreCorto("2026-03_2026-05")).toBe("Mar–May 2026");
+  it("nombra los meses en español", () => {
+    expect(nombrePeriodo("2026-10_2026-11")).toBe("Octubre y noviembre 2026");
+    expect(nombrePeriodo("2026-03_2026-05")).toBe("Marzo, abril y mayo 2026");
+    expect(nombrePeriodo("2026-07_2026-07")).toBe("Julio 2026");
+    expect(nombrePeriodo("oct-nov-2026")).toBe("Octubre y noviembre 2026");
+    expect(nombreCorto("2026-03_2026-05")).toBe("mar–may 2026");
   });
 
   it("valida rango, máximo de meses y meses futuros", () => {
@@ -57,8 +57,8 @@ describe("periodo", () => {
     expect(periodoValido("2026-10_2026-12", ENE)).toBe(true);
     expect(periodoValido("2026-12_2027-01", ENE)).toBe(false);
     expect(periodoValido("2025-12_2025-12", ENE)).toBe(false);
-    expect(nombrePeriodo("2027-01_2027-02")).toBe("January and February 2027");
-    expect(nombreCorto("2027-01_2027-01")).toBe("Jan 2027");
+    expect(nombrePeriodo("2027-01_2027-02")).toBe("Enero y febrero 2027");
+    expect(nombreCorto("2027-01_2027-01")).toBe("ene 2027");
     expect(ultimosMeses(3, ENE)).toBe("2026-10_2026-12");
     expect(incluyeMesActual("2027-01_2027-01", ENE)).toBe(true);
     expect(incluyeMesActual("2026-01_2026-01", ENE)).toBe(false);

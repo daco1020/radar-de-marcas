@@ -16,10 +16,10 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/report/$id")({
   head: () => ({
     meta: [
-      { title: "Report progress · REA Marketing" },
-      { name: "description", content: "Follow your marketing report as it's built, live." },
-      { property: "og:title", content: "Report progress · REA Marketing" },
-      { property: "og:description", content: "Follow your report as it's built." },
+      { title: "Avance del informe · REA Marketing" },
+      { name: "description", content: "Sigue en vivo el avance de tu informe de marketing." },
+      { property: "og:title", content: "Avance del informe · REA Marketing" },
+      { property: "og:description", content: "Sigue en vivo el avance de tu informe." },
     ],
   }),
   component: Informe,
@@ -27,9 +27,9 @@ export const Route = createFileRoute("/_authenticated/report/$id")({
 
 const DOT: Record<string, true> = { pending: true, running: true, done: true, error: true };
 const TXT: Record<string, string> = {
-  pending: "pending",
-  running: "running…",
-  done: "done",
+  pending: "pendiente",
+  running: "en curso…",
+  done: "listo",
   error: "error",
 };
 
@@ -72,12 +72,12 @@ function Informe() {
   if (!r)
     return (
       <div className="rounded-2xl border bg-card p-8">
-        <p className="font-display text-lg font-semibold">We couldn't find this report</p>
+        <p className="font-display text-lg font-semibold">No encontramos este informe</p>
         <p className="mt-2 text-sm text-muted-foreground">
-          The link may be incomplete, or the report may belong to another account.
+          Puede que el enlace esté incompleto o que el informe sea de otra cuenta.
         </p>
         <Button asChild variant="outline" className="mt-5">
-          <Link to="/panel">Go to my reports</Link>
+          <Link to="/panel">Ir a mis informes</Link>
         </Button>
       </div>
     );
@@ -105,10 +105,10 @@ function Informe() {
           <div className="space-y-2">
             <h1 className="text-[32px] leading-[1.08] font-semibold text-balance sm:text-[44px]">
               {listo
-                ? `${r.brand_name}'s report is ready`
+                ? `El informe de ${r.brand_name} está listo`
                 : fallo
-                  ? `${r.brand_name}'s report couldn't be finished`
-                  : `We're building ${r.brand_name}'s report`}
+                  ? `El informe de ${r.brand_name} no se pudo terminar`
+                  : `Estamos armando el informe de ${r.brand_name}`}
             </h1>
             <p className="text-muted-foreground">
               {nombrePeriodo(r.period)} · {r.domain}
@@ -127,23 +127,23 @@ function Informe() {
           <div className="relative flex flex-wrap items-center justify-between gap-6">
             <div className="max-w-xl space-y-2">
               <p className="font-display text-xl font-semibold">
-                See what {r.brand_name} did and what to copy
+                Ya puedes ver qué hizo {r.brand_name} y qué copiar
               </p>
               <p className="text-sm text-muted-foreground">
-                Open it online to filter and explore the charts, or download the PDF to share with
-                your team{min != null ? `. Built in ${min} min` : ""}.
+                Ábrelo en la web para filtrar y explorar las gráficas, o descárgalo en PDF para
+                compartirlo con tu equipo{min != null ? `. Se armó en ${min} min` : ""}.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button size="lg" onClick={() => abrirArchivo(r.html_path)}>
-                Open report{" "}
+                Abrir informe{" "}
                 <ArrowRight
                   className="transition-transform group-hover/btn:translate-x-0.5"
                   aria-hidden
                 />
               </Button>
               <Button size="lg" variant="outline" onClick={() => abrirPdf(r.pdf_path, r.html_path)}>
-                <FileDown aria-hidden /> Download PDF
+                <FileDown aria-hidden /> Descargar PDF
               </Button>
             </div>
           </div>
@@ -156,7 +156,7 @@ function Informe() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-display text-5xl font-semibold tabular-nums">{pct}%</span>
             <span className="text-sm text-muted-foreground tabular-nums">
-              {hechos} of {PASOS.length} steps{min != null ? ` · ${min} min` : ""}
+              {hechos} de {PASOS.length} pasos{min != null ? ` · ${min} min` : ""}
             </span>
           </div>
           <div
@@ -165,7 +165,7 @@ function Informe() {
             aria-valuenow={pct}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Report progress"
+            aria-label="Avance del informe"
           >
             <div
               className={cn(
@@ -177,10 +177,10 @@ function Informe() {
           </div>
           <p className="text-sm text-muted-foreground">
             {r.status === "queued"
-              ? "Queued: it starts as soon as the engine is free."
+              ? "En cola: empieza en cuanto el motor esté libre."
               : fallo
-                ? "It stopped at the step marked below."
-                : "It usually takes under half an hour. You can close this page: the report stays in your list and keeps building."}
+                ? "Se detuvo en el paso marcado abajo."
+                : "Suele tomar menos de media hora. Puedes cerrar esta página: el informe queda en tu lista y se sigue armando."}
           </p>
         </Tile>
       )}
@@ -188,20 +188,21 @@ function Informe() {
       {fallo && (
         <div className="space-y-4 rounded-2xl border border-destructive/30 bg-destructive/[.07] p-6">
           <p className="text-destructive">
-            {r.error ?? "Something went wrong while we were building the report."}
+            {r.error ?? "Ocurrió un error mientras armábamos el informe."}
           </p>
           <p className="text-sm text-muted-foreground">
-            Nothing was charged: the credit or your free report is back in your account. You can
-            order it again.
+            No se descontó nada: el crédito ya volvió a tu cuenta. Puedes pedirlo de nuevo.
           </p>
           <Button variant="outline" asChild>
-            <Link to="/panel">Go to my reports</Link>
+            <Link to="/panel">Ir a mis informes</Link>
           </Button>
         </div>
       )}
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{listo ? "What we gathered" : "What we're doing"}</h2>
+        <h2 className="text-lg font-semibold">
+          {listo ? "Lo que juntamos" : "Qué estamos haciendo"}
+        </h2>
         <ol className="overflow-hidden rounded-2xl border bg-card">
           {PASOS.map(([k, label], i) => {
             const st = DOT[steps[k] ?? ""] ? steps[k]! : "pending";

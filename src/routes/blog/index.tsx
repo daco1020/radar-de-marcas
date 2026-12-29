@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BlogShell } from "@/components/BlogShell";
 import { fechaLarga, posts, SITE } from "@/lib/blog";
 
-const TITULO = "Competitor ad research, explained · REA Marketing Blog";
+const TITULO = "Cómo analizar los anuncios de tu competencia · Blog REA Marketing";
 const DESC =
-  "Practical guides to finding and reading your competitors' ads: Meta and TikTok ad libraries, ad spend estimates, seasonal campaigns and plays you can copy.";
+  "Guías prácticas para encontrar y leer los anuncios de tu competencia: bibliotecas de Meta y TikTok, gasto estimado, campañas de temporada y jugadas para copiar.";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => ({ lista: posts().map(({ html: _h, body: _b, ...p }) => p) }),
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/blog/")({
         rel: "alternate",
         type: "application/rss+xml",
         href: `${SITE}/rss.xml`,
-        title: "REA Marketing Blog",
+        title: "Blog de REA Marketing",
       },
     ],
     scripts: [
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/blog/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "REA Marketing Blog",
+          name: "Blog de REA Marketing",
           url: `${SITE}/blog`,
           description: DESC,
           publisher: { "@type": "Organization", name: "REA Marketing", url: SITE },
@@ -61,16 +61,16 @@ function Indice() {
             Blog
           </p>
           <h1 className="disp mt-3 text-[38px] leading-[1.05] font-semibold sm:text-[56px]">
-            Competitor ad research, explained
+            Los anuncios de tu competencia, explicados
           </h1>
           <p className="mut mt-5 text-[18px] leading-relaxed">
-            How to find the ads your competitors run, read what they say about budget and timing,
-            and turn them into plays for your own brand.
+            Cómo encontrar los anuncios de tus competidores, leer lo que dicen de su presupuesto y
+            sus fechas, y convertirlos en jugadas para tu marca.
           </p>
         </div>
 
         {lista.length === 0 ? (
-          <p className="mut mt-16">The first articles are on their way.</p>
+          <p className="mut mt-16">Los primeros artículos están en camino.</p>
         ) : (
           <ul className="mt-14 grid gap-4 sm:grid-cols-2">
             {lista.map((p, i) => (
@@ -79,7 +79,7 @@ function Indice() {
                   <div className="mut flex flex-wrap items-center gap-3 text-[13px]">
                     <time dateTime={p.date}>{fechaLarga(p.date)}</time>
                     <span aria-hidden>·</span>
-                    <span>{p.minutes} min read</span>
+                    <span>{p.minutes} min de lectura</span>
                   </div>
                   <h2
                     className={

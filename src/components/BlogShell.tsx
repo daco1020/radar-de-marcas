@@ -52,12 +52,16 @@ export function BlogShell({ children, actual }: { children: ReactNode; actual?: 
       <div className="sky" aria-hidden />
       <header className="nav">
         <div className="wrap flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="disp text-[17px] font-semibold" aria-label="REA Marketing, home">
+          <Link
+            to="/"
+            className="disp text-[17px] font-semibold"
+            aria-label="REA Marketing, inicio"
+          >
             REA <span style={{ color: "var(--acc)" }}>Marketing</span>
           </Link>
-          <nav className="flex items-center gap-6 text-[14px]" aria-label="Main">
+          <nav className="flex items-center gap-6 text-[14px]" aria-label="Principal">
             <Link to="/" className="navlink hidden sm:inline">
-              Product
+              Producto
             </Link>
             <Link
               to="/blog"
@@ -67,10 +71,10 @@ export function BlogShell({ children, actual }: { children: ReactNode; actual?: 
               Blog
             </Link>
             <Link to="/login" className="navlink hidden sm:inline">
-              Log in
+              Iniciar sesión
             </Link>
             <Link to="/signup" className="btn btn-pri btn-sm">
-              Create account
+              Crear cuenta
             </Link>
           </nav>
         </div>
@@ -88,11 +92,11 @@ export function BlogShell({ children, actual }: { children: ReactNode; actual?: 
             </Link>
             {PRIVACIDAD_VISIBLE && (
               <Link to="/privacy" className="navlink">
-                Privacy
+                Privacidad
               </Link>
             )}
             <Link to="/login" className="navlink">
-              Log in
+              Iniciar sesión
             </Link>
           </span>
         </div>
@@ -101,7 +105,7 @@ export function BlogShell({ children, actual }: { children: ReactNode; actual?: 
   );
 }
 
-/** The closing call to action of every article. */
+/** Llamado a la acción al final de cada artículo. */
 export function CtaInforme() {
   return (
     <aside
@@ -109,15 +113,15 @@ export function CtaInforme() {
       style={{ background: "linear-gradient(180deg,#101714,#0e0f11)" }}
     >
       <p className="disp text-[24px] leading-tight font-semibold sm:text-[28px]">
-        Skip the manual digging
+        Ahórrate la búsqueda a mano
       </p>
       <p className="mut mt-3 max-w-[560px] text-[16px] leading-relaxed">
-        Enter a brand and its website. REA Marketing pulls its Meta and TikTok ads, its Instagram,
-        its discounts and an estimate of its weekly ad spend into one report. Your first report is
-        free.
+        Escribe una marca y su web. REA Marketing reúne sus anuncios de Meta y TikTok, su Instagram,
+        sus descuentos y un estimado de su gasto semanal en un solo informe. 30 informes al mes por
+        USD 19.
       </p>
       <Link to="/signup" className="btn btn-acc mt-6">
-        Get my free report
+        Crear mi cuenta
       </Link>
     </aside>
   );

@@ -2,7 +2,7 @@ export function miles(n: number | null | undefined): string {
   if (n == null) return "—";
   return Math.round(n)
     .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
 export function cop(n: number | null | undefined): string {
@@ -10,13 +10,9 @@ export function cop(n: number | null | undefined): string {
 }
 
 export function fecha(iso: string): string {
-  return new Date(iso).toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  });
+  const d = new Date(iso);
+  const p = (x: number) => String(x).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
 export function limpiarDominio(v: string): string {
@@ -29,8 +25,8 @@ export function limpiarDominio(v: string): string {
 }
 
 export const STATUS_LABEL: Record<string, string> = {
-  queued: "Queued",
-  running: "In progress",
-  done: "Ready",
-  error: "Failed",
+  queued: "En cola",
+  running: "En proceso",
+  done: "Listo",
+  error: "Error",
 };

@@ -18,11 +18,11 @@ export const RESPONSABLE = {
 type Responsable = typeof RESPONSABLE;
 
 const FALTA: Record<keyof Responsable, string> = {
-  nombre: "[LEGAL NAME]",
-  ciudad: "[CITY]",
-  direccion: "[ADDRESS]",
-  correo: "[CONTACT EMAIL]",
-  vigente: "[DATE]",
+  nombre: "[NOMBRE LEGAL]",
+  ciudad: "[CIUDAD]",
+  direccion: "[DIRECCIÓN]",
+  correo: "[CORREO DE CONTACTO]",
+  vigente: "[FECHA]",
 };
 
 export function privacidadLista(r: Responsable = RESPONSABLE): boolean {
