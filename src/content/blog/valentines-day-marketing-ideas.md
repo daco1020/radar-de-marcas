@@ -1,186 +1,186 @@
 ---
-title: "Valentine's Day Marketing Ideas: 12 Taken From Real Ads"
-description: "12 Valentine's Day marketing ideas taken from ads that Boots, Moonpig, Lidl and others ran in 2026, with their dates, plus a week-by-week plan for 2027."
+title: "Ideas de marketing para San Valentín: 12 de anuncios reales"
+description: "12 ideas de marketing para San Valentín sacadas de anuncios que Boots, Moonpig, Lidl y otras corrieron en 2026, con sus fechas y un plan para 2027."
 date: 2026-12-28
-keyword: valentine's day marketing ideas
-tags: [Valentine's Day, Seasonal marketing, Competitor research]
+keyword: ideas de marketing para san valentín
+tags: [San Valentín, Marketing de temporada, Análisis de competencia]
 author: REA Marketing
 ---
 
-The most useful **Valentine's Day marketing ideas** are the ones brands have already paid to run: gift pages split by budget, free cards with an order, gift finders, offers for people buying for friends, and a separate last-minute message in the final days. This article collects 12 of them from real ads, with the dates each one ran.
+Las **ideas de marketing para San Valentín** más útiles son las que otras marcas ya pagaron por correr: páginas de regalos por presupuesto, tarjetas gratis con el pedido, buscadores de regalos, ofertas para quien le compra a un amigo y un mensaje aparte de último minuto en los días finales. Este artículo reúne 12 de anuncios reales, con las fechas en que corrió cada uno.
 
-We found the ads in the Meta Ad Library, in the United Kingdom, where ads from the last Valentine's season can still be viewed. After the ideas you'll find a calendar for 2027, which has an unusual problem: Valentine's Day falls on the same day as the Super Bowl.
+Encontramos los anuncios en la biblioteca de Meta, en el Reino Unido, donde todavía se pueden ver los de la temporada pasada. Después de las ideas hay un calendario para 2027. En Colombia el Día del Amor y la Amistad se celebra en septiembre, así que las mismas ideas te sirven dos veces al año.
 
-## Where these ideas come from
+## De dónde salen estas ideas
 
-On December 28, 2026, we searched the Meta Ad Library for Valentine's gift ads shown in the UK between mid-January and February 14, 2026. We picked examples from different categories and noted the text and the dates.
+El 28 de diciembre de 2026 buscamos en la biblioteca de anuncios de Meta los anuncios de regalos de San Valentín mostrados en el Reino Unido entre mediados de enero y el 14 de febrero de 2026. Elegimos ejemplos de distintas categorías y anotamos el texto y las fechas.
 
-Why the UK? Meta removes most commercial ads from the library when they stop running. According to [Meta's Transparency Center](https://transparency.meta.com/researchtools/ad-library-tools/), ads shown in Brazil, the EU or the UK stay archived for one year after their last impression. So last February's ads are still there, but only until about mid-February 2027.
+¿Por qué el Reino Unido? Meta retira la mayoría de los anuncios comerciales cuando dejan de correr. Según su [Centro de transparencia](https://transparency.meta.com/researchtools/ad-library-tools/), los mostrados en Brasil, la Unión Europea o el Reino Unido se archivan un año después de su última impresión. Los de febrero pasado siguen ahí, pero solo hasta mediados de febrero de 2027.
 
-Two limits to keep in mind:
+Ten presentes dos límites:
 
-- **You can see what ran, but not what it sold.** Meta doesn't publish results for these ads. A long run or many versions is a hint that a brand was satisfied, and nothing more.
-- **This is a hand-picked sample.** A brand may have run earlier or different ads that we didn't see.
+- **Se ve lo que corrió, no lo que vendió.** Meta no publica resultados de estos anuncios. Que uno dure mucho o tenga muchas versiones es una pista de que la marca quedó contenta, y nada más.
+- **Es una muestra escogida a mano.** Una marca pudo correr anuncios anteriores o distintos que no vimos.
 
-## Who buys for Valentine's Day, in numbers
+## Quién compra en San Valentín, en números
 
-The National Retail Federation surveyed 7,791 US adults in January 2026. Its [Valentine's Day forecast](https://nrf.com/media-center/press-releases/valentine-s-day-spending-expected-to-reach-new-records) expected record spending of $29.1 billion, with an average gift budget of $199.78 per shopper. Three findings matter for your plan:
+La National Retail Federation encuestó a 7.791 adultos de Estados Unidos en enero de 2026. Su [pronóstico de San Valentín](https://nrf.com/media-center/press-releases/valentine-s-day-spending-expected-to-reach-new-records) esperaba un gasto récord de USD 29.100 millones, con un presupuesto promedio de USD 199,78 por comprador. Son cifras de ese país, pero tres hallazgos sirven para cualquier plan:
 
-- **Partners are about half of the money.** They account for $14.5 billion of the total.
-- **Other recipients add up.** 58% planned gifts for other family members, 33% for friends and 35% for pets.
-- **People who skip the day still spend.** Among those not celebrating, 31% planned to mark it in some way, such as treating themselves or going out with friends.
+- **La pareja es cerca de la mitad de la plata.** Representa USD 14.500 millones del total.
+- **Los demás destinatarios suman.** El 58% planeaba regalos para otros familiares, el 33% para amigos y el 35% para mascotas.
+- **Quien no celebra también gasta.** Entre los que no celebran, el 31% planeaba marcar el día de alguna forma, como darse un gusto o salir con amigos.
 
-## 12 Valentine's Day marketing ideas from real ads
+## 12 ideas de marketing para San Valentín sacadas de anuncios reales
 
-### 1. Sort gifts by budget
+### 1. Ordena los regalos por presupuesto
 
-Boots ran an ad for gifts at "£10 & under" from January 21 to February 15. VoucherCodes, a deals site, published gift lists "for her" and "for him" under £25, split into price bands.
+Boots corrió un anuncio de regalos de 10 libras o menos del 21 de enero al 15 de febrero. VoucherCodes, un sitio de ofertas, publicó listas «para ella» y «para él» de menos de 25 libras, divididas por rangos de precio.
 
-**Try it:** build one page with three bands, such as under $25, $25 to $75 and over $75, and give each band its own ad.
+**Pruébalo:** arma una página con tres rangos, por ejemplo hasta COP 80.000, de COP 80.000 a COP 200.000 y más de COP 200.000, y dale a cada rango su propio anuncio.
 
-### 2. Put a gift finder in the ad
+### 2. Pon un buscador de regalos en el anuncio
 
-Boots also ran an ad whose button opened a chat, promising the right gift "in seconds with our chatbot".
+Boots también corrió un anuncio cuyo botón abría un chat y prometía encontrar el regalo indicado en segundos con su chatbot.
 
-**Try it:** you don't need a chatbot. Three questions (who is it for, what do they like, how much do you want to spend) leading to three products will do.
+**Pruébalo:** no necesitas un chatbot. Bastan tres preguntas (para quién es, qué le gusta, cuánto quieres gastar) que lleven a tres productos.
 
-### 3. Give a free card with the gift
+### 3. Regala una tarjeta con la compra
 
-OddBalls, an underwear brand, let shoppers pick a free Valentine's card at checkout. Cineworld added a free Moonpig card to every order from its gift range. Both add something the buyer needs anyway without cutting the price.
+OddBalls, una marca de ropa interior, dejaba elegir una tarjeta gratis al pagar. Cineworld sumó una tarjeta gratis de Moonpig a cada pedido de su línea de regalos. Las dos añaden algo que el comprador igual necesita, sin bajar el precio.
 
-**Try it:** if you don't sell cards, partner with a local illustrator or a card brand that wants to reach your customers.
+**Pruébalo:** si no vendes tarjetas, alíate con un ilustrador local o una papelería que quiera llegar a tus clientes.
 
-### 4. Write to more than couples
+### 4. Háblale a más gente que a las parejas
 
-Moonpig wrote for "your partner, your crush, or even your bestie". Wonderbly advertised a personalized Valentine's book for a first-time mum. The NRF numbers above back up the idea: family, friends and pets are a large part of the list.
+Moonpig le escribió a tu pareja, tu amor platónico y hasta tu mejor amiga. Wonderbly anunció un libro personalizado para una mamá primeriza. Los números de la NRF respaldan la idea: familia, amigos y mascotas son buena parte de la lista.
 
-**Try it:** choose one extra recipient that fits your product and make an ad only for them. One specific ad beats a line saying "for everyone you love".
+**Pruébalo:** elige un destinatario adicional que encaje con tu producto y haz un anuncio solo para él. Un anuncio específico le gana a una línea que dice «para todos los que amas».
 
-### 5. Sell time together
+### 5. Vende tiempo juntos
 
-Aqua Sana promoted forest spa days. Treatwell joked about "the panic-bought teddy bear" and offered a massage instead. Cases & Clues sold its mystery game as an evening in on the sofa.
+Aqua Sana promocionó días de spa en el bosque. Treatwell bromeó con el oso de peluche comprado a última hora y ofreció un masaje en su lugar. Cases & Clues vendió su juego de misterio como una noche en el sofá.
 
-**Try it:** if you sell a product, describe the evening it creates. A pasta maker is a date night, and so is a puzzle.
+**Pruébalo:** si vendes un producto, describe la noche que crea. Una máquina de pasta es una cita, y un rompecabezas también.
 
-### 6. Use a customer review as the headline
+### 6. Usa la reseña de un cliente como titular
 
-The Cases & Clues ad opened with a five-star review: "The perfect way to spend Valentines".
+El anuncio de Cases & Clues abría con una reseña de cinco estrellas que lo llamaba la forma perfecta de pasar San Valentín.
 
-**Try it:** search your reviews for "gift", "girlfriend", "husband" and "anniversary". Use the exact words, and ask permission if you show a name.
+**Pruébalo:** busca en tus reseñas «regalo», «novia», «esposo» y «aniversario». Usa las palabras exactas y pide permiso si vas a mostrar un nombre.
 
-### 7. Let people personalize it
+### 7. Deja personalizar
 
-Personalized gifts were everywhere in our search: engraved jewelry, photo books, illustrated portraits. Nomination, a jewelry brand, promoted a personalized bracelet in the last days and sent people to a nearby store.
+Los regalos personalizados estaban por todas partes en nuestra búsqueda: joyas grabadas, libros de fotos, retratos ilustrados. Nomination, una marca de joyería, promocionó una pulsera personalizada en los últimos días y llevaba a la gente a una tienda cercana.
 
-**Try it:** offer one simple option, like initials or a short note. Start these ads first, because made-to-order items have the earliest cutoff.
+**Pruébalo:** ofrece una opción simple, como iniciales o una nota corta. Empieza primero con estos anuncios, porque lo hecho a pedido tiene la fecha límite más temprana.
 
-### 8. Join in even if you don't sell gifts
+### 8. Súmate aunque no vendas regalos
 
-Our favorite find came from Racing Diffs, which sells car parts. Its ad read "Love at first lock-up" and took €90 off a set of BMW differentials until February 14. Foot Locker did a softer version: "Nothing says love like the right pair of sneakers."
+Nuestro hallazgo favorito fue de Racing Diffs, que vende repuestos de carro. Su anuncio jugaba con el amor a primera vista y quitaba 90 euros a unos diferenciales de BMW hasta el 14 de febrero. Foot Locker hizo una versión más suave: nada dice amor como el par de tenis correcto.
 
-**Try it:** one good joke and a real deadline are enough. If the link to your product needs a paragraph of explanation, skip it.
+**Pruébalo:** basta un buen chiste y una fecha límite real. Si la conexión con tu producto necesita un párrafo de explicación, sáltatelo.
 
-### 9. Run a giveaway for two
+### 9. Haz un sorteo para dos
 
-Arctic GM, a tour operator, gave away an experience for two, such as a husky tour or a Northern Lights trip. Existing customers could enter too, and would be compensated for their booking if they won. That gives people less reason to hold off buying until the draw.
+Arctic GM, un operador turístico, sorteó una experiencia para dos, como un paseo en trineo o un viaje a ver auroras boreales. Los clientes que ya habían reservado también podían participar y se les compensaba la reserva si ganaban. Así hay menos razones para aplazar la compra hasta el sorteo.
 
-**Try it:** make the prize something only your future customers would want, and check the contest rules where you operate.
+**Pruébalo:** que el premio sea algo que solo querrían tus futuros clientes, y revisa las normas de concursos de tu país.
 
-### 10. Work with creators who already talk about love and family
+### 10. Trabaja con creadores que ya hablan de amor y familia
 
-Morrisons ran an ad with the dad account Daywithdad about its personalized bouquets. Moonpig ran one with BAM Comedy, which mocked generic cards.
+Morrisons corrió un anuncio con la cuenta de papás Daywithdad sobre sus ramos personalizados. Moonpig hizo uno con BAM Comedy, que se burlaba de las tarjetas genéricas.
 
-**Try it:** brief the creator on the offer, the dates and the disclosure rules, then let them write the script.
+**Pruébalo:** dale al creador la oferta, las fechas y las reglas para declarar la publicidad, y déjalo escribir el guion.
 
-### 11. Switch to a last-minute message
+### 11. Cambia a un mensaje de último minuto
 
-From February 11, Moonpig ran a new ad: "It's Valentine's Day this Saturday. Still time with next-day delivery on card and flowers." The headline gave a price limit of £20. John Lewis had an ad starting on February 12, with up to 20% off selected beauty.
+Desde el 11 de febrero, Moonpig corrió un anuncio nuevo que recordaba que San Valentín era ese sábado y que todavía había tiempo con entrega al día siguiente. El titular daba un precio máximo de 20 libras. John Lewis tenía uno que empezaba el 12 de febrero, con hasta 20% en productos de belleza seleccionados.
 
-**Try it:** prepare this ad in January. It needs three facts: the day, the delivery promise and the price.
+**Pruébalo:** prepara este anuncio en enero. Necesita tres datos: el día, la promesa de entrega y el precio.
 
-### 12. Offer something that needs no delivery
+### 12. Ofrece algo que no necesite envío
 
-Tesco advertised Valentine's e-gift cards from January 26 to February 15. A digital gift can be sold on the day itself, when shipped products can't arrive.
+Tesco anunció tarjetas de regalo digitales de San Valentín del 26 de enero al 15 de febrero. Un regalo digital se puede vender el mismo día, cuando los productos físicos ya no llegan.
 
-**Try it:** gift cards, a class, a booking, a printable voucher or store pickup all work. Move them to the top of your home page once your shipping cutoff passes.
+**Pruébalo:** sirven tarjetas de regalo, una clase, una reserva, un bono para imprimir o recoger en tienda. Súbelos al inicio de tu web cuando pase tu fecha límite de envíos.
 
-## When brands started their Valentine's ads
+## Cuándo empezaron las marcas sus anuncios de San Valentín
 
-These are the start and end dates of ads we found, so read them as "running by this date".
+Son las fechas de inicio y fin de los anuncios que encontramos, así que léelas como «ya corría en esta fecha».
 
-| Brand | Message | Ran in 2026 |
-|---|---|---|
-| thortful | Funny cards for couples | Jan 16 to Feb 14 |
-| OddBalls | Free card with an order | Jan 16 to Feb 12 |
-| Intimissimi | Valentine's collection | Jan 19 to Feb 2 |
-| Boots | Gifts at £10 and under | Jan 21 to Feb 15 |
-| Moonpig | Cards and flowers for everyone | Jan 26 to Feb 14 |
-| Tesco Gift Cards | E-gift cards | Jan 26 to Feb 15 |
-| Treatwell | Spa days | Feb 3 to Feb 16 |
-| Lidl | Valentine's gifts | Feb 5 to Feb 15 |
-| Moonpig | Next-day delivery | Feb 11 to Feb 14 |
-| John Lewis | Up to 20% off selected beauty | Feb 12 to Feb 15 |
+| Marca            | Mensaje                           | Corrió en 2026  |
+| ---------------- | --------------------------------- | --------------- |
+| thortful         | Tarjetas divertidas para parejas  | 16 ene a 14 feb |
+| OddBalls         | Tarjeta gratis con el pedido      | 16 ene a 12 feb |
+| Intimissimi      | Colección de San Valentín         | 19 ene a 2 feb  |
+| Boots            | Regalos de 10 libras o menos      | 21 ene a 15 feb |
+| Moonpig          | Tarjetas y flores para todos      | 26 ene a 14 feb |
+| Tesco Gift Cards | Tarjetas de regalo digitales      | 26 ene a 15 feb |
+| Treatwell        | Días de spa                       | 3 feb a 16 feb  |
+| Lidl             | Regalos de San Valentín           | 5 feb a 15 feb  |
+| Moonpig          | Entrega al día siguiente          | 11 feb a 14 feb |
+| John Lewis       | Hasta 20% en belleza seleccionada | 12 feb a 15 feb |
 
-In this sample, gift ads start in the second half of January, and the delivery message takes over in the last four days.
+En esta muestra, los anuncios de regalos empiezan en la segunda mitad de enero y el mensaje de entrega toma el control en los últimos cuatro días.
 
-## A Valentine's Day marketing plan for 2027
+## Un plan de marketing de San Valentín para 2027
 
-In 2027, February 14 is a Sunday, and the [NFL has Super Bowl LXI](https://www.nfl.com/news/super-bowl-lxi-event-info-overview) scheduled for that same day. The next day is Presidents' Day in the US. For American brands this has three consequences:
+En 2027 el 14 de febrero cae domingo, y la [NFL tiene programado el Super Bowl LXI](https://www.nfl.com/news/super-bowl-lxi-event-info-overview) para ese mismo día. Eso trae dos consecuencias, y una más si vendes en Estados Unidos:
 
-- **Delivery ends earlier.** Many shoppers will need the gift by Friday or Saturday. Ask your carrier about weekend service before you promise a date.
-- **Dinner has competition.** Some couples will celebrate on Friday or Saturday, or at home during the game. "Celebrate on Saturday" is a message worth testing.
-- **Presidents' Day sales overlap.** Decide now which offer leads your home page that weekend.
+- **La entrega termina antes.** Muchos compradores van a necesitar el regalo el viernes o el sábado. Pregúntale a tu transportadora por el servicio de fin de semana antes de prometer una fecha.
+- **La cena se mueve.** Algunas parejas celebrarán el viernes o el sábado. «Celebren el sábado» es un mensaje que vale la pena probar.
+- **En Estados Unidos se cruza con las rebajas del Día de los Presidentes,** que es el lunes. Decide desde ya qué oferta abre tu página ese fin de semana.
 
-Here is the calendar we suggest, based on the dates above:
+Este es el calendario que sugerimos, según las fechas de arriba:
 
-1. **January 4 to 10: choose.** Pick one main offer, one extra recipient and your shipping cutoff.
-2. **January 11 to 17: build.** Publish the gift page. Start ads for personalized products.
-3. **January 18 to 31: launch.** Run gift ads by budget and by recipient. Send the first email.
-4. **February 1 to 7: push what sells.** Move budget to the best ads and add reviews and creator videos.
-5. **February 8 to 12: count down.** Show the cutoff date everywhere, then switch to express delivery or pickup.
-6. **February 13 and 14: go digital.** Promote gift cards, bookings and pickup.
-7. **February 15 onward: close.** Remove the season from your site and write down what worked for 2028.
+1. **Del 4 al 10 de enero: elige.** Define una oferta principal, un destinatario adicional y tu fecha límite de envíos.
+2. **Del 11 al 17 de enero: arma.** Publica la página de regalos. Empieza los anuncios de productos personalizados.
+3. **Del 18 al 31 de enero: lanza.** Corre anuncios por presupuesto y por destinatario. Manda el primer correo.
+4. **Del 1 al 7 de febrero: empuja lo que vende.** Pasa presupuesto a los mejores anuncios y suma reseñas y videos de creadores.
+5. **Del 8 al 12 de febrero: cuenta regresiva.** Muestra la fecha límite en todas partes y cambia a envío exprés o recogida.
+6. **13 y 14 de febrero: ve a lo digital.** Promociona tarjetas de regalo, reservas y recogida en tienda.
+7. **Desde el 15 de febrero: cierra.** Quita la temporada de tu web y anota qué funcionó para 2028.
 
-### If you run a small business
+### Si tienes un negocio pequeño
 
-Keep three pieces: a page with five gifts, a free card or gift wrap, and one last-minute message with your pickup hours.
+Quédate con tres piezas: una página con cinco regalos, una tarjeta o empaque gratis y un mensaje de último minuto con tu horario de recogida.
 
-## Two mistakes to avoid
+## Dos errores que conviene evitar
 
-**Emailing people who would rather not hear about it.** Offer a way to skip this season's emails without leaving your list. [Etsy created that option in 2021](https://www.axios.com/2022/01/24/opt-out-emails-marketing-valentines-day). When the florist Bloom & Wild did it for Mother's Day 2019, close to 18,000 customers opted out, and positive feedback by phone and email reached five times its usual level, according to a [case study by Braze](https://www.braze.com/customers/bloom-and-wild-case-study), its messaging provider.
+**Escribirle a quien prefiere no saber del tema.** Ofrece una forma de saltarse los correos de esta temporada sin salir de tu lista. [Etsy creó esa opción en 2021](https://www.axios.com/2022/01/24/opt-out-emails-marketing-valentines-day). Cuando la floristería Bloom & Wild lo hizo para el Día de la Madre de 2019, cerca de 18.000 clientes la usaron, y los comentarios positivos por teléfono y correo llegaron a cinco veces lo normal, según un [caso de estudio de Braze](https://www.braze.com/customers/bloom-and-wild-case-study), su proveedor de mensajería.
 
-**Writing ads that describe the reader.** [Meta's ad rules](https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/) ban copy that implies you know someone's personal attributes, such as their sexual orientation, health or financial hardship. Describe the gift and leave the person out of it.
+**Escribir anuncios que describen a quien los lee.** Las [normas de anuncios de Meta](https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/) prohíben los textos que dan a entender que conoces atributos personales de alguien, como su orientación sexual, su salud o sus problemas de dinero. Describe el regalo y deja por fuera a la persona.
 
-## How to find more ideas in your own category
+## Cómo encontrar más ideas en tu categoría
 
-1. Open the [Meta Ad Library](https://www.facebook.com/ads/library), choose United Kingdom and "All ads".
-2. Search "valentine" plus your product, such as "valentine candle".
-3. Filter by date, from January 10 to February 14, 2026, and include inactive ads.
-4. For each good ad, write down the offer, the recipient, the start date and the end date.
-5. Do it before mid-February, when last season's ads begin to leave the archive.
+1. Abre la [biblioteca de anuncios de Meta](https://www.facebook.com/ads/library), elige Reino Unido y «Todos los anuncios».
+2. Busca «valentine» más tu producto en inglés, por ejemplo «valentine candle».
+3. Filtra por fecha, del 10 de enero al 14 de febrero de 2026, e incluye los anuncios inactivos.
+4. De cada buen anuncio anota la oferta, el destinatario y las fechas de inicio y fin.
+5. Hazlo antes de mediados de febrero, cuando los anuncios de la temporada pasada empiezan a salir del archivo.
 
-Our [Meta Ad Library guide](/blog/meta-ad-library-guide) explains each field, and the [guide to finding competitor ads](/blog/competitor-ads-find-and-analyze) covers TikTok and Google. For the same kind of analysis on a bigger season, read our [Black Friday marketing strategy](/blog/black-friday-marketing-strategy) breakdown.
+Para ejemplos en español, repite la búsqueda en España con «San Valentín». Nuestra [guía de la biblioteca de Meta](/blog/meta-ad-library-guide) explica cada campo, y la [guía de los anuncios de la competencia](/blog/competitor-ads-find-and-analyze) cubre TikTok y Google. Para el mismo tipo de análisis en una temporada más grande, lee nuestra [estrategia de Black Friday](/blog/black-friday-marketing-strategy).
 
-To follow specific rivals this season, [REA Marketing](/) puts the research in one report: a brand's Meta and TikTok ads, its Instagram activity, its discounts and its estimated weekly ad spend. It's built for brands that sell in Colombia, and your [first report is free](/signup).
+Para seguir a rivales concretos esta temporada, [REA Marketing](/) junta la investigación en un informe: los anuncios de Meta y TikTok de una marca, su actividad en Instagram, sus descuentos y su gasto semanal estimado en anuncios. Está hecho para marcas que venden en Colombia. [Crea tu cuenta](/signup) para pedir el primero.
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### What are some effective Valentine's Day marketing campaigns?
+### ¿Qué campañas de San Valentín funcionan?
 
-Good examples from 2026 include Boots with gifts at £10 and under, Moonpig with cards for partners, crushes and best friends, and Cineworld with a free card on gift orders. Brands don't publish the sales from these ads, so treat them as models to test.
+Buenos ejemplos de 2026 son Boots con regalos de 10 libras o menos, Moonpig con tarjetas para parejas y mejores amigas, y Cineworld con una tarjeta gratis en los pedidos de regalo. Las marcas no publican las ventas de estos anuncios, así que tómalos como modelos para probar.
 
-### When should I start Valentine's Day marketing?
+### ¿Cuándo debo empezar el marketing de San Valentín?
 
-Start gift ads in the second half of January, and earlier if you sell personalized items. The ads we reviewed mostly began between January 16 and February 5, with a delivery-focused message from February 11.
+Empieza los anuncios de regalos en la segunda mitad de enero, y antes si vendes productos personalizados. Los que revisamos arrancaron casi todos entre el 16 de enero y el 5 de febrero, con un mensaje de entrega desde el 11 de febrero.
 
-### What is a catchy phrase for Valentine's Day?
+### ¿Qué frase sirve para San Valentín?
 
-Short lines tied to the product work best. Real examples are "Nothing says love like the right pair of sneakers" from Foot Locker and "Love at first lock-up" from a car parts store.
+Las líneas cortas atadas al producto funcionan mejor. Foot Locker dijo que nada dice amor como el par de tenis correcto, y una tienda de repuestos jugó con el amor a primera vista.
 
-### What is trending for Valentine's Day?
+### ¿Qué es tendencia en San Valentín?
 
-Buying for more people. In the NRF's 2026 survey, a record 35% of consumers planned a gift for a pet, and 33% planned one for a friend.
+Comprar para más personas. En la encuesta de 2026 de la NRF en Estados Unidos, un récord de 35% planeaba un regalo para su mascota y 33% para un amigo.
 
-### How can a small business promote Valentine's Day on a low budget?
+### ¿Cómo promociona San Valentín un negocio pequeño con poco presupuesto?
 
-Choose five giftable products, add a free card or wrapping, and tell your existing customers first by email and Instagram. Save any ad money for the last week, when you can promise pickup or local delivery.
+Elige cinco productos para regalar, suma una tarjeta o empaque gratis y cuéntales primero a tus clientes actuales por correo e Instagram. Guarda la plata de pauta para la última semana, cuando puedes prometer recogida o entrega local.

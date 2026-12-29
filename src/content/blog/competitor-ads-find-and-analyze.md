@@ -1,146 +1,146 @@
 ---
-title: "Competitor Ads: How to Find Them on Every Platform"
-description: "Find your competitors' ads on Meta, TikTok, Google and LinkedIn in about 10 minutes, with the official free libraries, a checklist and what to record."
+title: "Anuncios de la competencia: cómo verlos en cada plataforma"
+description: "Encuentra los anuncios de la competencia en Meta, TikTok, Google y LinkedIn en unos 10 minutos, con las bibliotecas oficiales y una lista de qué anotar."
 date: 2026-12-17
-keyword: competitor ads
-tags: [Competitor research, Ad libraries, Guides]
+keyword: anuncios de la competencia
+tags: [Análisis de competencia, Bibliotecas de anuncios, Guías]
 author: REA Marketing
 ---
 
-To see your **competitor ads**, use the free ad library each platform publishes: the Meta Ad Library for Facebook and Instagram, the TikTok Ad Library, the Google Ads Transparency Center and the LinkedIn Ad Library. All four are public, you don't need an advertiser account for any of them, and together they cover most of what a brand pays to show. A focused pass takes about 10 minutes per competitor.
+Para ver los **anuncios de la competencia**, usa la biblioteca gratuita que publica cada plataforma: la de Meta para Facebook e Instagram, la de TikTok, el Centro de transparencia de Google Ads y la de LinkedIn. Las cuatro son públicas, ninguna te pide una cuenta de anunciante, y juntas cubren casi todo lo que una marca paga por mostrar. Una revisión enfocada toma unos 10 minutos por competidor.
 
-Finding the ads is the easy part. The value comes from knowing what to write down and what each library can and cannot tell you. This guide gives you the exact route through each platform, the limits you should expect, and a simple record sheet so your notes turn into decisions.
+Encontrar los anuncios es lo fácil. El valor está en saber qué anotar y qué puede y qué no puede decirte cada biblioteca. Esta guía te da la ruta exacta en cada plataforma, los límites que vas a encontrar y una hoja de registro sencilla para que tus notas se vuelvan decisiones.
 
-## Where to find competitor ads, platform by platform
+## Dónde ver los anuncios de la competencia, plataforma por plataforma
 
-Each platform publishes its own library, and each one shows slightly different information. Start with the platform where your competitor is most visible, then work through the rest.
+Cada plataforma publica su propia biblioteca y cada una muestra información un poco distinta. Empieza por la plataforma donde tu competidor es más visible y sigue con las demás.
 
-| Platform | Library | What you can search by |
-|---|---|---|
-| Facebook and Instagram | [Meta Ad Library](https://www.facebook.com/ads/library) | Advertiser or Page name, keyword, country |
-| TikTok | [TikTok Ad Library](https://library.tiktok.com/ads) | Advertiser name or keyword, region |
-| Google (Search, YouTube, Display) | [Ads Transparency Center](https://adstransparency.google.com/) | Advertiser name or website, region |
-| LinkedIn | [LinkedIn Ad Library](https://www.linkedin.com/ad-library) | Company, payer, keyword, country, date |
+| Plataforma                          | Biblioteca                                                             | Cómo puedes buscar                           |
+| ----------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------- |
+| Facebook e Instagram                | [Biblioteca de anuncios de Meta](https://www.facebook.com/ads/library) | Anunciante o página, palabra clave, país     |
+| TikTok                              | [Biblioteca de anuncios de TikTok](https://library.tiktok.com/ads)     | Anunciante o palabra clave, región           |
+| Google (Búsqueda, YouTube, Display) | [Centro de transparencia](https://adstransparency.google.com/)         | Anunciante o web, región                     |
+| LinkedIn                            | [Biblioteca de LinkedIn](https://www.linkedin.com/ad-library)          | Empresa, pagador, palabra clave, país, fecha |
 
-### Meta (Facebook and Instagram)
+### Meta (Facebook e Instagram)
 
-Open the library, pick the country you compete in, choose "All ads", type the brand name and select its Page from the dropdown. You will see every ad that brand is running across Meta's apps. According to [Meta's Transparency Center](https://transparency.meta.com/researchtools/ad-library-tools/), the library lets you search all active ads running across Meta's products. Look for the "Started running on" date and for ads marked as having multiple versions, which means a test is running. Our full [Meta Ad Library guide](/blog/meta-ad-library-guide) covers each field.
+Abre la biblioteca, elige el país donde compites, marca «Todos los anuncios», escribe la marca y selecciona su página en la lista. Verás todos los anuncios que está corriendo en las aplicaciones de Meta. Según el [Centro de transparencia de Meta](https://transparency.meta.com/researchtools/ad-library-tools/), la biblioteca permite buscar todos los anuncios activos en sus productos. Fíjate en la fecha de inicio y en los anuncios que tienen varias versiones, porque eso indica una prueba en curso. Nuestra [guía de la biblioteca de anuncios de Meta](/blog/meta-ad-library-guide) explica cada campo.
 
 ### TikTok
 
-The TikTok Ad Library lists ads that run on TikTok, searchable by advertiser or keyword. Separately, TikTok's Creative Center has a Top Ads dashboard with high-performing ads by region and industry. The first is for monitoring one brand; the second is for ideas. The [TikTok Ad Library guide](/blog/tiktok-ad-library-guide) explains the difference and how to use both.
+La biblioteca de TikTok lista los anuncios que corren en la plataforma, por anunciante o palabra clave. Aparte, el Creative Center de TikTok tiene un tablero de anuncios destacados (Top Ads) por región e industria. La primera sirve para vigilar una marca; el segundo, para sacar ideas. La [guía de la biblioteca de anuncios de TikTok](/blog/tiktok-ad-library-guide) explica la diferencia y cómo usar los dos.
 
 ### Google
 
-The Ads Transparency Center shows ads from verified advertisers across Google's surfaces, including Search and YouTube. Search for the brand name or its website, then filter by region, format and date. It is the best way to see which text, image and video ads a competitor shows when someone searches in your market. Step by step, it is in the [Google Ads Transparency Center guide](/blog/google-ads-transparency-center-guide).
+El Centro de transparencia muestra anuncios de anunciantes verificados en las superficies de Google, incluidas la Búsqueda y YouTube. Busca la marca o su web y filtra por región, formato y fecha. Es la mejor forma de ver qué anuncios de texto, imagen y video muestra un competidor cuando alguien busca en tu mercado. El paso a paso está en la [guía del Centro de transparencia de Google Ads](/blog/google-ads-transparency-center-guide).
 
 ### LinkedIn
 
-If you sell to businesses, check LinkedIn too. [LinkedIn's Ad Library](https://www.linkedin.com/ad-library) lets you search by company or advertiser, payer name, keyword, country and date. LinkedIn states that anyone can browse it without an account, that ads stay available for one year after their last impression, and that you can search ads created from June 1, 2023 onward. For ads that target the EU and Brazil, it adds details such as impressions and the main targeting parameters the advertiser chose.
+Si le vendes a empresas, revisa también LinkedIn. Su [biblioteca de anuncios](https://www.linkedin.com/ad-library) permite buscar por empresa o anunciante, pagador, palabra clave, país y fecha. LinkedIn dice que cualquiera puede verla sin cuenta, que los anuncios quedan disponibles un año después de su última impresión y que se pueden buscar los creados desde el 1 de junio de 2023. En los anuncios dirigidos a la Unión Europea y Brasil añade detalles como las impresiones y los principales criterios de segmentación.
 
-## What the libraries won't show you
+## Lo que las bibliotecas no muestran
 
-Before you draw conclusions, know the gaps. Each library is a transparency tool, not a spying tool, and none of them shows how well an ad performed.
+Antes de sacar conclusiones, conoce los vacíos. Cada biblioteca es una herramienta de transparencia, no de espionaje, y ninguna muestra qué tan bien rindió un anuncio.
 
-- **No sales or conversion data.** Clicks, conversions and revenue are never shown. You see what a competitor says, not what sold.
-- **No budget for ordinary commercial ads.** You can't read what a brand paid. Spend is an estimate you build from how long and how widely ads run.
-- **Different retention.** LinkedIn keeps ads for a year after their last impression. Other libraries show far less history for regular commercial ads, so a screenshot today may be the only record you get.
-- **Advertiser names can hide the brand.** A competitor that advertises through an agency or a second brand name may appear under a different advertiser. Search the agency, the parent company and the product line, not only the main brand.
-- **Not every ad type is covered.** Retargeting, email and influencer deals are not in these libraries.
+- **No hay datos de ventas ni conversiones.** Nunca muestran clics, conversiones ni ingresos. Ves lo que dice un competidor, no lo que vendió.
+- **No hay presupuesto de los anuncios comerciales comunes.** No puedes leer cuánto pagó una marca. El gasto es un estimado que se arma según cuánto y qué tan amplio corren los anuncios.
+- **Cada una guarda por un tiempo distinto.** LinkedIn conserva los anuncios un año después de su última impresión. Otras muestran mucho menos historial de los comerciales, así que una captura de hoy puede ser tu único registro.
+- **El nombre del anunciante puede esconder la marca.** Un competidor que pauta con una agencia o una segunda marca puede aparecer con otro nombre. Busca la agencia, la empresa matriz y la línea de producto, no solo la marca principal.
+- **No todo está cubierto.** El correo y los acuerdos con creadores no aparecen en estas bibliotecas.
 
-Treat the result as a sample of public intent. It is accurate about what exists and silent about what worked.
+Toma el resultado como una muestra de intención pública. Es exacto sobre lo que existe y no dice nada sobre lo que funcionó.
 
-## What to record for each competitor ad
+## Qué anotar de cada anuncio
 
-An ad you looked at and didn't write down is an ad you will look at again next month. Capture the same fields every time. A spreadsheet row per ad is enough.
+Un anuncio que viste y no anotaste es un anuncio que volverás a mirar el próximo mes. Captura siempre los mismos campos. Basta una fila por anuncio en una hoja de cálculo.
 
-1. **Advertiser and platform.** Which Page or account, and where the ad appeared.
-2. **Date first seen.** The start date shown in the library, or today's date if the library doesn't show one.
-3. **Format.** Image, video, carousel, text. Note the length of a video.
-4. **Hook.** The first line of text or the first three seconds of video. This is the single most copied part of an ad.
-5. **Offer.** Discount, bundle, free trial, free shipping, guarantee. Write the number.
-6. **Call to action and destination.** The button label, and the page the ad sends people to if you can see it.
-7. **Variations.** How many versions of the same ad run at once.
-8. **Link or ID.** Save the library link or the ad's ID so you can find it again.
+1. **Anunciante y plataforma.** Qué página o cuenta, y dónde apareció.
+2. **Primera fecha.** La de inicio que muestra la biblioteca, o la de hoy si no muestra ninguna.
+3. **Formato.** Imagen, video, carrusel, texto. Anota cuánto dura el video.
+4. **Gancho.** La primera línea de texto o los primeros tres segundos del video. Es la parte que más se copia de un anuncio.
+5. **Oferta.** Descuento, combo, prueba gratis, envío gratis, garantía. Escribe el número.
+6. **Llamado a la acción y destino.** El texto del botón y la página a la que lleva, si se puede ver.
+7. **Variaciones.** Cuántas versiones del mismo anuncio corren a la vez.
+8. **Enlace o identificador.** Guárdalo para poder encontrar el anuncio otra vez.
 
-Take a screenshot of the ad as well. Ads disappear.
+Toma también una captura. Los anuncios desaparecen.
 
-## Five signals that show which ads are working
+## Cinco señales de qué anuncios están funcionando
 
-You can't see results, so read the indirect signs. None is proof on its own, but they point in the same direction more often than not.
+No puedes ver resultados, así que lee las señales indirectas. Ninguna es prueba por sí sola, pero casi siempre apuntan en la misma dirección.
 
-### 1. Longevity
+### 1. Duración
 
-An ad that has run for months is probably paying for itself. Brands usually stop ads that lose money. Sort by the oldest start date and look at the ads that have survived.
+Un anuncio que lleva meses probablemente se está pagando solo. Las marcas suelen parar los que pierden plata. Ordena por la fecha de inicio más antigua y mira los que han sobrevivido.
 
-### 2. Variations
+### 2. Variaciones
 
-When a competitor runs several versions of one ad with different headlines or images, it is testing. The version that appears again in the next batch is the likely winner.
+Cuando un competidor corre varias versiones de un anuncio con títulos o imágenes distintas, está probando. La versión que reaparece en la siguiente tanda es la probable ganadora.
 
-### 3. Volume
+### 3. Volumen
 
-A sudden jump in the number of active ads signals a push: a launch, a sale or a seasonal campaign. Count active ads weekly and watch the change, not the absolute number.
+Un salto repentino en la cantidad de anuncios activos señala un empujón: un lanzamiento, una rebaja o una campaña de temporada. Cuéntalos cada semana y mira el cambio, no el número absoluto.
 
-### 4. Offers
+### 4. Ofertas
 
-Repeated offers show what the brand believes moves buyers. If every ad this quarter leads with free shipping, the discount alone isn't carrying the sale.
+Las ofertas que se repiten muestran lo que la marca cree que mueve a sus compradores. Si todos los anuncios del trimestre abren con envío gratis, el descuento solo no está cerrando la venta.
 
-### 5. Formats and platforms
+### 5. Formatos y plataformas
 
-Where a brand places its ads and which formats it favors reveal where it thinks its customers are. A competitor that moves from images to short videos, or from Meta to TikTok, is telling you something about its audience.
+Dónde pone sus anuncios una marca y qué formatos prefiere revelan dónde cree que están sus clientes. Un competidor que pasa de imágenes a videos cortos, o de Meta a TikTok, te está diciendo algo sobre su audiencia.
 
-For a deeper walk through reading these signals on Meta, see the [Meta Ad Library guide](/blog/meta-ad-library-guide).
+Para ver con más detalle cómo leer estas señales en Meta, mira la [guía de la biblioteca de anuncios de Meta](/blog/meta-ad-library-guide).
 
-## A 10-minute routine per competitor
+## Una rutina de 10 minutos por competidor
 
-Run this once a week. It is short on purpose, because a routine you skip is worth nothing.
+Hazla una vez por semana. Es corta a propósito, porque una rutina que te saltas no vale nada.
 
-1. **Minutes 1 to 3: Meta.** Open the library, search the brand, note the number of active ads and anything new since last week.
-2. **Minutes 4 to 5: TikTok.** Search the brand in the TikTok Ad Library and note new videos and their hooks.
-3. **Minutes 6 to 7: Google.** Search the brand in the Ads Transparency Center and note new Search or YouTube ads.
-4. **Minutes 8 to 9: LinkedIn.** If you are in B2B, search the company and note new ads and offers.
-5. **Minute 10: One-line summary.** Write what changed and what you will do about it, even if the answer is "nothing".
+1. **Minutos 1 a 3: Meta.** Abre la biblioteca, busca la marca y anota cuántos anuncios activos tiene y qué hay de nuevo.
+2. **Minutos 4 a 5: TikTok.** Busca la marca en la biblioteca de TikTok y anota videos nuevos y sus ganchos.
+3. **Minutos 6 a 7: Google.** Búscala en el Centro de transparencia y anota anuncios nuevos de Búsqueda o YouTube.
+4. **Minutos 8 a 9: LinkedIn.** Si vendes a empresas, busca la compañía y anota anuncios y ofertas nuevas.
+5. **Minuto 10: resumen de una línea.** Escribe qué cambió y qué vas a hacer, aunque la respuesta sea «nada».
 
-After four weeks you have a timeline, and a timeline shows patterns that a single visit never will. If you also keep a broader tracking sheet, our [competitor analysis template](/blog/competitor-analysis-template) has a ready-made paid-ads block.
+En cuatro semanas tienes una línea de tiempo, y una línea de tiempo muestra patrones que una visita suelta no muestra. Si también llevas una hoja de seguimiento más amplia, nuestra [plantilla de análisis de competencia](/blog/competitor-analysis-template) ya trae un bloque de anuncios pagados.
 
-## How to turn what you find into action
+## Cómo convertir lo que encuentras en acción
 
-The notes are only useful if they change something. Three practical uses:
+Las notas solo sirven si cambian algo. Tres usos prácticos:
 
-- **Test their winning angle against your own.** If a rival has run the same hook for months, write your own version of that promise in your voice and test it. Don't copy the creative; copy the idea of what the buyer cares about.
-- **Find the gap.** If every competitor leads with price, a message about quality, speed or service stands out. Look for what nobody says.
-- **Plan around their calendar.** If competitors always ramp up ads six weeks before a season, you know when the auction gets expensive and when to start earlier.
+- **Prueba su ángulo ganador contra el tuyo.** Si un rival lleva meses con el mismo gancho, escribe tu versión de esa promesa con tu voz y pruébala. No copies la pieza; copia la idea de qué le importa al comprador.
+- **Encuentra el espacio.** Si todos los competidores abren con precio, un mensaje de calidad, rapidez o servicio se destaca. Busca lo que nadie dice.
+- **Planea alrededor de su calendario.** Si los competidores siempre aceleran seis semanas antes de una temporada, ya sabes cuándo se encarece la subasta y cuándo conviene empezar antes.
 
-Always check the legal side before you copy anything. Using a competitor's ads as research is fine; reusing their images, music or exact copy is not.
+Revisa siempre el lado legal antes de copiar algo. Usar los anuncios de un competidor como investigación está bien; reutilizar sus imágenes, su música o su texto exacto, no.
 
-## When doing this by hand stops scaling
+## Cuando hacerlo a mano deja de alcanzar
 
-The manual method is free and it works. It starts to cost real time when you track more than three or four competitors, or when you need to compare them month against month, because every library is a separate site with a separate layout and none of them keeps a history for you.
+El método manual es gratis y funciona. Empieza a costar tiempo de verdad cuando sigues a más de tres o cuatro competidores, o cuando necesitas compararlos mes contra mes, porque cada biblioteca es un sitio aparte con su propio diseño y ninguna te guarda un historial.
 
-[REA Marketing](/) does that collection for you. You enter a brand and its website, pick one to three months, and get a report with the brand's Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend. You can read the report online or download it as a PDF. Your [first report is free](/signup), so you can compare it with what you found by hand and decide whether the shortcut is worth it.
+[REA Marketing](/) hace esa recolección por ti. Escribes una marca y su web, eliges de uno a tres meses y recibes un informe con sus anuncios de Meta y TikTok, su actividad en Instagram, sus descuentos y un estimado de su gasto semanal en anuncios. Lo lees en la web o lo descargas en PDF. [Crea tu cuenta](/signup), compáralo con lo que encontraste a mano y decide si el atajo vale la pena.
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### Where can I see competitor ads?
+### ¿Dónde puedo ver los anuncios de la competencia?
 
-In the public ad libraries: the Meta Ad Library for Facebook and Instagram, the TikTok Ad Library, the Google Ads Transparency Center and the LinkedIn Ad Library. All are free to browse.
+En las bibliotecas públicas: la de Meta para Facebook e Instagram, la de TikTok, el Centro de transparencia de Google Ads y la de LinkedIn. Todas son gratis.
 
-### Do I need an ad account to see competitor ads?
+### ¿Necesito una cuenta publicitaria para verlos?
 
-No. LinkedIn states that anyone can browse its library without an account, and the Meta, TikTok and Google libraries are also open to the public.
+No. LinkedIn dice que cualquiera puede ver su biblioteca sin cuenta, y las de Meta, TikTok y Google también están abiertas al público.
 
-### Can I see how much a competitor spends on ads?
+### ¿Puedo ver cuánto gasta un competidor en anuncios?
 
-Not for ordinary commercial ads. The libraries show the ads, not the budget. You can estimate spend from how long and how many ads run, but that is an estimate and not a published figure.
+No en los anuncios comerciales comunes. Las bibliotecas muestran los anuncios, no el presupuesto. Puedes estimar el gasto según cuántos corren y por cuánto tiempo, pero es un estimado y no una cifra publicada.
 
-### Can I see competitor ads that have already stopped?
+### ¿Puedo ver anuncios de la competencia que ya se detuvieron?
 
-Sometimes, and only for a limited time. LinkedIn keeps ads for one year after their last impression. Other libraries keep far less for regular commercial ads, so save screenshots and IDs of anything you want to keep.
+A veces, y por tiempo limitado. LinkedIn los guarda un año después de su última impresión. Otras bibliotecas guardan mucho menos de los comerciales, así que conserva capturas e identificadores de lo que quieras mantener.
 
-### Are you allowed to mention competitors in ads?
+### ¿Se puede mencionar a la competencia en un anuncio?
 
-Rules depend on the country and the platform. Advertising rules generally require comparisons to be truthful and provable, and platforms have their own policies. Check the platform's ad policy and local law, or ask a lawyer, before you name a competitor in an ad.
+Depende del país y de la plataforma. Las normas de publicidad suelen exigir que las comparaciones sean ciertas y comprobables, y las plataformas tienen sus propias políticas. Revisa la política de anuncios y la ley local, o consulta a un abogado, antes de nombrar a un competidor.
 
-### How often should I check competitor ads?
+### ¿Cada cuánto conviene revisar los anuncios de la competencia?
 
-Once a week is enough for most teams. Check more often before big sales seasons, when brands change their ads quickly.
+Una vez por semana le basta a la mayoría de los equipos. Hazlo más seguido antes de las temporadas fuertes, cuando las marcas cambian sus anuncios rápido.

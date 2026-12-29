@@ -1,46 +1,47 @@
-# Blog content plan
+# Plan de contenido del blog
 
-The rea-blog skill reads this file to pick the next article, and updates it after each one.
-Volumes: Google US monthly searches (Serpstat via treg, Dec 2026). KD = difficulty 0-100.
-Not a post: files starting with "_" are skipped by the blog.
+La skill rea-blog lee este archivo para elegir el siguiente artículo y lo actualiza después de cada uno.
+Desde el 29 de diciembre de 2026 el blog está **en español** (antes en inglés). Los slugs en inglés de los posts viejos se
+conservan; los posts nuevos llevan slug en español.
+Volúmenes: búsquedas mensuales en Google (Serpstat por treg, dic 2026): CO = Colombia, MX = México, ES = España.
+KD = dificultad 0-100. No es un post: los archivos que empiezan por "_" no se publican.
 
-## Published
+## Publicados
 
-| Date | Slug | Keyword | Volume | KD |
-|---|---|---|---|---|
-| 2026-12-14 | meta-ad-library-guide | meta ad library | 90,500 | 29 |
-| 2026-12-14 | google-ads-transparency-center-guide | google ads transparency center | 5,400 | 43 |
-| 2026-12-15 | tiktok-ad-library-guide | tiktok ad library | no Serpstat data (67 variants; related "tiktok top ads" 170) | n/a |
-| 2026-12-16 | competitor-analysis-template | competitor analysis template | 1,300 | 41 |
-| 2026-12-17 | competitor-ads-find-and-analyze | competitor ads | 390 | 9 |
-| 2026-12-22 | competitive-analysis-marketing | competitive analysis marketing | 320 | 1 |
-| 2026-12-23 | competitor-marketing-analysis-example | competitor marketing analysis | 320 | 22 |
-| 2026-12-24 | black-friday-marketing-strategy | black friday marketing strategy | 260 | 3 |
-| 2026-12-28 | valentines-day-marketing-ideas | valentine's day marketing ideas | 260 | 8 |
-| 2026-12-29 | youtube-ad-library-guide | youtube ad library | 590 | 14 |
+| Fecha      | Slug                                  | Palabra clave en español                | Volumen               | KD  |
+| ---------- | ------------------------------------- | --------------------------------------- | --------------------- | --- |
+| 2026-12-14 | meta-ad-library-guide                 | biblioteca de anuncios de meta          | ES 880                | 18  |
+| 2026-12-14 | google-ads-transparency-center-guide  | centro de transparencia de google ads   | sin datos de Serpstat | n/a |
+| 2026-12-15 | tiktok-ad-library-guide               | biblioteca de anuncios de tiktok        | sin datos de Serpstat | n/a |
+| 2026-12-16 | competitor-analysis-template          | plantilla de análisis de competencia    | sin datos de Serpstat | n/a |
+| 2026-12-17 | competitor-ads-find-and-analyze       | anuncios de la competencia              | sin datos de Serpstat | n/a |
+| 2026-12-22 | competitive-analysis-marketing        | análisis de la competencia en marketing | sin datos de Serpstat | n/a |
+| 2026-12-23 | competitor-marketing-analysis-example | análisis de marketing de la competencia | sin datos de Serpstat | n/a |
+| 2026-12-24 | black-friday-marketing-strategy       | estrategia de black friday              | sin datos de Serpstat | n/a |
+| 2026-12-28 | valentines-day-marketing-ideas        | ideas de marketing para san valentín    | sin datos de Serpstat | n/a |
+| 2026-12-29 | youtube-ad-library-guide              | biblioteca de anuncios de youtube       | sin datos de Serpstat | n/a |
 
-## Next up (highest value first)
+## Siguientes (primero lo de más valor)
 
-| Keyword | Volume | KD | Angle |
-|---|---|---|---|
-| competitor analysis framework | 320 | 15 | Frameworks compared (SWOT, 4 Ps, Porter, positioning map) and which one fits marketing; link the template |
-| free competitor analysis tool | 210 | 37 | Free tools by job: ads, SEO, social, pricing; honest limits of each |
-| tiktok ad spy | 50 | 3 | Fold into the "ad spy tool" comparison |
-| ad spy tool | 140 | 10 | Ad spy tools compared, including free options; honest about what each one shows |
-| competitor ad analysis | 90 | 9 | How to analyze a competitor's ads: the five signals (longevity, variations, volume, offers, formats) |
-| competitor ad spend | 90 | 3 | How to estimate a competitor's ad spend when no platform shows it |
-| facebook ads spy tool | 70 | 12 | Fold into "ad spy tool" or make a Meta-only comparison |
+| Palabra clave                           | Volumen                         | KD    | Enfoque                                                                                                           |
+| --------------------------------------- | ------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------- |
+| benchmarking                            | CO 14.800, MX 33.100, ES 18.100 | 22-33 | Qué es y cómo hacerlo en marketing, con un ejemplo real de marcas; incluye benchmarking competitivo (CO 70, KD 4) |
+| matriz de perfil competitivo            | CO 210, MX 390                  | 7-17  | Qué es, cómo se llena y un ejemplo resuelto; enlazar la plantilla                                                 |
+| cinco fuerzas de porter                 | CO 480, MX 590, ES 480          | 15-25 | Las cinco fuerzas aplicadas a una marca de moda en Colombia, con datos públicos                                   |
+| cuanto cuesta la publicidad en facebook | MX 320                          | 20    | Cómo se calcula, tarifas de referencia y cómo estimar el gasto de un competidor                                   |
+| promociones día de la madre             | MX 110                          | 8     | Ideas de anuncios reales, con el método del post de San Valentín; publicar a finales de marzo                     |
+| amor y amistad colombia                 | CO 9.900                        | 24    | Qué hacen las marcas en septiembre; publicar en julio de 2027                                                     |
+| campañas de navidad                     | CO 2.900, ES 2.400              | 16-23 | Desmonte de campañas reales; publicar en octubre de 2027                                                          |
+| hot sale colombia                       | CO 720                          | 15    | Fechas y ofertas de las marcas; publicar 6 a 8 semanas antes                                                      |
 
-## Ideas to research
+## Ideas y notas
 
-- "google ads transparency" (5,400, KD 28) and "google ad library" (6,600, KD 63) / "google ads library" (6,600, KD 49) point to the same intent as the Google guide: refresh that post to cover them, don't write new ones.
-
-- "facebook ad library" has the same 90,500 volume as "meta ad library" but KD 58: target it later with a refresh of the Meta guide, not a new post (avoid two posts on one keyword).
-- Seasonal: Christmas, Valentine's Day, Mother's Day, Hot Sale and Cyber Monday marketing teardowns, published 6-8 weeks before each date.
-- Instagram: "how to see instagram ads of a competitor", "instagram ad library".
-- Checked Dec 24, 2026: "competitive analysis vs market research" (1) is too small; "how to see competitors facebook ads" (30, KD 6) fits in a refresh of the competitor ads post; "instagram ad library" returned no Serpstat data.
-- Related searches for "black friday marketing strategy": "black friday marketing strategy examples", "black friday ideas for small businesses", "black friday marketing ideas" (check volumes; use them to refresh that post in September 2027).
-- Checked Dec 28, 2026: "valentines day marketing" (140, KD 1), "valentine's day promotion ideas" (90, KD 11) and "valentines day marketing campaigns" (40, KD 1) belong to the Valentine's post; use them when refreshing it in December 2027.
-- Method for seasonal posts: the Meta Ad Library keeps UK, EU and Brazil ads for one year, so last season's real ads can be read there. Works for Mother's Day (US: May 9, 2027; publish by late March) and Easter.
-- Checked Dec 29, 2026: "youtube ads library" (590, KD 49), "how to find youtube ads" (110, KD 7) and "youtube ads transparency" (70, KD 9) belong to the YouTube post; use them when refreshing it. "youtube ads examples" (210, KD 8) could be its own post: real YouTube ads from the Transparency Center, grouped by angle.
-- Method for Google and YouTube ads: with the region set to an EU country, the Ads Transparency Center shows the first-shown date, audience categories and (after 90 days) a range of times shown. Useful for the "competitor ad analysis" and "competitor ad spend" posts.
+- "biblioteca de anuncios" (ES 12.100, KD 10; MX 9.900, KD 12) y "biblioteca de anuncios facebook" (MX 5.400, KD 20; ES 4.400, KD 30) tienen la
+  misma intención que la guía de Meta: actualizar ese post para cubrirlas, no escribir otro. Es la mejor oportunidad del blog.
+- "biblioteca de anuncios google" (MX 170) va en la guía del Centro de transparencia.
+- "black friday colombia" (CO 2.400, KD 56) y "cyberlunes colombia" (CO 210, KD 14): actualizar el post de Black Friday en septiembre de 2027.
+- "analisis de competencia" (ES 260, KD 28): actualizar competitive-analysis-marketing.
+- Método para posts de temporada: la biblioteca de Meta guarda un año los anuncios del Reino Unido, la UE y Brasil, así que
+  ahí se pueden leer los anuncios reales de la temporada pasada. Publicar 6 a 8 semanas antes de cada fecha.
+- Método para Google y YouTube: con la región en un país de la UE, el Centro de transparencia muestra la primera fecha, categorías de
+  audiencia y (después de 90 días) un rango de veces mostrado.

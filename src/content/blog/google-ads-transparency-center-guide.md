@@ -1,123 +1,123 @@
 ---
-title: "Google Ads Transparency Center: See Any Brand's Google Ads"
-description: "How to use the Google Ads Transparency Center to find a competitor's Search, YouTube and Display ads, read each ad's details, and track them over time."
+title: "Centro de transparencia de Google Ads: guía para ver anuncios"
+description: "Cómo usar el Centro de transparencia de Google Ads para ver los anuncios de un competidor en Búsqueda, YouTube y Display, y seguirlos en el tiempo."
 date: 2026-12-14
 updated: 2026-12-29
-keyword: google ads transparency center
-tags: [Google ads, Competitor research, Guides]
+keyword: centro de transparencia de google ads
+tags: [Google Ads, Análisis de competencia, Guías]
 author: REA Marketing
 ---
 
-The **Google Ads Transparency Center** is Google's free, public search engine for ads. Type in a brand's name or website and you see the ads it has run on Google Search, YouTube and Display, with the last date each one was shown and the format it used.
+El **Centro de transparencia de Google Ads** es el buscador público y gratuito de anuncios de Google. Escribes el nombre o la web de una marca y ves los anuncios que ha corrido en la Búsqueda de Google, YouTube y Display, con la última fecha en que se mostró cada uno y el formato que usó.
 
-Google launched it in March 2023 and describes it, in its [launch announcement](https://blog.google/innovation-and-ai/technology/ads/announcing-the-launch-of-the-new-ads-transparency-center/), as "a searchable hub of all ads served from verified advertisers." For anyone doing competitor research, that makes it the Google counterpart of the [Meta Ad Library](/blog/meta-ad-library-guide). This guide covers how to search it, how to read what it shows, where it falls short, and how to turn it into a weekly habit.
+Google lo lanzó en marzo de 2023 y lo describe, en su [anuncio de lanzamiento](https://blog.google/innovation-and-ai/technology/ads/announcing-the-launch-of-the-new-ads-transparency-center/), como un lugar donde se pueden buscar todos los anuncios de anunciantes verificados. Para quien investiga a la competencia, es el equivalente en Google de la [biblioteca de anuncios de Meta](/blog/meta-ad-library-guide). Esta guía explica cómo buscar, cómo leer lo que muestra, dónde se queda corto y cómo convertirlo en un hábito semanal.
 
-## What the Ads Transparency Center shows
+## Qué muestra el Centro de transparencia
 
-According to Google, the center lets you see:
+Según Google, permite ver:
 
-- **The ads an advertiser has run**, across Google's ad products.
-- **Which ads were shown in a certain region**, since you pick the country first.
-- **The last date an ad ran, and its format**: text, image or video.
+- **Los anuncios que ha corrido un anunciante** en los productos publicitarios de Google.
+- **Qué anuncios se mostraron en una región**, porque primero eliges el país.
+- **La última fecha en que se mostró un anuncio y su formato**: texto, imagen o video.
 
-Two more things make it useful for marketers:
+Hay dos cosas más que lo hacen útil para marketing:
 
-- **Verified advertisers.** Each advertiser account carries a "Verified" label when it went through Google's identity verification. You can tell the official brand account apart from resellers and agencies advertising the same products.
-- **Search by website.** You can search by domain, not only by advertiser name. A domain search pulls together every advertiser account whose ads point to that site. When we searched nike.com for the US, it returned roughly 10,000 ads from several Nike accounts, including regional entities.
+- **Anunciantes verificados.** Cada cuenta lleva una marca de verificación cuando pasó por la verificación de identidad de Google. Así distingues la cuenta oficial de la marca de los revendedores y agencias que anuncian los mismos productos.
+- **Búsqueda por web.** Puedes buscar por dominio, no solo por nombre del anunciante. Esa búsqueda junta todas las cuentas cuyos anuncios llevan a ese sitio. Cuando buscamos nike.com en Estados Unidos, devolvió cerca de 10.000 anuncios de varias cuentas de Nike, incluidas entidades regionales.
 
-Political ads have their own section, with more detail on who paid for them and who they were meant to reach.
+Los anuncios políticos tienen su propia sección, con más detalle sobre quién los pagó y a quién iban dirigidos.
 
-## How to search it, step by step
+## Cómo buscar, paso a paso
 
-1. Go to [adstransparency.google.com](https://adstransparency.google.com/).
-2. Set the **region** to the country you compete in. Results change a lot by country, because brands run different campaigns in each market.
-3. Type the competitor's **brand name or website** in the search box and pick it from the suggestions. Searching by website is usually the better choice: it catches every account sending traffic to that domain.
-4. Use the filters at the top of the results:
-   - **Date range**, from "any time" to a custom window.
-   - **Platform**, to see only Search, YouTube or other Google surfaces.
-   - **Format**: text, image or video.
-5. Click any ad to open its **details page**.
+1. Entra a [adstransparency.google.com](https://adstransparency.google.com/).
+2. Pon la **región** en el país donde compites. Los resultados cambian mucho por país, porque las marcas corren campañas distintas en cada mercado.
+3. Escribe el **nombre o la web** del competidor en el buscador y elígelo entre las sugerencias. Buscar por web suele ser lo mejor: atrapa todas las cuentas que mandan tráfico a ese dominio.
+4. Usa los filtros de la parte superior:
+   - **Fechas**, desde cualquier momento hasta un periodo a tu medida.
+   - **Plataforma**, para ver solo Búsqueda, YouTube u otras superficies de Google.
+   - **Formato**: texto, imagen o video.
+5. Haz clic en cualquier anuncio para abrir su **página de detalles**.
 
-## How to read an ad's details
+## Cómo leer los detalles de un anuncio
 
-The details page is short, but each field tells you something:
+La página de detalles es corta, pero cada campo dice algo:
 
-- **Advertiser name and verification.** Confirms who is paying for the ad.
-- **Region.** Where the ad was shown. A note reminds you that the information can vary by location.
-- **Last shown.** The most recent date the ad ran. If it's today or yesterday, the ad is live.
-- **Format.** Text ads point to Search campaigns; image ads to Display; video ads to YouTube.
-- **Variations.** Many ads show a count such as "1 of 7 variations". You can step through each version to see the headlines and descriptions the brand is rotating.
+- **Nombre del anunciante y verificación.** Confirma quién paga el anuncio.
+- **Región.** Dónde se mostró. Una nota recuerda que la información puede variar según el lugar.
+- **Última vez que se mostró.** La fecha más reciente. Si es hoy o ayer, el anuncio está al aire.
+- **Formato.** Los anuncios de texto apuntan a campañas de Búsqueda; los de imagen, a Display; los de video, a YouTube.
+- **Variaciones.** Muchos anuncios muestran un conteo como «1 de 7 variaciones». Puedes recorrer cada versión y ver los títulos y descripciones que rota la marca.
 
-Search ad variations are the gold mine here. They show the exact headlines a competitor writes for Google Search, and since Search ads are tied to keywords, the wording hints at what people are searching for when they see them.
+Las variaciones de los anuncios de Búsqueda son lo más valioso. Muestran los títulos exactos que un competidor escribe para Google y, como esos anuncios están atados a palabras clave, la redacción da pistas de qué busca la gente cuando los ve.
 
-## What the Ads Transparency Center won't tell you
+## Lo que el Centro de transparencia no te dice
 
-Like every ad library, it leaves out the numbers you would most like to see:
+Como toda biblioteca de anuncios, deja por fuera las cifras que más te gustaría ver:
 
-- **No spend for commercial ads.** Only political ads show spend information.
-- **No keywords.** You see the ad text, but not which keywords triggered it or how much the brand bids.
-- **No clicks or conversions.** You can't see how an ad performed.
-- **No targeting or impressions in most countries.** Ads shown in Europe, Türkiye and Brazil are the exception: Google adds audience categories and, after 90 days, a range of times shown.
-- **A last-shown date, not a start date, in the US.** The center tells you when an ad last ran, which is great for knowing what's live. To see a first-shown date, switch the region to a European country where the brand also advertises. Otherwise, check back over time.
-- **No landing page.** Ads in the center are not meant to be clicked through, according to [Google's FAQ](https://adstransparency.google.com/faq).
-- **No old ads.** Google keeps an ad for one year after it was last shown.
+- **No hay gasto de los anuncios comerciales.** Solo los políticos muestran información de gasto.
+- **No hay palabras clave.** Ves el texto, pero no qué palabras lo activaron ni cuánto puja la marca.
+- **No hay clics ni conversiones.** No puedes ver cómo rindió un anuncio.
+- **No hay segmentación ni impresiones en la mayoría de países.** Los anuncios mostrados en Europa, Turquía y Brasil son la excepción: Google añade categorías de audiencia y, después de 90 días, un rango de veces mostrado.
+- **En Estados Unidos muestra la última fecha, no la de inicio.** Sirve para saber qué está al aire. Para ver desde cuándo corre, cambia la región a un país europeo donde la marca también paute. Si no, vuelve a mirar cada cierto tiempo.
+- **No lleva a la página de destino.** Los anuncios del centro no están pensados para abrir su enlace, según las [preguntas frecuentes de Google](https://adstransparency.google.com/faq).
+- **No guarda anuncios viejos.** Google conserva un anuncio hasta un año después de la última vez que se mostró.
 
-## Four ways to use it for competitor research
+## Cuatro formas de usarlo para investigar a la competencia
 
-### 1. Read their Search ad copy
+### 1. Lee sus textos de Búsqueda
 
-Filter to text ads and step through the variations. Write down the offers, proof points and calls to action a competitor repeats. A message that shows up across many variations is one the brand believes in.
+Filtra por anuncios de texto y recorre las variaciones. Anota las ofertas, las pruebas y los llamados a la acción que repite. Un mensaje que aparece en muchas variaciones es uno en el que la marca cree.
 
-### 2. Map their YouTube creative
+### 2. Haz un mapa de sus videos de YouTube
 
-Filter to video ads to see what a competitor runs on YouTube. Note the length, the hook in the first seconds and the offer at the end. Videos that keep showing up week after week are the ones worth studying closely. The [YouTube ad library guide](/blog/youtube-ad-library-guide) goes through this step by step.
+Filtra por video para ver qué corre un competidor en YouTube. Anota la duración, el gancho de los primeros segundos y la oferta del final. Los videos que siguen apareciendo semana tras semana son los que vale la pena estudiar. La [guía de la biblioteca de anuncios de YouTube](/blog/youtube-ad-library-guide) lo explica paso a paso.
 
-### 3. Spot launches and seasonal pushes
+### 3. Detecta lanzamientos y temporadas
 
-Use the date filter to compare the ad count for a recent week with an earlier one. A sharp rise usually means a launch, a sale or a season like Black Friday. Over a year, you'll learn how early each competitor starts.
+Usa el filtro de fechas para comparar la cantidad de anuncios de una semana reciente con una anterior. Una subida fuerte suele ser un lanzamiento, una rebaja o una temporada como Black Friday. En un año sabrás qué tan temprano arranca cada competidor.
 
-### 4. Compare Google with Meta
+### 4. Compara Google con Meta
 
-Look up the same brand in the [Meta Ad Library](/blog/meta-ad-library-guide). Brands often say different things on each platform: direct offers on Google, where people are already searching, and broader storytelling on Instagram. The gap between the two tells you how they think about each channel.
+Busca la misma marca en la [biblioteca de anuncios de Meta](/blog/meta-ad-library-guide). Las marcas suelen decir cosas distintas en cada plataforma: ofertas directas en Google, donde la gente ya está buscando, y relatos más amplios en Instagram. La diferencia entre las dos te dice cómo piensan cada canal.
 
-## A 15-minute weekly routine
+## Una rutina semanal de 15 minutos
 
-1. Open the center, set your country, and search each main competitor by website.
-2. Filter the date range to the last 7 days to see what's live.
-3. Screenshot new ads and note their format and variation count.
-4. Record the approximate ad count for each brand.
-5. Note new offers, landing pages and formats.
+1. Abre el centro, pon tu país y busca cada competidor principal por su web.
+2. Filtra los últimos 7 días para ver lo que está al aire.
+3. Toma captura de los anuncios nuevos y anota su formato y sus variaciones.
+4. Registra la cantidad aproximada de anuncios de cada marca.
+5. Anota ofertas, páginas de destino y formatos nuevos.
 
-Because the US view shows the last-shown date rather than the start date, your own weekly notes are what reveal how long a message keeps running. A month of notes shows what each competitor tested and what it kept.
+Como en muchos países solo ves la última fecha y no la de inicio, tus notas semanales son las que revelan cuánto dura un mensaje. Un mes de notas muestra qué probó cada competidor y con qué se quedó.
 
-## When you need the full picture
+## Cuando necesitas el panorama completo
 
-Checking Google and Meta by hand works for a few brands. It gets slow when you want both platforms, plus TikTok, Instagram posts and the discounts in a competitor's online store, for several brands at once.
+Revisar Google y Meta a mano funciona con pocas marcas. Se vuelve lento cuando quieres las dos plataformas, más TikTok, las publicaciones de Instagram y los descuentos de la tienda en línea, para varias marcas a la vez.
 
-[REA Marketing](/) puts that in one report. Enter a brand and its website, choose one to three months, and you get its Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend, along with the plays you can copy. Your [first report is free](/signup).
+[REA Marketing](/) junta eso en un informe. Escribes una marca y su web, eliges de uno a tres meses y recibes sus anuncios de Meta y TikTok, su actividad en Instagram, sus descuentos y un estimado de su gasto semanal en anuncios, junto con las jugadas que puedes copiar. [Crea tu cuenta](/signup) para pedir el primero.
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### Is the Google Ads Transparency Center free?
+### ¿El Centro de transparencia de Google Ads es gratis?
 
-Yes. Anyone can use it without paying or running ads, at adstransparency.google.com.
+Sí. Cualquiera puede usarlo sin pagar ni tener anuncios, en adstransparency.google.com.
 
-### Can I see how much a competitor spends on Google Ads?
+### ¿Puedo ver cuánto gasta un competidor en Google Ads?
 
-No. Spend is only shown for political ads. For regular advertisers, the center shows the ads, their format and when they last ran.
+No. El gasto solo aparece en los anuncios políticos. Para los demás anunciantes, el centro muestra los anuncios, su formato y cuándo se vieron por última vez.
 
-### Can I see which keywords a competitor bids on?
+### ¿Puedo ver por qué palabras clave puja un competidor?
 
-No. The center shows the text of Search ads but not the keywords behind them. Paid SEO tools estimate keywords from search results instead.
+No. El centro muestra el texto de los anuncios de Búsqueda, pero no las palabras detrás. Las herramientas de SEO de pago las estiman a partir de los resultados de búsqueda.
 
-### Does it include YouTube ads?
+### ¿Incluye los anuncios de YouTube?
 
-Yes. Google built it to cover ads on Search, YouTube and Display. Filter by format or platform to see only video ads.
+Sí. Google lo hizo para cubrir los anuncios de Búsqueda, YouTube y Display. Filtra por formato o plataforma para ver solo los de video.
 
-### Can I see old ads, or only active ones?
+### ¿Puedo ver anuncios viejos o solo los activos?
 
-You can set the date range to "any time" and see past ads along with live ones, up to one year after an ad was last shown. Each ad shows the last date it was shown, so you can tell which ones are still running.
+Puedes dejar las fechas en cualquier momento y ver anuncios pasados junto con los activos, hasta un año después de la última vez que se mostraron. Cada uno trae su última fecha, así sabes cuáles siguen corriendo.
 
-### Why does a brand show several advertiser accounts?
+### ¿Por qué una marca aparece con varias cuentas de anunciante?
 
-Large brands often advertise through separate accounts per country or business unit, and agencies or retailers may run ads pointing to the same site. Searching by website groups them all; you can then filter by individual advertiser.
+Las marcas grandes suelen pautar con cuentas separadas por país o unidad de negocio, y las agencias o tiendas pueden correr anuncios que llevan al mismo sitio. Buscar por web las agrupa; después puedes filtrar por anunciante.

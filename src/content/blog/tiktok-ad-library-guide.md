@@ -1,114 +1,114 @@
 ---
-title: "TikTok Ad Library: How to Find Any Brand's TikTok Ads"
-description: "How to use the TikTok Ad Library and Creative Center Top Ads to find competitor TikTok ads, what each tool shows, where it falls short, and a weekly routine."
+title: "Biblioteca de anuncios de TikTok: cómo ver los de una marca"
+description: "Cómo usar la biblioteca de anuncios de TikTok y los Top Ads del Creative Center para ver los anuncios de tu competencia, con sus límites y una rutina."
 date: 2026-12-15
-keyword: tiktok ad library
-tags: [TikTok ads, Competitor research, Guides]
+keyword: biblioteca de anuncios de tiktok
+tags: [Anuncios de TikTok, Análisis de competencia, Guías]
 author: REA Marketing
 ---
 
-The **TikTok Ad Library** is a public search tool that lists ads shown on TikTok, by advertiser name or keyword. It is part of TikTok's Commercial Content Library, and you don't need an account to use it. But it covers fewer countries than Meta's library, so many marketers end up using a second tool, the Creative Center's Top Ads, to see what works on TikTok.
+La **biblioteca de anuncios de TikTok** es un buscador público que lista los anuncios mostrados en la plataforma, por anunciante o por palabra clave. Forma parte de la biblioteca de contenido comercial de TikTok y no necesitas una cuenta para usarla. Pero cubre menos países que la de Meta, así que muchos equipos terminan usando una segunda herramienta, los Top Ads del Creative Center, para ver qué funciona en TikTok.
 
-This guide explains what each tool shows, how to search them step by step, how to read what you find, and where both fall short. At the end you get a short weekly routine. If you also research Facebook and Instagram, the equivalent is the [Meta Ad Library](/blog/meta-ad-library-guide), and for Google there is the [Google Ads Transparency Center](/blog/google-ads-transparency-center-guide).
+Esta guía explica qué muestra cada herramienta, cómo buscar paso a paso, cómo leer lo que encuentres y dónde se quedan cortas las dos. Al final hay una rutina semanal corta. Si también investigas Facebook e Instagram, el equivalente es la [biblioteca de anuncios de Meta](/blog/meta-ad-library-guide), y para Google está el [Centro de transparencia de Google Ads](/blog/google-ads-transparency-center-guide).
 
-## Two tools, two different jobs
+## Dos herramientas, dos trabajos distintos
 
-TikTok gives you two places to look at ads. They answer different questions.
+TikTok te da dos lugares para mirar anuncios. Responden preguntas distintas.
 
-| | Commercial Content Library (Ad Library) | Creative Center Top Ads |
-|---|---|---|
-| Where | library.tiktok.com | ads.tiktok.com, Creative Center |
-| Question it answers | What ads is this advertiser running? | What are the best-performing ads in this region and industry? |
-| Search by | Advertiser name or keyword | Product or keyword, region, industry, objective |
-| Coverage | Launched with European data only | Regions you can pick in the dashboard |
-| Login | Open to anyone | Log in to see more than five ads |
+|                       | Biblioteca de anuncios               | Top Ads del Creative Center                                  |
+| --------------------- | ------------------------------------ | ------------------------------------------------------------ |
+| Dónde                 | library.tiktok.com                   | ads.tiktok.com, Creative Center                              |
+| Pregunta que responde | ¿Qué anuncios corre este anunciante? | ¿Cuáles son los mejores anuncios de esta región e industria? |
+| Cómo se busca         | Anunciante o palabra clave           | Producto o palabra clave, región, industria, objetivo        |
+| Cobertura             | Nació solo con datos de Europa       | Las regiones que se pueden elegir en el tablero              |
+| Inicio de sesión      | Abierta para cualquiera              | Hay que entrar para ver más de cinco anuncios                |
 
-The library is built for transparency. TikTok [announced it in July 2023](https://newsroom.tiktok.com/tiktoks-research-api-and-commercial-content-library?lang=en-GB) as a searchable database with information about paid ads and their metadata, such as the creative, the dates the ad ran, the main targeting parameters (for example age and gender) and the number of people served the ad. At launch, TikTok said "only data from Europe is available" and that it planned to add more countries later.
+La biblioteca está hecha para la transparencia. TikTok la [anunció en julio de 2023](https://newsroom.tiktok.com/tiktoks-research-api-and-commercial-content-library?lang=en-GB) como una base con información de los anuncios pagados: la pieza, las fechas en que corrió, los principales criterios de segmentación (por ejemplo, edad y género) y la cantidad de personas a las que llegó. En el lanzamiento dijo que solo había datos de Europa y que planeaba sumar más países.
 
-Top Ads is built for inspiration. According to TikTok's [Top Ads help page](https://ads.tiktok.com/help/article/top-ads?lang=en), it is a collection of high-performing creatives, and every ad featured there has been authorized by its advertiser inside TikTok Ads Manager. That means it is a curated list of winners, not a complete record of what a brand runs.
+Top Ads está hecho para la inspiración. Según la [página de ayuda de TikTok](https://ads.tiktok.com/help/article/top-ads?lang=en), es una colección de piezas con buen rendimiento, y cada anuncio que aparece fue autorizado por su anunciante en TikTok Ads Manager. Es decir, es una lista curada de ganadores, no un registro completo de lo que corre una marca.
 
-## How to search the TikTok Ad Library
+## Cómo buscar en la biblioteca de anuncios de TikTok
 
-1. Go to [library.tiktok.com/ads](https://library.tiktok.com/ads).
-2. Choose the ad target country from the dropdown. The dropdown shows which countries have data today, so check it before you plan research around a market.
-3. Set the ad published date range. The default is the last 30 days; widen it to see older ads.
-4. Type an advertiser name or a keyword and press Search.
-5. Open an ad to see its details.
+1. Entra a [library.tiktok.com/ads](https://library.tiktok.com/ads).
+2. Elige el país en la lista. Esa lista muestra qué países tienen datos hoy, así que revísala antes de planear una investigación sobre un mercado.
+3. Ajusta las fechas de publicación. Por defecto son los últimos 30 días; amplíalas para ver anuncios más viejos.
+4. Escribe un anunciante o una palabra clave y busca.
+5. Abre un anuncio para ver sus detalles.
 
-Two practical notes. First, the search box takes a keyword as well as an advertiser name, so you can try a product category and see which brands show up. Second, brands often advertise under several advertiser names (a parent company, a regional entity, an agency), so try variations of the brand name.
+Dos notas prácticas. Primero, el buscador acepta palabras clave además de anunciantes, así que puedes probar una categoría de producto y ver qué marcas aparecen. Segundo, las marcas suelen pautar con varios nombres (la empresa matriz, una entidad regional, una agencia), así que prueba variaciones.
 
-## What you can learn from each ad
+## Qué puedes aprender de cada anuncio
 
-Open a result and look at these items:
+Abre un resultado y mira esto:
 
-- **The creative.** Watch the video with sound. Note the hook in the first two seconds, the format (talking head, product demo, creator style, slideshow) and the call to action.
-- **Dates.** The first and last dates shown tell you how long a message has run. An ad that stays up for weeks is usually earning its place.
-- **Targeting parameters.** The library lists the main targeting used, such as age and gender, which hints at who the brand wants to reach.
-- **Reach.** The number of people served shows how much weight the brand puts behind a message.
+- **La pieza.** Ve el video con sonido. Anota el gancho de los dos primeros segundos, el formato (persona hablando, demostración, estilo creador, fotos en secuencia) y el llamado a la acción.
+- **Las fechas.** La primera y la última te dicen cuánto lleva un mensaje. Un anuncio que dura semanas suele estarse ganando su lugar.
+- **La segmentación.** La biblioteca lista los criterios principales, como edad y género, que dan una pista de a quién quiere llegar la marca.
+- **El alcance.** La cantidad de personas muestra cuánto peso le pone la marca a un mensaje.
 
-Compare ads within one advertiser. If you find ten ads with the same offer but different hooks, the brand is testing that offer. If one ad has run for months while others disappear in a week, the long runner is probably the winner.
+Compara los anuncios de un mismo anunciante. Si encuentras diez con la misma oferta y ganchos distintos, está probando esa oferta. Si uno lleva meses mientras los demás desaparecen en una semana, el que dura es probablemente el ganador.
 
-## How to use Creative Center Top Ads
+## Cómo usar los Top Ads del Creative Center
 
-Top Ads works differently, because you start from a market rather than a brand.
+Top Ads funciona distinto, porque partes de un mercado y no de una marca.
 
-1. Open the Creative Center and click Log in. TikTok's [Top Ads dashboard guide](https://ads.tiktok.com/help/article/how-to-use-the-top-ads-dashboard?lang=en) notes that without logging in you see only five ads.
-2. Click the Inspiration tab and choose Top Ads.
-3. Search for a product or keyword, or filter by region, industry, campaign objective, likes and time frame. The desktop version adds ad language and ad format filters.
-4. Sort by reach, click-through rate, 2-second view rate or 6-second view rate. On desktop you can also sort by conversion rate and likes.
-5. Click See Analytics on an ad to see a graph of relative performance, second by second, which helps you find the moment where engagement peaks.
+1. Abre el Creative Center e inicia sesión. La [guía del tablero](https://ads.tiktok.com/help/article/how-to-use-the-top-ads-dashboard?lang=en) de TikTok aclara que sin iniciar sesión solo ves cinco anuncios.
+2. Entra a la pestaña de inspiración y elige Top Ads.
+3. Busca un producto o palabra clave, o filtra por región, industria, objetivo de campaña, «me gusta» y periodo. La versión de escritorio añade idioma y formato.
+4. Ordena por alcance, tasa de clics, tasa de vistas de 2 segundos o de 6 segundos. En escritorio también puedes ordenar por tasa de conversión y «me gusta».
+5. Abre las analíticas de un anuncio para ver una gráfica de su rendimiento relativo segundo a segundo, que ayuda a encontrar el momento de mayor interés.
 
-The second-by-second graph is the most useful feature. It shows where viewers stay and where they leave, so you can copy structure instead of just imitating the look.
+La gráfica segundo a segundo es lo más útil. Muestra dónde se queda la gente y dónde se va, así puedes copiar la estructura en lugar de imitar solo la apariencia.
 
-Remember the filter: these are ads that met TikTok's performance thresholds and whose advertisers authorized them to appear. A brand's weaker ads, and ads from brands that did not opt in, will not be there.
+Recuerda el filtro: son anuncios que cumplieron los umbrales de TikTok y cuyos anunciantes autorizaron mostrarlos. Los anuncios flojos de una marca, y los de marcas que no dieron permiso, no estarán.
 
-## What neither tool tells you
+## Lo que ninguna de las dos te dice
 
-Be clear about the limits before you draw conclusions:
+Ten claros los límites antes de sacar conclusiones:
 
-- **Spend.** Neither tool gives a campaign budget or a cost per result for a competitor.
-- **Sales.** You see what a brand shows, not whether it sold. Reach and click-through rate in Top Ads are relative measures, not business results.
-- **Coverage.** The Ad Library has been centered on Europe, so for a brand that only advertises elsewhere, it may show nothing. Absence in the library does not prove a brand is not advertising.
-- **Organic content.** The ad tools do not show a brand's regular TikTok posts. A creator video the brand did not pay for will not appear.
-- **Other channels.** A brand's TikTok activity only makes sense next to its Meta ads, its email and its pricing.
+- **El gasto.** Ninguna da el presupuesto ni el costo por resultado de un competidor.
+- **Las ventas.** Ves lo que muestra una marca, no si vendió. El alcance y la tasa de clics de Top Ads son medidas relativas, no resultados de negocio.
+- **La cobertura.** La biblioteca se ha centrado en Europa, así que para una marca que solo pauta en otro lugar puede no mostrar nada. Que no aparezca no prueba que no esté pautando.
+- **El contenido orgánico.** Las herramientas de anuncios no muestran las publicaciones normales de una marca. Tampoco aparecerá un video de un creador que la marca no pagó por impulsar.
+- **Los demás canales.** La actividad en TikTok solo tiene sentido junto a los anuncios de Meta, el correo y los precios.
 
-## A 20-minute weekly routine
+## Una rutina semanal de 20 minutos
 
-1. List your five main competitors and the name variations each advertises under.
-2. Search each in the Ad Library for the last 7 days, if your market is covered.
-3. Open Top Ads for your region and industry and sort by reach, then by click-through rate.
-4. Save the three creatives you would test yourself. Write down the hook, the format and the offer.
-5. Note which offers repeat across competitors. Repeated offers usually mean a seasonal push.
-6. After four weeks, compare your notes: which hooks lasted, which formats appeared, and when volume went up.
+1. Haz una lista de tus cinco competidores principales y los nombres con los que pauta cada uno.
+2. Busca cada uno en la biblioteca con los últimos 7 días, si tu mercado está cubierto.
+3. Abre Top Ads en tu región e industria y ordena por alcance y luego por tasa de clics.
+4. Guarda las tres piezas que probarías tú. Anota el gancho, el formato y la oferta.
+5. Anota qué ofertas se repiten entre competidores. Suelen indicar un empujón de temporada.
+6. A las cuatro semanas compara tus notas: qué ganchos duraron, qué formatos aparecieron y cuándo subió el volumen.
 
-## When you need the full picture
+## Cuando necesitas el panorama completo
 
-Doing this by hand works for a few brands. It gets slow when you want TikTok ads next to the same brand's Meta ads, Instagram posts and store discounts, for several competitors at once.
+Hacerlo a mano funciona con pocas marcas. Se vuelve lento cuando quieres ver los anuncios de TikTok junto a los de Meta, las publicaciones de Instagram y los descuentos de la tienda, para varios competidores a la vez.
 
-[REA Marketing](/) puts it in one report. Enter a brand and its website, choose one to three months, and you get its Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend, plus the plays you can copy. Your [first report is free](/signup).
+[REA Marketing](/) lo junta en un informe. Escribes una marca y su web, eliges de uno a tres meses y recibes sus anuncios de Meta y TikTok, su actividad en Instagram, sus descuentos y un estimado de su gasto semanal en anuncios, más las jugadas que puedes copiar. [Crea tu cuenta](/signup) para pedir el primero.
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### Is the TikTok Ad Library free?
+### ¿La biblioteca de anuncios de TikTok es gratis?
 
-Yes. Anyone can search it at library.tiktok.com without a TikTok account or an ad account.
+Sí. Cualquiera puede buscar en library.tiktok.com sin cuenta de TikTok ni cuenta publicitaria.
 
-### Which countries does the TikTok Ad Library cover?
+### ¿Qué países cubre?
 
-It launched in 2023 with European data only, and TikTok said it planned to add more countries. Use the country dropdown on the page to see what is available now.
+Se lanzó en 2023 solo con datos de Europa, y TikTok dijo que planeaba sumar más países. Usa la lista de países de la página para ver qué hay disponible hoy.
 
-### Can I see how much a competitor spends on TikTok ads?
+### ¿Puedo ver cuánto gasta un competidor en anuncios de TikTok?
 
-No. The library shows the creative, dates, targeting and reach, but not budget. You can estimate spend from how long and how widely an ad runs, but that is an estimate.
+No. La biblioteca muestra la pieza, las fechas, la segmentación y el alcance, pero no el presupuesto. Puedes estimarlo según cuánto y qué tan amplio corre un anuncio, pero es un estimado.
 
-### What is the difference between the TikTok Ad Library and the Creative Center?
+### ¿Qué diferencia hay entre la biblioteca de anuncios y el Creative Center?
 
-The Ad Library lists the ads of a specific advertiser, for transparency. The Creative Center's Top Ads shows high-performing ads by region and industry, for inspiration. Use the first to monitor competitors and the second to find ideas.
+La biblioteca lista los anuncios de un anunciante concreto, por transparencia. Los Top Ads del Creative Center muestran anuncios con buen rendimiento por región e industria, como inspiración. Usa la primera para vigilar competidores y el segundo para sacar ideas.
 
-### Do I need to log in to see Top Ads?
+### ¿Tengo que iniciar sesión para ver Top Ads?
 
-You can open it without logging in, but you will see only five ads. Log in to browse the full dashboard.
+Puedes abrirlo sin entrar, pero solo verás cinco anuncios. Inicia sesión para recorrer el tablero completo.
 
-### Can I see all of a brand's TikTok ads in Top Ads?
+### ¿Top Ads muestra todos los anuncios de una marca?
 
-No. Top Ads only includes ads that met TikTok's performance thresholds and that the advertiser authorized to appear there.
+No. Solo incluye los que cumplieron los umbrales de rendimiento de TikTok y que el anunciante autorizó mostrar ahí.

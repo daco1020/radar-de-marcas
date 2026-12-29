@@ -1,143 +1,143 @@
 ---
-title: "Competitor Marketing Analysis: A Real Example With 8 Brands"
-description: "A real competitor marketing analysis example: eight fashion retailers before Black Friday 2026, their ads, timing, social posts and spend, and the lessons."
+title: "Análisis de marketing de la competencia: ejemplo con 8 marcas"
+description: "Un ejemplo real de análisis de marketing de la competencia: ocho tiendas de moda antes de Black Friday 2026, sus anuncios, fechas, redes y gasto."
 date: 2026-12-23
-keyword: competitor marketing analysis
-tags: [Competitor research, Case study, Black Friday]
+keyword: análisis de marketing de la competencia
+tags: [Análisis de competencia, Caso de estudio, Black Friday]
 author: REA Marketing
 ---
 
-A competitor marketing analysis compares what rival brands do to win the same customers: which ads they run, when they push, what they post and roughly what it costs them. The fastest way to learn how to do one is to read a finished example, so this article walks through a real one.
+Un análisis de marketing de la competencia compara lo que hacen las marcas rivales para ganarse a los mismos clientes: qué anuncios corren, cuándo empujan, qué publican y cuánto les cuesta más o menos. La forma más rápida de aprender a hacerlo es leer uno terminado, así que este artículo recorre uno real.
 
-We ran a **competitor marketing analysis** on eight fashion retailers in Colombia for October and November 2026, the run-up to Black Friday. Every number below comes from public evidence (ad libraries, public Instagram and TikTok profiles, store websites) read on November 24, 2026, three days before Black Friday. You'll see the questions we asked, the table we built, what the data said, and the decisions a competing brand could take from it.
+Hicimos un **análisis de marketing de la competencia** de ocho tiendas de moda en Colombia en octubre y noviembre de 2026, la antesala de Black Friday. Todas las cifras de abajo vienen de evidencia pública (bibliotecas de anuncios, perfiles públicos de Instagram y TikTok, tiendas en línea) leída el 24 de noviembre de 2026, tres días antes de Black Friday. Vas a ver las preguntas que hicimos, la tabla que armamos, lo que dijeron los datos y las decisiones que podría tomar una marca que compite con ellas.
 
-## The setup: who, when and which questions
+## El planteamiento: quiénes, cuándo y qué preguntas
 
-The market is Colombian fashion retail. The brands are ELA, Koaj, Mattelsa, Rifle, Seven Seven, Stop Jeans and Studio F, plus the department store chain Éxito as a large reference point. They sell to overlapping customers, and all of them run sales around Black Friday, which fell on November 27, 2026.
+El mercado es la moda en Colombia. Las marcas son ELA, Koaj, Mattelsa, Rifle, Seven Seven, Stop Jeans y Studio F, más la cadena de almacenes Éxito como punto de referencia grande. Les venden a clientes que se cruzan y todas hacen rebajas alrededor de Black Friday, que cayó el 27 de noviembre de 2026.
 
-The window is September 25 to November 24, 2026, compared with the same weeks of 2025. Two months is long enough to see a build-up and short enough to stay focused on one season.
+La ventana va del 25 de septiembre al 24 de noviembre de 2026, comparada con las mismas semanas de 2025. Dos meses alcanzan para ver la preparación y son pocos para mantener el foco en una sola temporada.
 
-We asked five questions, the same ones from our [one-afternoon competitive analysis method](/blog/competitive-analysis-marketing):
+Hicimos cinco preguntas, las mismas de nuestro [método para analizar a la competencia en una tarde](/blog/competitive-analysis-marketing):
 
-1. How many ads does each brand have running on Meta, and in which formats?
-2. What do those ads say: seasonal sale, discount, new collection or brand message?
-3. When did each brand switch its seasonal push on?
-4. How did its organic Instagram activity compare with last year?
-5. Roughly how much did it spend on visible marketing?
+1. ¿Cuántos anuncios tiene cada marca en Meta y en qué formatos?
+2. ¿Qué dicen esos anuncios: rebaja de temporada, descuento, colección nueva o mensaje de marca?
+3. ¿Cuándo prendió cada marca su empujón de temporada?
+4. ¿Cómo se compara su actividad en Instagram con la del año pasado?
+5. ¿Cuánto gastó, más o menos, en marketing visible?
 
-## Where the evidence came from
+## De dónde salió la evidencia
 
-Each source answers one question, and each has limits you should know before you trust a number.
+Cada fuente responde una pregunta, y cada una tiene límites que conviene conocer antes de confiar en un número.
 
-- **Meta Ad Library.** According to [Meta's Transparency Center](https://transparency.meta.com/researchtools/ad-library-tools/), people can search all active ads running across Meta's products. Outside the EU, the UK and Brazil, a regular commercial ad drops out of view once it stops, so the library shows the present, not the past. That is why we have no Meta ad counts for 2025. Our [Meta Ad Library guide](/blog/meta-ad-library-guide) explains each field.
-- **TikTok.** Boosted videos and creator posts that mention each brand, with their view counts. See the [TikTok Ad Library guide](/blog/tiktok-ad-library-guide) for how to look them up.
-- **Google Ads Transparency Center.** Useful to confirm a brand advertises on Search and YouTube, but it gives no budget, so we counted Google ads only as units. Our [Google Ads Transparency Center guide](/blog/google-ads-transparency-center-guide) covers it.
-- **Public Instagram profiles.** Posts per period and median views, for 2026 and 2025.
-- **Store websites.** The homepage message and the sale section on the day we read them.
+- **Biblioteca de anuncios de Meta.** Según el [Centro de transparencia de Meta](https://transparency.meta.com/researchtools/ad-library-tools/), se pueden buscar todos los anuncios activos en sus productos. Fuera de la Unión Europea, el Reino Unido y Brasil, un anuncio comercial común desaparece cuando se detiene, así que la biblioteca muestra el presente y no el pasado. Por eso no tenemos conteos de Meta de 2025. Nuestra [guía de la biblioteca de Meta](/blog/meta-ad-library-guide) explica cada campo.
+- **TikTok.** Videos impulsados y publicaciones de creadores que mencionan a cada marca, con sus vistas. Mira la [guía de la biblioteca de anuncios de TikTok](/blog/tiktok-ad-library-guide) para saber cómo buscarlos.
+- **Centro de transparencia de Google Ads.** Sirve para confirmar que una marca pauta en Búsqueda y YouTube, pero no da presupuesto, así que contamos los anuncios de Google solo como unidades. Lo explica nuestra [guía del Centro de transparencia](/blog/google-ads-transparency-center-guide).
+- **Perfiles públicos de Instagram.** Publicaciones por periodo y mediana de vistas, en 2026 y 2025.
+- **Tiendas en línea.** El mensaje de la página de inicio y la sección de rebajas el día en que las leímos.
 
-## The comparison table
+## La tabla comparativa
 
-This is the core output of any competitor marketing analysis: one row per brand, the same columns for everyone. "Peak day" is the day with the most new Meta ads.
+Este es el resultado central de cualquier análisis de marketing de la competencia: una fila por marca y las mismas columnas para todas. «Día pico» es el día con más anuncios nuevos en Meta.
 
-| Brand | Active Meta ads | Seasonal ads | Peak day (new ads) | Instagram posts 2026 vs 2025 | Boosted TikTok videos |
-|---|---|---|---|---|---|
-| Éxito | 304 | 107 | Nov 20 (83) | 110 vs 112 | 0 |
-| Seven Seven | 92 | 14 | Nov 17 (47) | 41 vs 65 | 10 |
-| Koaj | 64 | 33 | Nov 23 (28) | 63 vs 28 | 0 |
-| Stop Jeans | 42 | 6 | Nov 23 (12) | 58 vs 49 | 0 |
-| Studio F | 34 | 3 | Nov 15 (6) | 57 vs 80 | 0 |
-| Rifle | 27 | 22 | Nov 23 (18) | 67 vs 80 | 9 |
-| Mattelsa | 19 | 0 | Nov 20 (9) | 71 vs 106 | 1 |
-| ELA | 17 | 3 | Nov 23 (7) | 66 vs 71 | 1 |
+| Marca       | Anuncios activos en Meta | De temporada | Día pico (nuevos) | Publicaciones en Instagram 2026 y 2025 | Videos impulsados en TikTok |
+| ----------- | ------------------------ | ------------ | ----------------- | -------------------------------------- | --------------------------- |
+| Éxito       | 304                      | 107          | 20 nov (83)       | 110 y 112                              | 0                           |
+| Seven Seven | 92                       | 14           | 17 nov (47)       | 41 y 65                                | 10                          |
+| Koaj        | 64                       | 33           | 23 nov (28)       | 63 y 28                                | 0                           |
+| Stop Jeans  | 42                       | 6            | 23 nov (12)       | 58 y 49                                | 0                           |
+| Studio F    | 34                       | 3            | 15 nov (6)        | 57 y 80                                | 0                           |
+| Rifle       | 27                       | 22           | 23 nov (18)       | 67 y 80                                | 9                           |
+| Mattelsa    | 19                       | 0            | 20 nov (9)        | 71 y 106                               | 1                           |
+| ELA         | 17                       | 3            | 23 nov (7)        | 66 y 71                                | 1                           |
 
-"Seasonal ads" are ads whose main message is the Black Friday sale. The rest are classified as discount, new collection or brand messages.
+«De temporada» son los anuncios cuyo mensaje principal es la rebaja de Black Friday. Los demás se clasifican como descuento, colección nueva o mensaje de marca.
 
-## What the analysis found
+## Lo que encontró el análisis
 
-### 1. Almost everyone waited until the last ten days
+### 1. Casi todas esperaron a los últimos diez días
 
-Six of the eight brands had their biggest day of new Meta ads between November 20 and November 23. Koaj, Rifle, Stop Jeans and ELA all peaked on November 23, four days before Black Friday. Koaj added 28 new ads that day, close to half its active total.
+Seis de las ocho marcas tuvieron su día con más anuncios nuevos en Meta entre el 20 y el 23 de noviembre. Koaj, Rifle, Stop Jeans y ELA llegaron a su pico el 23, cuatro días antes de Black Friday. Koaj sumó ese día 28 anuncios nuevos, casi la mitad de sus activos.
 
-Seven Seven was the exception. It started its "Black Days" early, put 47 new ads live on November 17 and ran the sale from November 20 to 23, with up to 70% off selected items. It also ran cart-recovery ads ("give your cart a second chance") that sent people straight to its Black Days page. By the time the others peaked, Seven Seven's sale was already ending.
+Seven Seven fue la excepción. Empezó temprano sus «Black Days», puso 47 anuncios nuevos el 17 de noviembre y corrió la rebaja del 20 al 23, con hasta 70% en productos seleccionados. También usó anuncios para recuperar carritos que llevaban directo a su página de Black Days. Cuando las demás llegaron a su pico, la rebaja de Seven Seven ya estaba terminando.
 
-**The lesson:** when every competitor crowds into the same four days, an early sale gets cheaper attention. If you can't move earlier, at least know the date your rivals switch on.
+**La lección:** cuando todos los competidores se amontonan en los mismos cuatro días, una rebaja temprana consigue atención más barata. Si no puedes moverte antes, al menos conoce la fecha en que arrancan tus rivales.
 
-### 2. Ad volume is a strategy choice, not a size signal
+### 2. El volumen de anuncios es una decisión de estrategia, no una señal de tamaño
 
-Éxito had 304 active Meta ads, but 246 of them were dynamic creative ads, where Meta assembles combinations of images and text automatically. Seven Seven's 92 ads were mostly dynamic creative (63) and catalog ads (27). High counts often mean automation, not 300 hand-made ideas.
+Éxito tenía 304 anuncios activos en Meta, pero 246 eran de contenido dinámico, donde Meta arma solo las combinaciones de imagen y texto. Los 92 de Seven Seven eran sobre todo de contenido dinámico (63) y de catálogo (27). Un número alto muchas veces significa automatización, no 300 ideas hechas a mano.
 
-Rifle took the opposite route: 27 ads, 22 of them about the season, with 10 videos and 12 images. Fewer ads, one clear message.
+Rifle tomó el camino contrario: 27 anuncios, 22 de ellos de temporada, con 10 videos y 12 imágenes. Menos anuncios y un solo mensaje claro.
 
-**The lesson:** count formats, not only ads. A brand with 90 automated variations and a brand with 25 videos are making different bets, and you compete with them differently.
+**La lección:** cuenta formatos, no solo anuncios. Una marca con 90 variaciones automáticas y otra con 25 videos hacen apuestas distintas, y se compite con ellas de forma distinta.
 
-### 3. Some brands moved the season to paid ads and left Instagram quiet
+### 3. Algunas marcas llevaron la temporada a la pauta y dejaron Instagram callado
 
-Seven Seven ran its whole Black Days push in ads: it posted nothing about the sale on its Instagram feed in the window, and it published 41 posts against 65 a year earlier. Its median Instagram views fell from 17,280 to 8,535. Mattelsa, Studio F and Koaj also had no seasonal posts on Instagram by November 24.
+Seven Seven hizo todo su empujón de Black Days con anuncios: no publicó nada de la rebaja en su Instagram durante la ventana, y sacó 41 publicaciones frente a 65 un año antes. Su mediana de vistas bajó de 17.280 a 8.535. Mattelsa, Studio F y Koaj tampoco tenían publicaciones de temporada en Instagram al 24 de noviembre.
 
-Koaj went the other way on volume: 63 Instagram posts against 28 in 2025, with eight creator collaborations. Even so, its median views fell from about 530,000 to about 56,000: more posts did not buy more reach.
+Koaj fue al revés en volumen: 63 publicaciones frente a 28 en 2025, con ocho colaboraciones con creadores. Aun así, su mediana de vistas cayó de unas 530.000 a unas 56.000: publicar más no le compró más alcance.
 
-**The lesson:** a competitor that goes quiet on organic social during a sale is leaving the feed to you. A competitor that doubles its posting may be compensating for weaker reach.
+**La lección:** un competidor que se calla en redes durante una rebaja te está dejando el espacio. Uno que duplica sus publicaciones puede estar compensando un alcance más débil.
 
-### 4. TikTok was where the cheap reach was
+### 4. El alcance barato estaba en TikTok
 
-Mattelsa had only 19 active Meta ads and none of them about Black Friday, but one boosted TikTok video passed 8.5 million views. Rifle's nine boosted TikTok videos added up to about 4.4 million views, and Seven Seven's ten reached about 1.1 million. Brands that only watched each other's Meta ads would have missed most of this.
+Mattelsa tenía solo 19 anuncios activos en Meta y ninguno sobre Black Friday, pero un video impulsado en TikTok pasó de 8,5 millones de vistas. Los nueve videos impulsados de Rifle sumaron cerca de 4,4 millones, y los diez de Seven Seven, cerca de 1,1 millones. Las marcas que solo se miraban los anuncios de Meta entre sí se habrían perdido casi todo esto.
 
-**The lesson:** never stop a competitor analysis at one ad library. Check TikTok and creator posts before you decide a competitor is "not investing".
+**La lección:** nunca pares un análisis en una sola biblioteca. Revisa TikTok y las publicaciones de creadores antes de decidir que un competidor «no está invirtiendo».
 
-### 5. Visible spend clustered in a narrow band
+### 5. El gasto visible se concentró en una franja estrecha
 
-No platform shows commercial ad spend, so we estimated it: active ads multiplied by the days each one ran and a reference daily rate for Colombia, plus estimated costs for owned posts and creator collaborations. Google ads, discounts and email were left out.
+Ninguna plataforma muestra el gasto comercial, así que lo estimamos: anuncios activos por los días que corrió cada uno y por una tarifa diaria de referencia para Colombia, más costos estimados de publicaciones propias y colaboraciones con creadores. Quedaron por fuera Google Ads, los descuentos y el correo.
 
-For the two months, the midpoints were about USD 115,000 for Éxito, USD 72,000 for Koaj, and between USD 46,000 and USD 56,000 for each of the other six. Each estimate carries a wide range: Seven Seven's midpoint of about USD 49,000 sits inside a range of roughly USD 17,000 to USD 132,000. Treat these numbers as a ranking, not an invoice. Our article on [finding competitor ads](/blog/competitor-ads-find-and-analyze) explains which signals feed an estimate like this.
+En los dos meses, los puntos medios fueron de unos USD 115.000 para Éxito, USD 72.000 para Koaj y entre USD 46.000 y USD 56.000 para cada una de las otras seis. Cada estimado tiene un rango amplio: el punto medio de Seven Seven, de unos USD 49.000, está dentro de un rango de USD 17.000 a USD 132.000. Toma estas cifras como un orden, no como una factura. Nuestro artículo sobre [los anuncios de la competencia](/blog/competitor-ads-find-and-analyze) explica qué señales alimentan un estimado así.
 
-**The lesson:** six of the eight competitors spent at a similar level. In a market like that, timing and message decide more than budget.
+**La lección:** seis de los ocho competidores gastaron en un nivel parecido. En un mercado así, la fecha y el mensaje deciden más que el presupuesto.
 
-## Turning findings into decisions
+## De los hallazgos a las decisiones
 
-A competitor marketing analysis is only finished when it changes a plan. If you were a ninth fashion brand in this market, the evidence above points to four concrete moves:
+Un análisis de marketing de la competencia solo está terminado cuando cambia un plan. Si fueras la novena marca de moda de este mercado, la evidencia apunta a cuatro jugadas concretas:
 
-1. **Start the seasonal push a week before the crowd.** Most rivals peaked between November 20 and 23. Launching sale ads around November 13 to 15 gives you a quieter week on Meta.
-2. **Pick one format bet.** Either match the automated volume of Seven Seven and Éxito with dynamic catalog ads, or do what Rifle did and run a small set of strong seasonal videos.
-3. **Own the organic feed during the sale.** Several competitors posted nothing seasonal on Instagram. Post the offer there and keep it pinned.
-4. **Budget for TikTok boosts and creators.** The biggest single reach in this set came from one boosted TikTok video, not from the brand with the most ads.
+1. **Empieza la temporada una semana antes que el resto.** Casi todos los rivales llegaron a su pico entre el 20 y el 23 de noviembre. Lanzar anuncios de rebaja alrededor del 13 al 15 te da una semana más tranquila en Meta.
+2. **Haz una sola apuesta de formato.** O igualas el volumen automatizado de Seven Seven y Éxito con anuncios de catálogo dinámico, o haces como Rifle y corres un grupo pequeño de videos de temporada fuertes.
+3. **Quédate con Instagram durante la rebaja.** Varios competidores no publicaron nada de temporada. Publica la oferta y déjala fijada.
+4. **Reserva presupuesto para impulsar en TikTok y trabajar con creadores.** El mayor alcance individual del grupo salió de un solo video impulsado, no de la marca con más anuncios.
 
-Write each move next to the evidence that supports it. When someone asks why you started early, you can point to the peak-day column.
+Escribe cada jugada junto a la evidencia que la sostiene. Cuando alguien pregunte por qué empezaste antes, puedes señalar la columna del día pico.
 
-## How to run this analysis for your own market
+## Cómo hacer este análisis en tu mercado
 
-You can repeat this example by hand. Use the steps in our [competitive analysis method](/blog/competitive-analysis-marketing) and the [competitor analysis template](/blog/competitor-analysis-template) for the table. Two practical tips from this project:
+Puedes repetir el ejemplo a mano. Usa los pasos de nuestro [método de análisis](/blog/competitive-analysis-marketing) y la [plantilla de análisis de competencia](/blog/competitor-analysis-template) para la tabla. Dos consejos prácticos de este proyecto:
 
-- **Record ad counts on fixed days.** Because the Meta library forgets stopped ads, count each brand's active ads at the same time every week. Without that record, you can't reconstruct the build-up later.
-- **Use the same window for every brand.** Comparing one brand's November with another's October produces false patterns.
+- **Cuenta los anuncios en días fijos.** Como la biblioteca de Meta olvida los anuncios detenidos, cuenta los activos de cada marca a la misma hora todas las semanas. Sin ese registro no puedes reconstruir la preparación después.
+- **Usa la misma ventana para todas las marcas.** Comparar el noviembre de una con el octubre de otra produce patrones falsos.
 
-Done manually, eight brands across Meta, TikTok, Google, Instagram and store websites is several days of work.
+Hecho a mano, analizar ocho marcas en Meta, TikTok, Google, Instagram y sus tiendas son varios días de trabajo.
 
-## When a report does it faster
+## Cuándo un informe lo hace más rápido
 
-[REA Marketing](/) builds this kind of analysis for one brand at a time: it reads the brand's Meta and TikTok ads, Instagram posts and store discounts, compares one to three months of 2026 with the same months of 2025, and estimates weekly ad spend with a low and high range. You get the report as a web page and as a PDF, in a few minutes. The [first report is free](/signup), so you can run it on your biggest competitor before you build your next campaign.
+[REA Marketing](/) arma este tipo de análisis para una marca a la vez: lee sus anuncios de Meta y TikTok, sus publicaciones de Instagram y los descuentos de su tienda, compara de uno a tres meses con los mismos meses del año anterior y estima el gasto semanal en anuncios con un rango bajo y alto. Recibes el informe como página web y en PDF. [Crea tu cuenta](/signup) y analiza a tu competidor más grande antes de armar tu próxima campaña.
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### What is a competitor marketing analysis?
+### ¿Qué es un análisis de marketing de la competencia?
 
-It is a structured comparison of how competing brands attract customers: their ads, offers, timing, organic content and estimated spend. It should end in decisions for your own marketing, not just a description of rivals.
+Es una comparación ordenada de cómo atraen clientes las marcas que compiten: sus anuncios, ofertas, fechas, contenido y gasto estimado. Debe terminar en decisiones para tu propio marketing, no solo en una descripción de los rivales.
 
-### What are the 5 steps of a competitive analysis?
+### ¿Cuáles son los 5 pasos de un análisis de competencia?
 
-Pick a small set of competitors, capture their positioning and offers, pull their ads, check their organic social and search activity, and write down what each finding means for you.
+Elegir un grupo pequeño de competidores, capturar su posicionamiento y sus ofertas, sacar sus anuncios, revisar sus redes y búsquedas, y escribir qué significa cada hallazgo para ti.
 
-### What are the 4 Ps of competitor analysis?
+### ¿Cuáles son las 4 P del análisis de competencia?
 
-Product, price, place and promotion. In a marketing analysis, promotion usually gets the most space because ads and posts are the part you can observe publicly.
+Producto, precio, plaza y promoción. En un análisis de marketing la promoción suele llevarse el mayor espacio, porque los anuncios y las publicaciones son la parte que se puede observar en público.
 
-### How many competitors should I include?
+### ¿Cuántos competidores debo incluir?
 
-Three is enough for a first pass. This example used eight because the goal was to read a whole market during one season, which takes much longer by hand.
+Tres bastan para una primera pasada. Este ejemplo usó ocho porque la meta era leer un mercado completo en una temporada, algo que a mano toma mucho más tiempo.
 
-### Can I see how much a competitor spends on ads?
+### ¿Puedo ver cuánto gasta un competidor en anuncios?
 
-Not directly. Meta shows spend only for ads about social issues, elections or politics, so for a commercial brand you have to estimate it from the number of active ads and how long they run.
+No directamente. Meta solo muestra el gasto de los anuncios sobre temas sociales, elecciones o política, así que en una marca comercial hay que estimarlo con la cantidad de anuncios activos y cuánto duran.
 
-### What is the best tool for competitor analysis?
+### ¿Cuál es la mejor herramienta para analizar a la competencia?
 
-The free ad libraries from Meta, TikTok and Google are the starting point for ads. For a full picture that also covers organic posts, discounts and spend estimates in one place, use a report tool that combines those sources.
+Las bibliotecas gratuitas de Meta, TikTok y Google son el punto de partida para los anuncios. Para un panorama que además junte publicaciones, descuentos y gasto estimado, usa una herramienta de informes que combine esas fuentes.

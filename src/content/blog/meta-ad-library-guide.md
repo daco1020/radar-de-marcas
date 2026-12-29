@@ -1,123 +1,123 @@
 ---
-title: "Meta Ad Library: How to See Any Brand's Facebook Ads"
-description: "A practical guide to the Meta Ad Library: how to find a competitor's Facebook and Instagram ads, read each ad's details, and spot what is working for them."
+title: "Biblioteca de anuncios de Meta: cómo ver los de una marca"
+description: "Guía práctica de la biblioteca de anuncios de Meta: cómo encontrar los anuncios de Facebook e Instagram de un competidor, leerlos y ver qué le funciona."
 date: 2026-12-14
-keyword: meta ad library
-tags: [Meta ads, Competitor research, Guides]
+keyword: biblioteca de anuncios de meta
+tags: [Anuncios de Meta, Análisis de competencia, Guías]
 author: REA Marketing
 ---
 
-Every brand that advertises on Facebook or Instagram leaves a public trail. The **Meta Ad Library** shows the ads that are running right now across Meta's apps, for any advertiser, in any country where Meta serves ads. It is free, and you don't need an ad account to use it.
+Toda marca que pauta en Facebook o Instagram deja un rastro público. La **biblioteca de anuncios de Meta** muestra los anuncios que están corriendo ahora mismo en las aplicaciones de Meta, de cualquier anunciante, en cualquier país donde Meta muestre anuncios. Es gratis y no necesitas una cuenta publicitaria para usarla.
 
-Most marketers open it once, scroll through a competitor's ads, and close the tab. Used with a bit of method, it tells you much more: which messages a brand keeps paying for, when it ramps up before a big season, and how many creative variations it tests at once. This guide covers how to search it, how to read each ad, what it can't tell you, and a short weekly routine to keep an eye on your market.
+La mayoría la abre una vez, recorre los anuncios de un competidor y cierra la pestaña. Con un poco de método dice mucho más: qué mensajes sigue pagando una marca, cuándo acelera antes de una temporada grande y cuántas variaciones prueba a la vez. Esta guía explica cómo buscar, cómo leer cada anuncio, qué no te puede decir y una rutina semanal corta para vigilar tu mercado.
 
-## What the Meta Ad Library is
+## Qué es la biblioteca de anuncios de Meta
 
-Meta built the Ad Library as a transparency tool. According to [Meta's Transparency Center](https://transparency.meta.com/researchtools/ad-library-tools/), people can search **all active ads running across Meta's products**. Some categories get extra detail:
+Meta creó la biblioteca como herramienta de transparencia. Según el [Centro de transparencia de Meta](https://transparency.meta.com/researchtools/ad-library-tools/), se pueden buscar **todos los anuncios activos en los productos de Meta**. Algunas categorías traen más detalle:
 
-- **Ads about social issues, elections or politics** show spend, reach and who paid for them. They stay in the library for seven years, active or not.
-- **Ads that reach people in the EU, the UK or Brazil** show more information, such as reach and the audience they were delivered to, and stay archived for one year after their last impression.
-- **Branded content** on Facebook and Instagram with a "Paid partnership" label is searchable while it's active.
+- **Los anuncios sobre temas sociales, elecciones o política** muestran gasto, alcance y quién los pagó. Se quedan en la biblioteca siete años, activos o no.
+- **Los anuncios que llegan a personas en la Unión Europea, el Reino Unido o Brasil** muestran más información, como el alcance y la audiencia a la que se entregaron, y se archivan un año después de su última impresión.
+- **El contenido de marca** en Facebook e Instagram con la etiqueta de colaboración pagada se puede buscar mientras está activo.
 
-For ordinary commercial ads anywhere else, the library shows the ad itself and a few facts about it while it runs. Once a regular ad stops running, it drops out of view. That detail matters: the library only shows the present, so what you don't record today may be gone next month.
+En los anuncios comerciales comunes de cualquier otro lugar, la biblioteca muestra el anuncio y unos pocos datos mientras corre. Cuando deja de circular, desaparece. Ese detalle importa: la biblioteca solo muestra el presente, así que lo que no registres hoy puede no estar el próximo mes.
 
-## How to search the Meta Ad Library, step by step
+## Cómo buscar en la biblioteca, paso a paso
 
-1. Go to [facebook.com/ads/library](https://www.facebook.com/ads/library).
-2. Choose the **country** where you want to see ads. Pick the market you compete in, because a brand often runs different ads in each country.
-3. Choose the **ad category**. "All ads" covers commercial advertising; "Issues, elections or politics" is the political category with spend data.
-4. Type the **brand name** or the name of its Facebook Page in the search box, then select the advertiser from the dropdown. Searching by advertiser shows only that brand's ads; searching by keyword shows every ad that mentions the word, from any advertiser.
-5. Use the **filters** to narrow the results: platform (Facebook, Instagram and Meta's other apps), media type (image, video, meme, text), active status, language and the date range when ads were shown.
+1. Entra a [facebook.com/ads/library](https://www.facebook.com/ads/library).
+2. Elige el **país** donde quieres ver anuncios. Escoge el mercado donde compites, porque una marca suele correr anuncios distintos en cada país.
+3. Elige la **categoría**. «Todos los anuncios» cubre la publicidad comercial; la de temas sociales, elecciones o política es la que trae datos de gasto.
+4. Escribe el **nombre de la marca** o el de su página de Facebook y selecciona al anunciante en la lista. Buscar por anunciante muestra solo los de esa marca; buscar por palabra clave muestra todos los que mencionan esa palabra, de cualquier anunciante.
+5. Usa los **filtros** para afinar: plataforma (Facebook, Instagram y las demás de Meta), tipo de contenido (imagen, video, meme, texto), estado, idioma y fechas en que se mostraron.
 
-Tip: search by keyword when you want to map a category. Typing a product term like "running shoes" or "skincare" shows which advertisers are pushing it in that country right now, including brands you may not have on your radar.
+Un consejo: busca por palabra clave cuando quieras mapear una categoría. Escribir un término de producto como «tenis para correr» o «cuidado de la piel» muestra qué anunciantes lo están empujando en ese país, incluidas marcas que quizá no tenías en el radar.
 
-## How to read a competitor's ad
+## Cómo leer el anuncio de un competidor
 
-Each result card holds more than the creative. Here is what to look at:
+Cada ficha tiene más que la pieza. Esto es lo que hay que mirar:
 
-- **Started running on.** The date the ad first ran. It's the most useful field in the whole library, as the next sections explain.
-- **Platforms.** Small icons show where the ad is placed: Facebook, Instagram, Messenger, Audience Network. A brand that runs only on Instagram is telling you where it thinks its buyers are.
-- **"This ad has multiple versions."** The advertiser is running several variations of the same ad, usually different images, headlines or copy. That's a creative test in progress.
-- **Library ID.** A unique number for the ad. Save it if you want to find the exact ad again later.
-- **See ad details.** Opens the full ad, its call to action and, for EU-delivered ads, extra data on reach and audience.
+- **Fecha de inicio.** El día en que el anuncio empezó a circular. Es el campo más útil de toda la biblioteca, como explican las secciones siguientes.
+- **Plataformas.** Unos íconos muestran dónde aparece: Facebook, Instagram, Messenger, Audience Network. Una marca que solo corre en Instagram te dice dónde cree que están sus compradores.
+- **Varias versiones.** Cuando la ficha avisa que el anuncio tiene varias versiones, el anunciante corre variaciones del mismo, normalmente con distintas imágenes, títulos o textos. Es una prueba creativa en curso.
+- **Identificador de la biblioteca.** Un número único. Guárdalo si quieres volver a encontrar ese anuncio exacto.
+- **Detalles del anuncio.** Abre el anuncio completo, su llamado a la acción y, en los entregados en la Unión Europea, datos de alcance y audiencia.
 
-The advertiser's page summary also shows **Page transparency** information, such as when the Page was created and whether it changed its name. That is helpful when a new brand appears in your market and you want to know how long it's been around.
+El resumen del anunciante también muestra información de **transparencia de la página**, como cuándo se creó y si cambió de nombre. Sirve cuando aparece una marca nueva en tu mercado y quieres saber hace cuánto existe.
 
-## What the Ad Library won't tell you
+## Lo que la biblioteca no te dice
 
-Knowing the limits keeps you from drawing the wrong conclusions:
+Conocer los límites evita sacar conclusiones equivocadas:
 
-- **No spend for commercial ads.** Spend figures only exist for political and social issue ads. For a regular brand, you won't see what it paid.
-- **No performance data.** Clicks, conversions and sales are never shown. You can't see which ad sold the most.
-- **No targeting outside the EU.** You won't see who a US or Latin American ad was aimed at.
-- **No history for stopped ads.** Outside the EU, the UK and Brazil, a commercial ad that stops running disappears from the library.
+- **No hay gasto de los anuncios comerciales.** Las cifras solo existen para los anuncios políticos y de temas sociales. En una marca común no verás cuánto pagó.
+- **No hay datos de rendimiento.** Nunca muestra clics, conversiones ni ventas. No puedes ver cuál vendió más.
+- **No hay segmentación fuera de Europa.** No verás a quién iba dirigido un anuncio en Estados Unidos o América Latina.
+- **No hay historial de los anuncios detenidos.** Fuera de la Unión Europea, el Reino Unido y Brasil, un anuncio comercial que deja de correr desaparece.
 
-So the library shows what a competitor is saying and when, but not whether it worked. The trick is to read the signals that indirectly point to what's working.
+Es decir: la biblioteca muestra qué dice un competidor y cuándo, pero no si le funcionó. El truco es leer las señales que apuntan indirectamente a lo que funciona.
 
-## Five signals that show what's working
+## Cinco señales de lo que está funcionando
 
-None of these is proof on its own, but together they give a good picture of where a competitor is putting its money.
+Ninguna es prueba por sí sola, pero juntas dan una buena idea de dónde pone la plata un competidor.
 
-### 1. Longevity
+### 1. Duración
 
-Advertisers stop paying for ads that don't perform. An ad that has been running for 60 or 90 days, according to its start date, is very likely earning its keep. Sort a competitor's ads by how long they've been live and study the oldest ones first: those are its proven messages.
+Los anunciantes dejan de pagar por lo que no rinde. Un anuncio que lleva 60 o 90 días, según su fecha de inicio, muy probablemente se está pagando solo. Ordena los anuncios por el tiempo que llevan al aire y estudia primero los más antiguos: esos son sus mensajes probados.
 
-### 2. Variations
+### 2. Variaciones
 
-When an ad has many versions, the brand is testing. Compare the versions side by side. If every variation keeps the same offer but changes the image, the offer is settled and the brand is hunting for the best creative. If the headline changes each time, it's still testing the message.
+Cuando un anuncio tiene muchas versiones, la marca está probando. Compáralas lado a lado. Si todas mantienen la misma oferta y cambian la imagen, la oferta ya está decidida y la marca busca la mejor pieza. Si el título cambia en cada una, todavía está probando el mensaje.
 
-### 3. Volume over time
+### 3. Volumen en el tiempo
 
-Count how many ads a brand has active, and check again a week later. A sudden jump from 10 to 60 active ads usually means a launch, a sale or a seasonal push. Brands often build up ads in the days before an event like Black Friday, so the timing of that jump tells you how early they start.
+Cuenta cuántos anuncios activos tiene una marca y vuelve a mirar una semana después. Un salto de 10 a 60 suele ser un lanzamiento, una rebaja o un empujón de temporada. Las marcas acumulan anuncios en los días previos a una fecha como Black Friday, así que el momento de ese salto te dice qué tan temprano arrancan.
 
-### 4. Offers and landing pages
+### 4. Ofertas y páginas de destino
 
-Click through to where each ad sends people. Note the discount, the free shipping threshold, the bundle or the lead magnet. Over a few weeks, you'll see a brand's promotion calendar: when it discounts, how deep, and for how long.
+Abre la página a la que lleva cada anuncio. Anota el descuento, el mínimo para envío gratis, el combo o el gancho para dejar datos. En unas semanas verás el calendario de promociones de la marca: cuándo descuenta, cuánto y por cuánto tiempo.
 
-### 5. Formats
+### 5. Formatos
 
-Look at the mix of video, static images and carousels, and at which formats survive longest. If a competitor's long-running ads are all short videos with a person talking to camera, that format is likely carrying its results.
+Mira la mezcla de video, imagen fija y carrusel, y qué formatos sobreviven más. Si los anuncios más duraderos de un competidor son todos videos cortos de una persona hablando a cámara, es probable que ese formato sostenga sus resultados.
 
-## A 20-minute weekly routine
+## Una rutina semanal de 20 minutos
 
-You don't need special tools to start. Once a week:
+No necesitas herramientas especiales para empezar. Una vez por semana:
 
-1. Open the library for your country and search each of your three to five main competitors.
-2. Take a screenshot or note of every new ad since last week, with its start date and Library ID.
-3. Write down the active ad count for each brand.
-4. Flag any ad that has now been running for more than 30 days.
-5. Note new offers, new formats and new landing pages.
+1. Abre la biblioteca en tu país y busca a cada uno de tus tres a cinco competidores principales.
+2. Toma captura o nota de cada anuncio nuevo desde la semana pasada, con su fecha de inicio y su identificador.
+3. Escribe la cantidad de anuncios activos de cada marca.
+4. Marca los que ya pasaron de 30 días corriendo.
+5. Anota ofertas, formatos y páginas de destino nuevas.
 
-After a month, you'll have a simple log of what each competitor tested, what it kept and when it pushed hardest. That log is worth more than any single look at the library, because the library forgets ads once they stop.
+En un mes tendrás un registro sencillo de qué probó cada competidor, con qué se quedó y cuándo empujó más fuerte. Ese registro vale más que cualquier visita suelta, porque la biblioteca olvida los anuncios cuando se detienen.
 
-## When to go beyond the manual method
+## Cuándo pasar del método manual
 
-The manual routine works for a handful of brands, but it gets slow fast. It also covers only Meta; for Search and YouTube, Google has its own library, covered in our [Google Ads Transparency Center guide](/blog/google-ads-transparency-center-guide). Most brands also advertise on TikTok (see our [TikTok Ad Library guide](/blog/tiktok-ad-library-guide)) and Google, post organically on Instagram, and change prices in their online store, and those pieces only make sense together.
+La rutina manual funciona con pocas marcas, pero se vuelve lenta rápido. Además solo cubre Meta; para Búsqueda y YouTube, Google tiene su propia biblioteca, que explicamos en la [guía del Centro de transparencia de Google Ads](/blog/google-ads-transparency-center-guide). Casi todas las marcas también pautan en TikTok (mira la [guía de la biblioteca de anuncios de TikTok](/blog/tiktok-ad-library-guide)) y en Google, publican en Instagram y cambian precios en su tienda, y esas piezas solo tienen sentido juntas.
 
-That's the job [REA Marketing](/) does. You enter a brand and its website, pick one to three months, and get a report with its Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend, plus the plays you can copy. Your [first report is free](/signup). To organize what you find for several rivals, use our [competitor analysis template](/blog/competitor-analysis-template).
+Ese es el trabajo de [REA Marketing](/). Escribes una marca y su web, eliges de uno a tres meses y recibes un informe con sus anuncios de Meta y TikTok, su actividad en Instagram, sus descuentos y un estimado de su gasto semanal en anuncios, más las jugadas que puedes copiar. [Crea tu cuenta](/signup) para pedir el primero. Para ordenar lo que encuentres de varios rivales, usa nuestra [plantilla de análisis de competencia](/blog/competitor-analysis-template).
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### Is the Meta Ad Library free?
+### ¿La biblioteca de anuncios de Meta es gratis?
 
-Yes. Anyone can search it at no cost, and you don't need to run ads yourself.
+Sí. Cualquiera puede buscar sin costo y no hace falta que tú pautes.
 
-### Do I need a Facebook account to use it?
+### ¿Necesito una cuenta de Facebook para usarla?
 
-No. The library is public. You can open it and search without logging in.
+No. La biblioteca es pública. Puedes abrirla y buscar sin iniciar sesión.
 
-### Can I see how much a competitor spends on Meta ads?
+### ¿Puedo ver cuánto gasta un competidor en anuncios de Meta?
 
-Not for regular commercial ads. Meta only shows spend for ads about social issues, elections or politics. For a business, you have to estimate spend from signals like the number of active ads and how long they run.
+No en los anuncios comerciales comunes. Meta solo muestra el gasto de los anuncios sobre temas sociales, elecciones o política. En un negocio hay que estimarlo con señales como la cantidad de anuncios activos y cuánto duran.
 
-### Does the Meta Ad Library include Instagram ads?
+### ¿La biblioteca incluye los anuncios de Instagram?
 
-Yes. It covers ads across Meta's apps, including Instagram. Use the platform filter to see only the ads placed on Instagram.
+Sí. Cubre los anuncios de todas las aplicaciones de Meta, incluida Instagram. Usa el filtro de plataforma para ver solo los que aparecen allí.
 
-### Can I see a competitor's old ads?
+### ¿Puedo ver los anuncios viejos de un competidor?
 
-Only in some cases. Political and social issue ads stay for seven years, and ads delivered in the EU, the UK or Brazil stay for one year after they stop. Other commercial ads disappear from the library once they stop running, so keep your own record.
+Solo en algunos casos. Los políticos y de temas sociales se quedan siete años, y los entregados en la Unión Europea, el Reino Unido o Brasil se quedan un año después de detenerse. Los demás anuncios comerciales desaparecen cuando dejan de correr, así que lleva tu propio registro.
 
-### Is there a Meta Ad Library API?
+### ¿Existe una API de la biblioteca de anuncios de Meta?
 
-Yes, but it's limited to political and social issue ads, ads delivered in the EU, the UK or Brazil, and branded content, and it requires access approval. It doesn't return regular commercial ads from other countries.
+Sí, pero está limitada a los anuncios políticos y de temas sociales, los entregados en la Unión Europea, el Reino Unido o Brasil y el contenido de marca, y requiere aprobación. No devuelve los anuncios comerciales comunes de otros países.

@@ -1,168 +1,168 @@
 ---
-title: "Black Friday Marketing Strategy: What 10 Brands Really Did"
-description: "Build a Black Friday marketing strategy from evidence: the week-by-week calendar, offers and real discount depth of 10 fashion brands, plus a 2027 plan."
+title: "Estrategia de Black Friday: lo que hicieron 10 marcas"
+description: "Arma tu estrategia de Black Friday con evidencia: calendario semana a semana, ofertas y descuento real de 10 marcas de moda, más un plan para 2027."
 date: 2026-12-24
-keyword: black friday marketing strategy
-tags: [Black Friday, Case study, Competitor research]
+keyword: estrategia de black friday
+tags: [Black Friday, Caso de estudio, Análisis de competencia]
 author: REA Marketing
 ---
 
-A **Black Friday marketing strategy** is a set of dated decisions: what you discount, how deep, who hears about it first, which channels carry it and when each phase starts. In the brands we studied, the first big waves of sale ads started two weeks before the day itself, and several ran one offer early and a different one in Black Friday week.
+Una **estrategia de Black Friday** es un conjunto de decisiones con fecha: qué descuentas, cuánto, quién se entera primero, por qué canales sale y cuándo empieza cada fase. En las marcas que estudiamos, las primeras olas grandes de anuncios de rebajas arrancaron dos semanas antes del día, y varias corrieron una oferta temprana y otra distinta en la semana de Black Friday.
 
-Most guides on this topic list ideas. This one shows what ten fashion retailers in Colombia did in November 2026, read from their public ads, stores and social profiles, and turns it into a plan you can reuse for 2027.
+Casi todas las guías sobre el tema son listas de ideas. Esta muestra lo que hicieron diez tiendas de moda en Colombia en noviembre de 2026, leído de sus anuncios públicos, sus tiendas y sus redes, y lo convierte en un plan que puedes usar en 2027.
 
-## What we looked at, and what the data can't tell you
+## Qué revisamos y qué no dicen los datos
 
-The ten brands are Éxito (a department store chain), ELA, Koaj, Lola Jeans, Mattelsa, Monastery, Rifle, Seven Seven, Stop Jeans and Studio F. We read their Meta ads, websites, product catalogs and Instagram profiles between November 23 and 26, 2026. Black Friday fell on November 27.
+Las diez marcas son Éxito (una cadena de almacenes), ELA, Koaj, Lola Jeans, Mattelsa, Monastery, Rifle, Seven Seven, Stop Jeans y Studio F. Leímos sus anuncios de Meta, sus webs, sus catálogos y sus perfiles de Instagram entre el 23 y el 26 de noviembre de 2026. Black Friday cayó el 27 de noviembre.
 
-Three limits matter:
+Hay tres límites que importan:
 
-- **There are no sales figures here.** You will see what brands did, not what each one earned.
-- **The ad data is a snapshot.** In Colombia, the Meta Ad Library drops a commercial ad once it stops running, so ads that ended before we looked are missing. That makes the last days before the snapshot look busier than they were. Our [Meta Ad Library guide](/blog/meta-ad-library-guide) explains the rule.
-- **The readings end before Friday.** They cover the build-up, not the weekend.
+- **Aquí no hay cifras de ventas.** Vas a ver lo que hicieron las marcas, no lo que ganó cada una.
+- **Los datos de anuncios son una foto del momento.** En Colombia, la biblioteca de anuncios de Meta retira un anuncio comercial cuando deja de circular, así que faltan los que terminaron antes de nuestra lectura. Por eso los últimos días parecen más movidos de lo que fueron. Nuestra [guía de la biblioteca de anuncios de Meta](/blog/meta-ad-library-guide) explica la regla.
+- **Las lecturas terminan antes del viernes.** Cubren la preparación, no el fin de semana.
 
-For ad counts, formats and estimated spend by brand, see our [competitor marketing analysis example](/blog/competitor-marketing-analysis-example). This article covers calendar and offers.
+Para ver cantidad de anuncios, formatos y gasto estimado por marca, mira nuestro [ejemplo de análisis de marketing de la competencia](/blog/competitor-marketing-analysis-example). Este artículo trata del calendario y las ofertas.
 
-## The Black Friday calendar, week by week
+## El calendario de Black Friday, semana a semana
 
-### October: prepare in private
+### Octubre: preparar en privado
 
-Monastery created a hidden store collection called "blackfriday-private" on October 24, almost five weeks before Black Friday. When we read it a month later it held 503 products. The sale section existed well before shoppers were told about it.
+Monastery creó una colección oculta en su tienda llamada «blackfriday-private» el 24 de octubre, casi cinco semanas antes de Black Friday. Cuando la leímos un mes después tenía 503 productos. La sección de rebajas existía mucho antes de que se la contaran a los compradores.
 
-Others used October for smaller, unrelated offers. Studio F ran an online "Hot Week" from October 21 to 25 with up to 60% off. Rifle gave 40% off from October 2 to 4 to customers who paid with one specific payment method, and 20% to everyone else.
+Otras usaron octubre para ofertas más pequeñas y sin relación. Studio F hizo una «Hot Week» en línea del 21 al 25 de octubre con hasta 60% de descuento. Rifle dio 40% del 2 al 4 de octubre a quienes pagaran con un medio de pago específico, y 20% a los demás.
 
-### Two weeks out: the early sale opens
+### Dos semanas antes: abre la rebaja anticipada
 
-- **November 12:** Monastery started 29 of the ads we found, including several announcing a "Pre Black" sale. Rifle ran an ad asking people to register for a discount.
-- **November 13:** Éxito opened its "Black Days", with ads that ran the offer to November 30 or December 3 depending on the category. Seven Seven started its own Black Days ads with 10% to 70% off.
+- **12 de noviembre:** Monastery lanzó 29 de los anuncios que encontramos, varios de ellos anunciando un «Pre Black». Rifle corrió un anuncio que invitaba a registrarse para recibir un descuento.
+- **13 de noviembre:** Éxito abrió sus «Black Days», con anuncios cuya oferta iba hasta el 30 de noviembre o el 3 de diciembre según la categoría. Seven Seven empezó sus propios anuncios de Black Days con 10% a 70% de descuento.
 
-### One week out: the "Pre Black" phase
+### Una semana antes: la fase «Pre Black»
 
-- **November 17 to 22:** Stop Jeans advertised a "Pre-Black" with up to 60% off selected items.
-- **November 18:** ELA opened its Black Sale, with 50% off selected items through November 26. Koaj launched a "Pre-Black Sale" for "a few days". Monastery moved from Pre Black to a full Black Friday collection.
-- **November 20:** Studio F started a tiered offer: 25% off two items, 30% off three or more. Seven Seven added cart-recovery ads.
+- **Del 17 al 22 de noviembre:** Stop Jeans anunció un «Pre-Black» con hasta 60% en productos seleccionados.
+- **18 de noviembre:** ELA abrió su Black Sale, con 50% en productos seleccionados hasta el 26 de noviembre. Koaj lanzó un «Pre-Black Sale» por «pocos días». Monastery pasó del Pre Black a una colección completa de Black Friday.
+- **20 de noviembre:** Studio F empezó una oferta escalonada: 25% por dos prendas y 30% por tres o más. Seven Seven sumó anuncios para recuperar carritos.
 
-### Black Friday week: the main offer
+### La semana de Black Friday: la oferta principal
 
-On November 23, Stop Jeans switched to "Black Week", Koaj to "Black Sale" and Rifle to "Black Days". Studio F launched 30% off its whole website that same day, still under a "Pre Black" label, next to an ad counting down to the main sale.
+El 23 de noviembre Stop Jeans pasó a «Black Week», Koaj a «Black Sale» y Rifle a «Black Days». Studio F lanzó ese mismo día 30% en toda su web, todavía con la etiqueta «Pre Black», junto a un anuncio con la cuenta regresiva para la rebaja principal.
 
-Across the eight brands where we labeled every ad by message, 188 ads about the season were live on November 24. Of those, 26 had started on November 13 and 102 on November 22 or 23. Remember the snapshot limit: earlier ads that had already stopped are not in that count.
+En las ocho marcas donde clasificamos cada anuncio por su mensaje, el 24 de noviembre había 188 anuncios de temporada activos. De esos, 26 habían empezado el 13 de noviembre y 102 el 22 o el 23. Recuerda el límite de la foto: los anuncios anteriores que ya se habían detenido no están en esa cuenta.
 
-**What to copy:** five of the ten brands used a "Pre Black" label. It lets you sell early and still have something new to announce on Monday of Black Friday week.
+**Qué copiar:** cinco de las diez marcas usaron una etiqueta «Pre Black». Permite vender antes y aun así tener algo nuevo que anunciar el lunes de la semana de Black Friday.
 
-## The offers: headline discount vs. real discount
+## Las ofertas: descuento del titular contra descuento real
 
-"Up to 80% off" tells you very little about a competitor's margin. The product catalog tells you more. We compared each brand's headline with the discounts shown on the products we could read.
+«Hasta 80% de descuento» dice muy poco sobre el margen de un competidor. El catálogo dice más. Comparamos el titular de cada marca con los descuentos que mostraban los productos que pudimos leer.
 
-| Brand | Headline offer | Products discounted | Typical discount |
-|---|---|---|---|
-| Rifle | Whole store up to 50% off | 1,461 of 1,467 | 50% |
-| Studio F | 30% off the whole website | 2,500 of 2,500 | 30% |
-| ELA | 50% off selected items | 2,492 of 2,500 | 30% |
-| Monastery | Up to 60% off | 553 of 893 | 50% |
-| Mattelsa | No Black Friday headline | 284 of 549 | 50% |
-| Stop Jeans | Up to 80% off selected items | 487 of 670 | 20% |
-| Lola Jeans | No sale | 0 of 201 | None |
+| Marca      | Oferta del titular                   | Productos con descuento | Descuento típico |
+| ---------- | ------------------------------------ | ----------------------- | ---------------- |
+| Rifle      | Toda la tienda hasta 50%             | 1.461 de 1.467          | 50%              |
+| Studio F   | 30% en toda la web                   | 2.500 de 2.500          | 30%              |
+| ELA        | 50% en productos seleccionados       | 2.492 de 2.500          | 30%              |
+| Monastery  | Hasta 60%                            | 553 de 893              | 50%              |
+| Mattelsa   | Sin titular de Black Friday          | 284 de 549              | 50%              |
+| Stop Jeans | Hasta 80% en productos seleccionados | 487 de 670              | 20%              |
+| Lola Jeans | Sin rebaja                           | 0 de 201                | Ninguno          |
 
-"Typical" is the median discount among discounted products, using the list price each store displays. For the largest catalogs we stopped at 2,500 products. Seven Seven is left out because we only sampled its sale section, and Éxito and Koaj because we couldn't read their catalogs.
+«Típico» es la mediana del descuento entre los productos rebajados, según el precio de lista que muestra cada tienda. En los catálogos más grandes paramos en 2.500 productos. Seven Seven no aparece porque solo tomamos una muestra de su sección de rebajas, y Éxito y Koaj porque no pudimos leer sus catálogos.
 
-Three patterns stand out:
+Se ven tres patrones:
 
-1. **The biggest headline hid the smallest typical discount.** Stop Jeans advertised up to 80%, but its median discounted product was 20% off. Rifle advertised 50% and about half of its discounted products were at that level.
-2. **A quiet brand can still be discounting hard.** None of the Mattelsa ads we found had a written Black Friday message, yet about half its catalog was on sale at a typical 50%.
-3. **Some "sales" are the everyday price.** ELA promoted 50% on selected items while nearly everything we checked carried a discount of around 30%. When a whole store is permanently reduced, the seasonal offer has to work harder to feel new.
+1. **El titular más grande escondía el descuento típico más bajo.** Stop Jeans anunció hasta 80%, pero la mediana de sus productos rebajados era 20%. Rifle anunció 50% y cerca de la mitad de sus productos rebajados estaba en ese nivel.
+2. **Una marca callada también puede estar descontando fuerte.** Ningún anuncio de Mattelsa que encontramos tenía un mensaje escrito de Black Friday, y aun así cerca de la mitad de su catálogo estaba rebajado, con un 50% típico.
+3. **Algunas «rebajas» son el precio de todos los días.** ELA promocionó 50% en productos seleccionados mientras casi todo lo que revisamos tenía un descuento cercano al 30%. Cuando una tienda entera vive rebajada, la oferta de temporada tiene que esforzarse más para sentirse nueva.
 
-## Four offer mechanics worth copying
+## Cuatro mecánicas de oferta que vale la pena copiar
 
-A flat percentage is the easiest offer to match. These brands used other levers.
+Un porcentaje fijo es la oferta más fácil de igualar. Estas marcas usaron otras palancas.
 
-### Register first, save later
+### Regístrate primero, ahorra después
 
-ELA offered an extra 10% to people who registered, valid only on November 25 and 26. Studio F asked people to register for a benefit they could claim in its physical stores. Both build a contact list before the most crowded days and give people a reason to come back.
+ELA ofreció 10% adicional a quienes se registraran, válido solo el 25 y el 26 de noviembre. Studio F invitó a registrarse para recibir un beneficio en sus tiendas físicas. Las dos arman una base de contactos antes de los días más llenos y le dan a la gente una razón para volver.
 
-### Tiered discounts
+### Descuentos escalonados
 
-Studio F's 25% for two items and 30% for three or more rewards a bigger basket. Stop Jeans did a version of this with 50% off the second unit from November 20 to 22.
+El 25% por dos prendas y 30% por tres o más de Studio F premia un carrito más grande. Stop Jeans hizo una versión de lo mismo con 50% en la segunda unidad del 20 al 22 de noviembre.
 
-### A free-shipping threshold tied to the offer
+### Un mínimo de envío gratis ligado a la oferta
 
-Seven Seven advertised 77% off selected items with free shipping on orders from 77,000 Colombian pesos. The repeated number fits the brand's name and is easy to remember.
+Seven Seven anunció 77% en productos seleccionados con envío gratis en compras desde COP 77.000. El número repetido encaja con el nombre de la marca y es fácil de recordar.
 
-### Cart recovery with a new reason to buy
+### Recuperar carritos con un motivo nuevo
 
-Seven Seven's ads told shoppers to "give your cart a second chance" and pointed to the Black Days discount. People who left without buying the week before had a new price to come back to.
+Los anuncios de Seven Seven invitaban a darle una segunda oportunidad al carrito y señalaban el descuento de Black Days. Quien se fue sin comprar la semana anterior tenía un precio nuevo por el cual volver.
 
-## The brand that skipped the discount
+## La marca que no hizo descuento
 
-On November 23, Lola Jeans had no discounted products among the 201 in its store. In 2025 it had run a single day of 20% off everything, on Black Friday itself.
+El 23 de noviembre Lola Jeans no tenía ningún producto rebajado entre los 201 de su tienda. En 2025 había hecho un solo día de 20% en todo, el propio Black Friday.
 
-It was still advertising. Four days earlier it had put 64 new Meta ads live in one day, built around best sellers, restocked items, free shipping and paying in three installments. That is a complete pre-Black Friday message with no price cut in it.
+Aun así estaba pautando. Cuatro días antes había activado 64 anuncios nuevos en Meta en un solo día, construidos alrededor de los más vendidos, productos que volvieron, envío gratis y pago en tres cuotas. Es un mensaje completo de antesala a Black Friday sin una sola rebaja.
 
-We can't say whether it added a one-day offer on Friday, because our reading ended before then. The lesson holds either way: if your margin can't absorb 50% off, advertise availability, proof of demand and easier payment while everyone else shouts percentages.
+No podemos decir si sumó una oferta de un día el viernes, porque nuestra lectura terminó antes. La lección sirve igual: si tu margen no aguanta un 50%, anuncia disponibilidad, prueba de demanda y facilidades de pago mientras los demás gritan porcentajes.
 
-## Don't stop on Friday night
+## No pares el viernes por la noche
 
-Brand searches show how long interest lasts. We looked at Google search interest in Colombia during 2025, a season we can see from start to finish. The peak week is 100.
+Las búsquedas de marca muestran cuánto dura el interés. Miramos el interés de búsqueda en Google en Colombia durante 2025, una temporada que se puede ver de principio a fin. La semana más alta es 100.
 
-| Brand | Week before | Black Friday week (Nov 23-29) | Week after |
-|---|---|---|---|
-| ELA | 53 | 100 | 90 |
-| Seven Seven | 78 | 100 | 84 |
-| Koaj | 58 | 100 | 79 |
-| Éxito | 61 | 100 | 74 |
-| Mattelsa | 62 | 100 | 73 |
+| Marca       | Semana anterior | Semana de Black Friday (23 al 29 nov) | Semana siguiente |
+| ----------- | --------------- | ------------------------------------- | ---------------- |
+| ELA         | 53              | 100                                   | 90               |
+| Seven Seven | 78              | 100                                   | 84               |
+| Koaj        | 58              | 100                                   | 79               |
+| Éxito       | 61              | 100                                   | 74               |
+| Mattelsa    | 62              | 100                                   | 73               |
 
-For all five, the week after Black Friday drew more searches than the week before it. Many shoppers were still looking when a brand might already have switched its ads off.
+En las cinco, la semana después de Black Friday tuvo más búsquedas que la semana anterior. Muchos compradores seguían mirando cuando una marca ya podía haber apagado sus anuncios.
 
-The US pattern points the same way. [Adobe](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record) measured $13.1 billion in US online spending on Black Friday 2026 and $15.6 billion on Cyber Monday. If you sell there, keep budget and a fresh message for Monday.
+El patrón de Estados Unidos apunta a lo mismo. [Adobe](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record) midió USD 13.100 millones en compras en línea en ese país en Black Friday 2026 y USD 15.600 millones en Cyber Monday. Si vendes allá, guarda presupuesto y un mensaje nuevo para el lunes.
 
-## A Black Friday marketing plan for 2027
+## Un plan de marketing de Black Friday para 2027
 
-Black Friday 2027 is November 26, and Cyber Monday is November 29. Working back from those dates:
+Black Friday 2027 es el 26 de noviembre y Cyber Monday el 29. Contando hacia atrás desde esas fechas:
 
-1. **Now: save this year's evidence.** Write down each competitor's offer, start date and discount depth from emails, screenshots, social posts and any ads still running. Outside a few regions, stopped ads leave the Meta library, so do it soon.
-2. **By September 30: set your floor.** Decide the deepest discount your margin allows, and which products never go on sale.
-3. **By October 22: build the sale collection privately.** Choose products, prices and images. Reuse the same page address every year: [Google recommends](https://developers.google.com/search/blog/2020/10/best-practices-black-friday) a recurring URL such as /sale/black-friday, published well before the sale and linked from your home page.
-4. **October 25 to November 10: collect registrations.** Offer early access or an extra discount to people who sign up.
-5. **November 11 to 21: run the early offer.** Use a smaller or narrower deal than the main one, such as a tiered discount or selected categories.
-6. **November 22: switch to the main offer.** Change the creative, the headline and the landing page together, so the message is clearly new.
-7. **November 24 to 26: bring people back.** Show ads to cart abandoners and registered contacts with a deadline that is real.
-8. **November 27 to December 5: extend with a reason.** Move to a Cyber Monday offer, then to gifts and delivery dates.
+1. **Ahora: guarda la evidencia de este año.** Anota la oferta, la fecha de inicio y el descuento de cada competidor a partir de correos, capturas, publicaciones y anuncios que sigan activos. Fuera de unas pocas regiones, los anuncios detenidos salen de la biblioteca de Meta, así que hazlo pronto.
+2. **Antes del 30 de septiembre: define tu piso.** Decide el descuento más alto que aguanta tu margen y qué productos nunca se rebajan.
+3. **Antes del 22 de octubre: arma la colección en privado.** Elige productos, precios e imágenes. Usa la misma dirección cada año: [Google recomienda](https://developers.google.com/search/blog/2020/10/best-practices-black-friday) una URL recurrente como /sale/black-friday, publicada mucho antes de la rebaja y enlazada desde tu página de inicio.
+4. **Del 25 de octubre al 10 de noviembre: junta registros.** Ofrece acceso anticipado o un descuento extra a quien se inscriba.
+5. **Del 11 al 21 de noviembre: corre la oferta temprana.** Usa algo más pequeño o más limitado que la principal, como un descuento escalonado o categorías seleccionadas.
+6. **22 de noviembre: cambia a la oferta principal.** Cambia juntos la pieza, el titular y la página de destino para que se note que el mensaje es nuevo.
+7. **Del 24 al 26 de noviembre: trae de vuelta a la gente.** Muestra anuncios a carritos abandonados y contactos registrados, con una fecha límite real.
+8. **Del 27 de noviembre al 5 de diciembre: extiende con un motivo.** Pasa a una oferta de Cyber Monday y después a regalos y fechas de entrega.
 
-These dates are our recommendation, based on when the brands above moved. Shift them if your competitors start earlier.
+Estas fechas son nuestra recomendación, basada en cuándo se movieron las marcas de arriba. Córrelas si tus competidores empiezan antes.
 
-### If you run a small business
+### Si tienes un negocio pequeño
 
-You don't need all eight steps. Keep three: a registration list in early November, one clear offer from Monday of Black Friday week, and a follow-up message the week after. One offer people can repeat from memory beats four they confuse.
+No necesitas los ocho pasos. Quédate con tres: una lista de registro a comienzos de noviembre, una oferta clara desde el lunes de la semana de Black Friday y un mensaje de seguimiento la semana siguiente. Una oferta que la gente repite de memoria vale más que cuatro que confunde.
 
-## How to read your competitors' Black Friday strategy
+## Cómo leer la estrategia de Black Friday de tu competencia
 
-Next season, check three to five rivals every Monday from mid-October to early December, and record the same five things each time:
+La próxima temporada, revisa de tres a cinco rivales cada lunes, desde mediados de octubre hasta comienzos de diciembre, y anota siempre las mismas cinco cosas:
 
-- **Ads live today,** and how many mention the season.
-- **The exact headline offer,** copied word for word.
-- **Start and end dates** written in the ad text.
-- **Discount on ten fixed products,** so you see the real depth and any price change.
-- **The home page message,** with a screenshot.
+- **Anuncios activos hoy,** y cuántos mencionan la temporada.
+- **La oferta exacta del titular,** copiada palabra por palabra.
+- **Fechas de inicio y fin** escritas en el texto del anuncio.
+- **Descuento en diez productos fijos,** para ver el nivel real y cualquier cambio de precio.
+- **El mensaje de la página de inicio,** con captura.
 
-Our [guide to finding competitor ads](/blog/competitor-ads-find-and-analyze) covers where to look on each platform, and the [competitor analysis template](/blog/competitor-analysis-template) gives you a table to fill in. For the next season on the calendar, see our [Valentine's Day marketing ideas](/blog/valentines-day-marketing-ideas), taken from real ads.
+Nuestra [guía para encontrar los anuncios de la competencia](/blog/competitor-ads-find-and-analyze) explica dónde mirar en cada plataforma, y la [plantilla de análisis de competencia](/blog/competitor-analysis-template) te da una tabla para llenar. Para la siguiente fecha del calendario, mira nuestras [ideas de marketing para San Valentín](/blog/valentines-day-marketing-ideas), sacadas de anuncios reales.
 
-If you'd rather not do that by hand, [REA Marketing](/) builds the report for you. Enter a brand and you get its Meta and TikTok ads, Instagram activity, store discounts and estimated weekly ad spend, online and as a PDF. Your [first report is free](/signup), so you can start with the competitor that worried you most this November.
+Si prefieres no hacerlo a mano, [REA Marketing](/) arma el informe por ti. Escribes una marca y recibes sus anuncios de Meta y TikTok, su actividad en Instagram, los descuentos de su tienda y su gasto semanal estimado en anuncios, en la web y en PDF. Puedes [crear tu cuenta](/signup) y empezar por el competidor que más te preocupó este noviembre.
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### What are some effective marketing strategies for Black Friday?
+### ¿Qué estrategias de marketing funcionan para Black Friday?
 
-Open with an early offer one to two weeks ahead, collect registrations before the busiest days, use tiered or second-item discounts to grow the basket, bring back cart abandoners, and keep selling through the week after. Pick the ones your margin supports.
+Abrir con una oferta temprana una o dos semanas antes, juntar registros antes de los días más movidos, usar descuentos escalonados o en la segunda unidad para agrandar el carrito, recuperar carritos abandonados y seguir vendiendo la semana siguiente. Elige las que tu margen aguante.
 
-### When should I start marketing for Black Friday?
+### ¿Cuándo debo empezar el marketing de Black Friday?
 
-Prepare in October and start public ads about two weeks before. In our sample, the first big waves of sale ads we could see began on November 12 and 13, for a Black Friday on November 27.
+Prepárate en octubre y empieza los anuncios públicos unas dos semanas antes. En nuestra muestra, las primeras olas grandes de anuncios de rebajas que pudimos ver empezaron el 12 y el 13 de noviembre, para un Black Friday el 27.
 
-### How big should a Black Friday discount be?
+### ¿De cuánto debe ser el descuento de Black Friday?
 
-Start from your margin, not from competitors' headlines. In the catalogs we read, the typical discount ran from 20% to 50%, even when ads promised up to 80%.
+Parte de tu margen, no de los titulares de la competencia. En los catálogos que leímos, el descuento típico fue de 20% a 50%, incluso cuando los anuncios prometían hasta 80%.
 
-### Can I do Black Friday without a discount?
+### ¿Puedo hacer Black Friday sin descuento?
 
-Yes. Lola Jeans advertised best sellers, restocks, free shipping and installments the week before Black Friday, with no reduced prices in its store when we checked. Early access, bundles and gifts are other options.
+Sí. Lola Jeans anunció sus más vendidos, productos que volvieron, envío gratis y cuotas la semana antes de Black Friday, sin precios rebajados en su tienda cuando la revisamos. El acceso anticipado, los combos y los regalos son otras opciones.

@@ -1,177 +1,177 @@
 ---
-title: "Competitor Analysis Template for Marketing (With Example)"
-description: "A copy-and-paste competitor analysis template for marketers: what to track across ads, offers and content, with a filled example and a weekly routine."
+title: "Plantilla de análisis de competencia para marketing (ejemplo)"
+description: "Una plantilla de análisis de competencia para copiar y pegar: qué seguir en anuncios, ofertas y contenido, con un ejemplo lleno y una rutina semanal."
 date: 2026-12-16
-keyword: competitor analysis template
-tags: [Competitor research, Templates, Guides]
+keyword: plantilla de análisis de competencia
+tags: [Análisis de competencia, Plantillas, Guías]
 author: REA Marketing
 ---
 
-A good **competitor analysis template** is a table with one row per competitor and one column per thing you want to compare, plus a short "so what" line at the bottom. Most templates you will find online stop at the first part: they give you empty boxes for pricing, strengths and weaknesses. This one is built for marketers, so it also tracks what competitors actually do in public: the ads they run, the offers they push, the content they post and when they do it.
+Una buena **plantilla de análisis de competencia** es una tabla con una columna por competidor y una fila por cada cosa que quieres comparar, más unas líneas de «¿y entonces?» al final. Casi todas las que hay en internet se quedan en lo primero: te dan casillas vacías para precio, fortalezas y debilidades. Esta es para gente de marketing, así que también sigue lo que los competidores hacen en público: los anuncios que corren, las ofertas que empujan, el contenido que publican y cuándo lo hacen.
 
-Copy the template below into a spreadsheet or a doc, fill it in for three to five competitors, and you will have a usable picture in an afternoon. Then keep it alive with the weekly routine at the end.
+Copia la plantilla en una hoja de cálculo o un documento, llénala con tres a cinco competidores y en una tarde tendrás un panorama útil. Después mantenla viva con la rutina semanal del final.
 
-## What a marketing competitor analysis template should include
+## Qué debe incluir una plantilla de análisis de competencia
 
-Business-school templates compare products: features, price, quality, service. That is useful, but it does not tell you how a rival wins customers. For marketing, add the layer that is visible from the outside. Every item below can be checked from public sources, without talking to anyone or logging into anything.
+Las plantillas de escuela de negocios comparan productos: características, precio, calidad, servicio. Eso sirve, pero no dice cómo consigue clientes un rival. Para marketing, añade la capa que se ve desde afuera. Todo lo de abajo se puede revisar en fuentes públicas, sin hablar con nadie ni entrar a cuentas ajenas.
 
-| Block | What you record | Where to look |
-|---|---|---|
-| Positioning | One-line promise, who it is for, tone | Homepage, About page, ad headlines |
-| Offer | Main product, price points, discounts, bundles, guarantees | Product pages, store, promo banners |
-| Paid ads | Platforms used, number of active ads, newest ads, formats, offers in the ads | Ad libraries (see below) |
-| Organic social | Channels, posting frequency, best formats, recurring themes | Public profiles |
-| Search | Keywords they rank for, pages that bring traffic, blog topics | Their blog, search results |
-| Email and CRM | Welcome offer, cadence, subject-line patterns | Your own sign-up to their list |
-| Calendar | Launches, sales and seasonal pushes, by month | All of the above, dated |
-| Gaps | What they do not do, or do badly | Your judgment, after the rest |
+| Bloque          | Qué anotas                                                              | Dónde mirar                             |
+| --------------- | ----------------------------------------------------------------------- | --------------------------------------- |
+| Posicionamiento | Promesa en una línea, para quién es, tono                               | Página de inicio, «Nosotros», anuncios  |
+| Oferta          | Producto principal, precios, descuentos, combos, garantías              | Páginas de producto, tienda, banners    |
+| Anuncios        | Plataformas, cantidad de activos, los más nuevos, formatos, ofertas     | Bibliotecas de anuncios (ver más abajo) |
+| Redes           | Canales, frecuencia, mejores formatos, temas que se repiten             | Perfiles públicos                       |
+| Búsqueda        | Palabras por las que aparece, páginas que traen tráfico, temas del blog | Su blog, resultados de búsqueda         |
+| Correo y CRM    | Oferta de bienvenida, frecuencia, estilo de los asuntos                 | Tu propia inscripción a su lista        |
+| Calendario      | Lanzamientos, rebajas y temporadas, por mes                             | Todo lo anterior, con fecha             |
+| Vacíos          | Lo que no hace o hace mal                                               | Tu criterio, después del resto          |
 
-You do not need all eight blocks on day one. If you have 90 minutes, do positioning, offer and paid ads first; those three explain most of a competitor's short-term moves.
+No necesitas los ocho bloques el primer día. Si tienes 90 minutos, haz primero posicionamiento, oferta y anuncios; esos tres explican casi todos los movimientos de corto plazo de un competidor.
 
-## The template
+## La plantilla
 
-Copy this into a sheet. Each competitor gets a column; each row is something to check.
+Cópiala en una hoja. Cada competidor tiene una columna; cada fila es algo que hay que revisar.
 
-| | You | Competitor A | Competitor B | Competitor C |
-|---|---|---|---|---|
-| **Positioning** | | | | |
-| One-line promise | | | | |
-| Target customer | | | | |
-| Tone (e.g., playful, technical, premium) | | | | |
-| **Offer** | | | | |
-| Hero product | | | | |
-| Price range | | | | |
-| Current discount or promo | | | | |
-| Guarantee or free shipping rule | | | | |
-| **Paid ads** | | | | |
-| Platforms with active ads | | | | |
-| Active ads right now (count) | | | | |
-| Longest-running ad (days) | | | | |
-| Main offer in ads | | | | |
-| Formats (video, image, carousel) | | | | |
-| **Organic social** | | | | |
-| Channels and posting frequency | | | | |
-| Best-performing format | | | | |
-| Repeated themes | | | | |
-| **Search and content** | | | | |
-| Blog topics in the last 90 days | | | | |
-| Pages that seem to drive traffic | | | | |
-| **Calendar** | | | | |
-| Last campaign and its dates | | | | |
-| Next expected push | | | | |
-| **So what** | | | | |
-| Their edge | | | | |
-| Their gap | | | | |
-| What we do about it | | | | |
+|                                       | Tú  | Competidor A | Competidor B | Competidor C |
+| ------------------------------------- | --- | ------------ | ------------ | ------------ |
+| **Posicionamiento**                   |     |              |              |              |
+| Promesa en una línea                  |     |              |              |              |
+| Cliente al que le habla               |     |              |              |              |
+| Tono (divertido, técnico, exclusivo…) |     |              |              |              |
+| **Oferta**                            |     |              |              |              |
+| Producto estrella                     |     |              |              |              |
+| Rango de precios                      |     |              |              |              |
+| Descuento o promoción vigente         |     |              |              |              |
+| Garantía o regla de envío gratis      |     |              |              |              |
+| **Anuncios**                          |     |              |              |              |
+| Plataformas con anuncios activos      |     |              |              |              |
+| Anuncios activos ahora (cantidad)     |     |              |              |              |
+| Anuncio que lleva más tiempo (días)   |     |              |              |              |
+| Oferta principal en los anuncios      |     |              |              |              |
+| Formatos (video, imagen, carrusel)    |     |              |              |              |
+| **Redes**                             |     |              |              |              |
+| Canales y frecuencia de publicación   |     |              |              |              |
+| Formato que mejor le funciona         |     |              |              |              |
+| Temas que se repiten                  |     |              |              |              |
+| **Búsqueda y contenido**              |     |              |              |              |
+| Temas del blog en los últimos 90 días |     |              |              |              |
+| Páginas que parecen traer tráfico     |     |              |              |              |
+| **Calendario**                        |     |              |              |              |
+| Última campaña y sus fechas           |     |              |              |              |
+| Próximo empujón esperado              |     |              |              |              |
+| **¿Y entonces?**                      |     |              |              |              |
+| Su ventaja                            |     |              |              |              |
+| Su vacío                              |     |              |              |              |
+| Qué hacemos nosotros                  |     |              |              |              |
 
-The last three rows matter most. A template that ends at "what they do" is a data dump. A template that ends at "what we do about it" is a plan.
+Las tres últimas filas son las que más importan. Una plantilla que termina en «lo que hacen» es un montón de datos. Una que termina en «qué hacemos nosotros» es un plan.
 
-## How to fill it in, step by step
+## Cómo llenarla, paso a paso
 
-### 1. Pick the right competitors
+### 1. Elige bien a los competidores
 
-Choose three to five, and make them different kinds. Include one direct rival that sells the same thing to the same customer, one that sells a substitute (a different way to solve the same problem), and one aspirational brand that is bigger than you and sets the tone for your category. Ten competitors sounds thorough but nobody maintains a ten-column sheet.
+Escoge de tres a cinco, y que sean de distinto tipo. Incluye un rival directo que venda lo mismo al mismo cliente, uno que venda un sustituto (otra forma de resolver el mismo problema) y una marca aspiracional, más grande que tú, que marque el tono de tu categoría. Diez competidores suena completo, pero nadie mantiene una hoja de diez columnas.
 
-### 2. Capture positioning and offer from the site
+### 2. Captura posicionamiento y oferta desde su web
 
-Open each competitor's homepage and one product page. Copy the headline word for word, note who it speaks to, and write down the price and any visible discount. Take a dated screenshot. Prices and promos change, and a screenshot is the only way to know later what they were.
+Abre la página de inicio y una página de producto de cada uno. Copia el titular palabra por palabra, anota a quién le habla y escribe el precio y cualquier descuento visible. Toma una captura con fecha. Los precios y las promociones cambian, y una captura es la única forma de saber después cómo eran.
 
-### 3. Pull the paid ads
+### 3. Saca los anuncios pagados
 
-This is the block most templates skip, and it is the one that shows what a competitor is betting money on. The ad libraries are public:
+Es el bloque que casi todas las plantillas se saltan, y el que muestra a qué le está apostando plata un competidor. Las bibliotecas son públicas:
 
-1. Search the brand in the [Meta Ad Library](/blog/meta-ad-library-guide) for Facebook and Instagram ads.
-2. Check the [TikTok Ad Library](/blog/tiktok-ad-library-guide) and Creative Center for TikTok.
-3. Look the brand up in the [Google Ads Transparency Center](/blog/google-ads-transparency-center-guide) for Search, YouTube and Display.
+1. Busca la marca en la [biblioteca de anuncios de Meta](/blog/meta-ad-library-guide) para Facebook e Instagram.
+2. Revisa la [biblioteca de TikTok](/blog/tiktok-ad-library-guide) y su Creative Center.
+3. Búscala en el [Centro de transparencia de Google Ads](/blog/google-ads-transparency-center-guide) para Búsqueda, YouTube y Display.
 
-For each platform, count the active ads, note the newest ones, and record the offer and format. Then read the pattern with the five signals in the next section. A caveat worth writing at the top of your sheet: the libraries show what is running now, and in most cases ads disappear once they stop, so the sheet is your only history. Date every entry.
+En cada plataforma cuenta los anuncios activos, anota los más nuevos y registra la oferta y el formato. Luego lee el patrón con las cinco señales de la siguiente sección. Una advertencia que vale la pena escribir arriba de tu hoja: las bibliotecas muestran lo que corre ahora y, en la mayoría de los casos, los anuncios desaparecen cuando se detienen, así que la hoja es tu único historial. Ponle fecha a cada dato.
 
-### 4. Check organic social
+### 4. Revisa las redes
 
-Open the public profiles. Count posts in the last 30 days, note which three got the most visible engagement, and name the theme they share. You are looking for repetition. A brand that posts the same format four times in a month is telling you it works.
+Abre los perfiles públicos. Cuenta las publicaciones de los últimos 30 días, anota cuáles tres tuvieron más interacción visible y nombra el tema que comparten. Buscas repetición. Una marca que publica el mismo formato cuatro veces en un mes te está diciendo que le funciona.
 
-### 5. Skim search and content
+### 5. Echa un vistazo a búsquedas y contenido
 
-Read the titles on their blog for the last three months. Search two or three of your main keywords and note which of their pages show up. A manual look at their blog titles and the search results is enough for a first pass.
+Lee los títulos de su blog de los últimos tres meses. Busca dos o tres de tus palabras clave principales y anota qué páginas suyas aparecen. Para una primera pasada basta con mirar a mano los títulos y los resultados.
 
-### 6. Build the calendar
+### 6. Arma el calendario
 
-Put every dated item (a sale, a launch, a campaign you saw in the ad library) on a month-by-month list. After a year of notes you can predict when a rival will discount, and you can plan to be ready before them.
+Pon cada cosa con fecha (una rebaja, un lanzamiento, una campaña que viste en la biblioteca) en una lista mes a mes. Con un año de notas puedes anticipar cuándo va a descontar un rival y estar listo antes.
 
-### 7. Write the "so what"
+### 7. Escribe el «¿y entonces?»
 
-For each competitor, finish three lines: their edge, their gap, and one action you will take. If you cannot write an action, the analysis is not finished.
+Por cada competidor termina tres líneas: su ventaja, su vacío y una acción que vas a tomar. Si no puedes escribir una acción, el análisis no está terminado.
 
-## How to read the paid-ads block
+## Cómo leer el bloque de anuncios
 
-Counting ads is not enough. These five signals turn a list of ads into a read on strategy:
+Contar anuncios no basta. Estas cinco señales convierten una lista en una lectura de la estrategia:
 
-- **Longevity.** An ad that has run for weeks is probably paying for itself. A brand rarely keeps funding something that does not work.
-- **Variations.** Many versions of the same idea means the brand is testing that idea. Look at what changes: the hook, the image, the offer.
-- **Volume.** A sudden rise in active ads usually marks a campaign or a seasonal push.
-- **Offers.** The offer in the ad shows the current commercial priority: a discount, a bundle, free shipping, a new product.
-- **Formats.** A shift from images to video, or to creator-style content, shows where the brand thinks attention is.
+- **Duración.** Un anuncio que lleva semanas probablemente se está pagando solo. Una marca rara vez sigue financiando algo que no funciona.
+- **Variaciones.** Muchas versiones de la misma idea significan que la marca la está probando. Mira qué cambia: el gancho, la imagen, la oferta.
+- **Volumen.** Una subida repentina suele marcar una campaña o un empujón de temporada.
+- **Ofertas.** La oferta del anuncio muestra la prioridad comercial del momento: un descuento, un combo, envío gratis, un producto nuevo.
+- **Formatos.** Pasar de imágenes a video, o a contenido con estilo de creador, muestra dónde cree la marca que está la atención.
 
-None of these gives you a competitor's real budget. Ad libraries do not show spend for normal commercial ads, so any figure is an estimate, built from signals like the ones above. Write "estimate" next to it in your sheet.
+Ninguna te da el presupuesto real de un competidor. Las bibliotecas no muestran el gasto de los anuncios comerciales comunes, así que cualquier cifra es un estimado hecho con señales como estas. Escribe «estimado» al lado en tu hoja.
 
-## A filled example
+## Un ejemplo lleno
 
-The example below is an illustration with made-up brands, so you can see how the sheet reads once it is full. It is not real data.
+El ejemplo es una ilustración con marcas inventadas, para que veas cómo se lee la hoja cuando está completa. No son datos reales.
 
-| | You | Brand A | Brand B |
-|---|---|---|---|
-| One-line promise | Natural skincare for sensitive skin | Affordable skincare for everyone | Dermatologist-developed skincare |
-| Current promo | None | 20% off site-wide | Free sample with any order |
-| Active ads (Meta) | 4 | 38 | 11 |
-| Longest-running ad | 12 days | 61 days | 94 days |
-| Main offer in ads | Product benefits | Discount code | Free sample |
-| Posting frequency | 2 per week | 5 per week | 3 per week |
-| Next expected push | Mother's Day | Mid-year sale | Launch in spring |
-| Their edge | | Volume and price | Trust and long-running winners |
-| Their gap | | Little video | Few ads on TikTok |
-| What we do | | Avoid a price fight | Test a video format on TikTok |
+|                          | Tú                                    | Marca A                                   | Marca B                                    |
+| ------------------------ | ------------------------------------- | ----------------------------------------- | ------------------------------------------ |
+| Promesa en una línea     | Cuidado natural para pieles sensibles | Cuidado de la piel económico y para todos | Cuidado de la piel creado por dermatólogos |
+| Promoción vigente        | Ninguna                               | 20% en toda la web                        | Muestra gratis con cualquier pedido        |
+| Anuncios activos (Meta)  | 4                                     | 38                                        | 11                                         |
+| Anuncio más duradero     | 12 días                               | 61 días                                   | 94 días                                    |
+| Oferta en los anuncios   | Beneficios del producto               | Código de descuento                       | Muestra gratis                             |
+| Frecuencia en redes      | 2 por semana                          | 5 por semana                              | 3 por semana                               |
+| Próximo empujón esperado | Día de la Madre                       | Rebajas de mitad de año                   | Lanzamiento en marzo                       |
+| Su ventaja               |                                       | Volumen y precio                          | Confianza y anuncios probados              |
+| Su vacío                 |                                       | Poco video                                | Pocos anuncios en TikTok                   |
+| Qué hacemos              |                                       | Evitar la guerra de precios               | Probar un formato de video en TikTok       |
 
-Reading it takes ten seconds: Brand A competes on price and volume, Brand B on trust, and the open space for you is video on a platform where B is thin. That sentence is the point of the whole sheet.
+Leerla toma diez segundos: la marca A compite con precio y volumen, la B con confianza, y el espacio libre para ti es el video en una plataforma donde B es débil. Esa frase es la razón de ser de toda la hoja.
 
-## Keep the template alive: a weekly routine
+## Mantén viva la plantilla: una rutina semanal
 
-A one-time analysis ages in weeks. Set a 30-minute block each week:
+Un análisis hecho una sola vez envejece en semanas. Reserva 30 minutos cada semana:
 
-1. Open each ad library and note changes in active ads and new creatives.
-2. Check the competitor homepages for promo changes and take a screenshot.
-3. Scan their last week of posts.
-4. Add one line to the calendar and one line to "so what."
+1. Abre cada biblioteca y anota cambios en la cantidad de anuncios y piezas nuevas.
+2. Revisa si cambiaron las promociones en las páginas de inicio y toma captura.
+3. Repasa sus publicaciones de la última semana.
+4. Añade una línea al calendario y una al «¿y entonces?».
 
-After a month you have a timeline, which is worth far more than a snapshot.
+En un mes tienes una línea de tiempo, que vale mucho más que una foto suelta.
 
-## When a report does this faster
+## Cuándo un informe lo hace más rápido
 
-The manual version works for three competitors. It gets slow at five, and the paid-ads and calendar blocks are the slowest because they mean opening several libraries (our guide to [finding competitor ads](/blog/competitor-ads-find-and-analyze) lists them all), matching dates and estimating spend by hand.
+La versión manual funciona con tres competidores. Con cinco se vuelve lenta, y los bloques de anuncios y calendario son los que más demoran, porque implican abrir varias bibliotecas (nuestra guía para [ver los anuncios de la competencia](/blog/competitor-ads-find-and-analyze) las lista todas), cruzar fechas y estimar el gasto a mano.
 
-[REA Marketing](/) automates exactly those blocks. You enter a brand and its website, choose one to three months, and get a report with its Meta and TikTok ads, its Instagram activity, its discounts and an estimate of its weekly ad spend, which you can read online or download as a PDF. Your [first report is free](/signup), so you can fill your template's hardest rows from one report and spend your time on the "so what" instead.
+[REA Marketing](/) automatiza justo esos bloques. Escribes una marca y su web, eliges de uno a tres meses y recibes un informe con sus anuncios de Meta y TikTok, su actividad en Instagram, sus descuentos y un estimado de su gasto semanal en anuncios, para leer en la web o descargar en PDF. [Crea tu cuenta](/signup), llena con un informe las filas más difíciles de tu plantilla y dedica tu tiempo al «¿y entonces?».
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-### What is a competitor analysis template?
+### ¿Qué es una plantilla de análisis de competencia?
 
-It is a structured sheet or document where you record the same facts about each competitor so you can compare them side by side. For marketing, those facts usually cover positioning, offer, ads, content and a calendar of campaigns.
+Es una hoja o documento ordenado donde anotas los mismos datos de cada competidor para compararlos lado a lado. En marketing suelen ser posicionamiento, oferta, anuncios, contenido y un calendario de campañas.
 
-### Is there a free competitor analysis template I can use?
+### ¿Hay una plantilla de análisis de competencia gratis?
 
-Yes. The table in this article is free to copy into Google Sheets, Excel or any doc. Many software vendors also offer free downloads in Word, Excel and PDF formats; pick the one that you will actually keep updated.
+Sí. La tabla de este artículo se puede copiar gratis en Google Sheets, Excel o cualquier documento. Muchos proveedores de software también ofrecen descargas en Word, Excel y PDF; elige la que de verdad vayas a mantener al día.
 
-### How many competitors should I include?
+### ¿Cuántos competidores debo incluir?
 
-Three to five. Include a direct rival, a substitute and an aspirational brand. More than five makes the sheet hard to maintain.
+De tres a cinco. Incluye un rival directo, un sustituto y una marca aspiracional. Con más de cinco la hoja es difícil de mantener.
 
-### How often should I update it?
+### ¿Cada cuánto la actualizo?
 
-Check ads and promos weekly, and review positioning and pricing monthly. Date every change so the sheet becomes a history.
+Revisa anuncios y promociones cada semana, y posicionamiento y precios cada mes. Ponle fecha a cada cambio para que la hoja se vuelva un historial.
 
-### What are the main steps of a competitive analysis?
+### ¿Cuáles son los pasos principales de un análisis de competencia?
 
-Choose competitors, capture their positioning and offer, pull their ads, review their social and search content, build a calendar, and finish with what you will do about it. For a time-boxed version, see [how to run a competitive analysis in marketing in one afternoon](/blog/competitive-analysis-marketing).
+Elegir competidores, capturar su posicionamiento y su oferta, sacar sus anuncios, revisar sus redes y su contenido, armar un calendario y terminar con lo que vas a hacer. Para una versión con horario, mira [cómo hacer un análisis de la competencia en una tarde](/blog/competitive-analysis-marketing).
 
-### Can I see how much a competitor spends on ads?
+### ¿Puedo ver cuánto gasta un competidor en anuncios?
 
-Not directly. The public ad libraries show which ads run, not what they cost, so spend has to be estimated from signals such as the number of active ads and how long they run.
+No directamente. Las bibliotecas públicas muestran qué anuncios corren, no cuánto cuestan, así que el gasto se estima con señales como la cantidad de anuncios activos y cuánto duran.
