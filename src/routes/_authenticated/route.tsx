@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { AvisoRenovacion } from "@/components/AvisoRenovacion";
 import { Logo } from "@/components/Logo";
 import { disponibles, useCuenta } from "@/lib/cuenta";
 import { cn } from "@/lib/utils";
@@ -154,6 +155,7 @@ function Layout() {
           })}
         </nav>
       </header>
+      {c && !ruta.startsWith("/credits") && <AvisoRenovacion c={c} />}
       <main key={ruta} className="relative mx-auto max-w-[1160px] px-5 pt-10 pb-24 sm:pt-14">
         <Outlet />
       </main>
