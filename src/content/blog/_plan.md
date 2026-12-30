@@ -8,31 +8,31 @@ KD = dificultad 0-100. No es un post: los archivos que empiezan por "_" no se pu
 
 ## Publicados
 
-| Fecha      | Slug                                  | Palabra clave en español                | Volumen               | KD  |
-| ---------- | ------------------------------------- | --------------------------------------- | --------------------- | --- |
-| 2026-12-14 | meta-ad-library-guide                 | biblioteca de anuncios de meta          | ES 880                | 18  |
-| 2026-12-14 | google-ads-transparency-center-guide  | centro de transparencia de google ads   | sin datos de Serpstat | n/a |
-| 2026-12-15 | tiktok-ad-library-guide               | biblioteca de anuncios de tiktok        | sin datos de Serpstat | n/a |
-| 2026-12-16 | competitor-analysis-template          | plantilla de análisis de competencia    | sin datos de Serpstat | n/a |
-| 2026-12-17 | competitor-ads-find-and-analyze       | anuncios de la competencia              | sin datos de Serpstat | n/a |
-| 2026-12-22 | competitive-analysis-marketing        | análisis de la competencia en marketing | sin datos de Serpstat | n/a |
-| 2026-12-23 | competitor-marketing-analysis-example | análisis de marketing de la competencia | sin datos de Serpstat | n/a |
-| 2026-12-24 | black-friday-marketing-strategy       | estrategia de black friday              | sin datos de Serpstat | n/a |
-| 2026-12-28 | valentines-day-marketing-ideas        | ideas de marketing para san valentín    | sin datos de Serpstat | n/a |
-| 2026-12-29 | youtube-ad-library-guide              | biblioteca de anuncios de youtube       | sin datos de Serpstat | n/a |
+| Fecha      | Slug                                  | Palabra clave en español                | Volumen                         | KD    |
+| ---------- | ------------------------------------- | --------------------------------------- | ------------------------------- | ----- |
+| 2026-12-14 | meta-ad-library-guide                 | biblioteca de anuncios de meta          | ES 880                          | 18    |
+| 2026-12-14 | google-ads-transparency-center-guide  | centro de transparencia de google ads   | sin datos de Serpstat           | n/a   |
+| 2026-12-15 | tiktok-ad-library-guide               | biblioteca de anuncios de tiktok        | sin datos de Serpstat           | n/a   |
+| 2026-12-16 | competitor-analysis-template          | plantilla de análisis de competencia    | sin datos de Serpstat           | n/a   |
+| 2026-12-17 | competitor-ads-find-and-analyze       | anuncios de la competencia              | sin datos de Serpstat           | n/a   |
+| 2026-12-22 | competitive-analysis-marketing        | análisis de la competencia en marketing | sin datos de Serpstat           | n/a   |
+| 2026-12-23 | competitor-marketing-analysis-example | análisis de marketing de la competencia | sin datos de Serpstat           | n/a   |
+| 2026-12-24 | black-friday-marketing-strategy       | estrategia de black friday              | sin datos de Serpstat           | n/a   |
+| 2026-12-28 | valentines-day-marketing-ideas        | ideas de marketing para san valentín    | sin datos de Serpstat           | n/a   |
+| 2026-12-29 | youtube-ad-library-guide              | biblioteca de anuncios de youtube       | sin datos de Serpstat           | n/a   |
+| 2026-12-30 | benchmarking                          | benchmarking                            | CO 14.800, MX 33.100, ES 18.100 | 22-33 |
 
 ## Siguientes (primero lo de más valor)
 
-| Palabra clave                           | Volumen                         | KD    | Enfoque                                                                                                           |
-| --------------------------------------- | ------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------- |
-| benchmarking                            | CO 14.800, MX 33.100, ES 18.100 | 22-33 | Qué es y cómo hacerlo en marketing, con un ejemplo real de marcas; incluye benchmarking competitivo (CO 70, KD 4) |
-| matriz de perfil competitivo            | CO 210, MX 390                  | 7-17  | Qué es, cómo se llena y un ejemplo resuelto; enlazar la plantilla                                                 |
-| cinco fuerzas de porter                 | CO 480, MX 590, ES 480          | 15-25 | Las cinco fuerzas aplicadas a una marca de moda en Colombia, con datos públicos                                   |
-| cuanto cuesta la publicidad en facebook | MX 320                          | 20    | Cómo se calcula, tarifas de referencia y cómo estimar el gasto de un competidor                                   |
-| promociones día de la madre             | MX 110                          | 8     | Ideas de anuncios reales, con el método del post de San Valentín; publicar a finales de marzo                     |
-| amor y amistad colombia                 | CO 9.900                        | 24    | Qué hacen las marcas en septiembre; publicar en julio de 2027                                                     |
-| campañas de navidad                     | CO 2.900, ES 2.400              | 16-23 | Desmonte de campañas reales; publicar en octubre de 2027                                                          |
-| hot sale colombia                       | CO 720                          | 15    | Fechas y ofertas de las marcas; publicar 6 a 8 semanas antes                                                      |
+| Palabra clave                           | Volumen                | KD    | Enfoque                                                                                       |
+| --------------------------------------- | ---------------------- | ----- | --------------------------------------------------------------------------------------------- |
+| matriz de perfil competitivo            | CO 210, MX 390         | 7-17  | Qué es, cómo se llena y un ejemplo resuelto; enlazar la plantilla                             |
+| cinco fuerzas de porter                 | CO 480, MX 590, ES 480 | 15-25 | Las cinco fuerzas aplicadas a una marca de moda en Colombia, con datos públicos               |
+| cuanto cuesta la publicidad en facebook | MX 320                 | 20    | Cómo se calcula, tarifas de referencia y cómo estimar el gasto de un competidor               |
+| promociones día de la madre             | MX 110                 | 8     | Ideas de anuncios reales, con el método del post de San Valentín; publicar a finales de marzo |
+| amor y amistad colombia                 | CO 9.900               | 24    | Qué hacen las marcas en septiembre; publicar en julio de 2027                                 |
+| campañas de navidad                     | CO 2.900, ES 2.400     | 16-23 | Desmonte de campañas reales; publicar en octubre de 2027                                      |
+| hot sale colombia                       | CO 720                 | 15    | Fechas y ofertas de las marcas; publicar 6 a 8 semanas antes                                  |
 
 ## Ideas y notas
 
@@ -45,3 +45,4 @@ KD = dificultad 0-100. No es un post: los archivos que empiezan por "_" no se pu
   ahí se pueden leer los anuncios reales de la temporada pasada. Publicar 6 a 8 semanas antes de cada fecha.
 - Método para Google y YouTube: con la región en un país de la UE, el Centro de transparencia muestra la primera fecha, categorías de
   audiencia y (después de 90 días) un rango de veces mostrado.
+- "benchmarking competitivo" (CO 70, KD 4) va dentro del post de benchmarking; no escribir otro.

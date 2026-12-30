@@ -96,7 +96,7 @@ Así se ve el resultado para una tienda de zapatos en línea hipotética que se 
 
 Fíjate en el largo. Un buen análisis de competencia cabe en una página, y cada línea termina en una decisión.
 
-Para ver una versión hecha por completo con datos reales, mira nuestro [ejemplo de análisis de marketing de la competencia](/blog/competitor-marketing-analysis-example), que compara ocho marcas de moda en las semanas previas a Black Friday. Para ver cómo las ofertas y las fechas se vuelven un plan, lee nuestro desglose de la [estrategia de Black Friday](/blog/black-friday-marketing-strategy).
+Para ver una versión hecha por completo con datos reales, mira nuestro [ejemplo de análisis de marketing de la competencia](/blog/competitor-marketing-analysis-example), que compara ocho marcas de moda en las semanas previas a Black Friday. Si quieres medirte contra esas cifras, la guía de [benchmarking](/blog/benchmarking) muestra cómo sacar puntos de referencia. Para ver cómo las ofertas y las fechas se vuelven un plan, lee nuestro desglose de la [estrategia de Black Friday](/blog/black-friday-marketing-strategy).
 
 ## Errores que desperdician la tarde
 
