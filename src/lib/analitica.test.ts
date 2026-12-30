@@ -56,6 +56,10 @@ describe("page views", () => {
     registrarPagina(`/report/${ID}`, "G-ABC123");
     expect(n.scripts).toHaveLength(1);
     expect(n.vistas()).toHaveLength(2);
+    // Settings must come before "js": the tag sends its own raw page view otherwise.
+    const cola = (n.win.dataLayer ?? []).map((a) => Array.from(a));
+    expect(cola[0]?.[1]).toMatchObject({ send_page_view: false, page_location: `${W}/` });
+    expect(cola[1]?.[0]).toBe("js");
     const ultimo = JSON.stringify(n.win.dataLayer?.slice(-2));
     expect(ultimo).not.toContain("Nike");
     expect(ultimo).not.toContain(ID);

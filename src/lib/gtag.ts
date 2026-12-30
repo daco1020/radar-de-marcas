@@ -4,8 +4,13 @@
 export type Gtag = (...args: unknown[]) => void;
 export type VentanaGtag = Window & { dataLayer?: unknown[]; gtag?: Gtag };
 
-/** Returns gtag, loading the script the first time. */
-export function cargarGtag(id: string): Gtag {
+/**
+ * Returns gtag, loading the script the first time.
+ *
+ * The tag configures itself as soon as it reads the "js" command and sends a page view with the raw
+ * address, before any later command. So `ajustes` go first; after "js" they would be too late.
+ */
+export function cargarGtag(id: string, ajustes: Record<string, unknown> = {}): Gtag {
   const w = window as VentanaGtag;
   if (w.gtag) return w.gtag;
 
@@ -16,8 +21,8 @@ export function cargarGtag(id: string): Gtag {
     cola.push(arguments);
   };
   w.gtag = gtag;
+  gtag("set", { allow_ad_personalization_signals: false, ...ajustes });
   gtag("js", new Date());
-  gtag("set", "allow_ad_personalization_signals", false);
 
   const s = document.createElement("script");
   s.async = true;

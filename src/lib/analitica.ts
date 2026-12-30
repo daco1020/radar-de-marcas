@@ -50,14 +50,16 @@ export function registrarPagina(ruta: string, id: string = GA_ID): void {
       : direccionLimpia(location.origin + ultima);
     ultima = ruta;
 
-    const gtag = cargarGtag(id);
     // `set` also covers the events GA sends by itself, such as scroll. Report titles name a brand.
-    gtag("set", {
+    const pagina = {
       page_location: actual,
       page_referrer: referente,
       page_title: ES_INFORME.test(ruta) ? "Informe · REA Marketing" : document.title,
-    });
-    if (primera) gtag("config", id, { send_page_view: false, allow_google_signals: false });
+    };
+    const opciones = { send_page_view: false, allow_google_signals: false };
+    const gtag = cargarGtag(id, { ...pagina, ...opciones });
+    gtag("set", pagina);
+    if (primera) gtag("config", id, opciones);
     gtag("event", "page_view", { send_to: id });
   } catch {
     // Tracking must never break the page.

@@ -134,8 +134,9 @@ function RootComponent() {
   const lista = useRouterState({
     select: (s) => (s.resolvedLocation ?? s.location).pathname,
   });
-  useEffect(() => iniciarAnuncios(), []);
+  // Analytics goes first: its settings must reach the Google tag before the tag starts.
   useEffect(() => registrarPagina(lista), [lista]);
+  useEffect(() => iniciarAnuncios(), []);
   useEffect(() => registrarVisita(ruta), [ruta]);
 
   return (
