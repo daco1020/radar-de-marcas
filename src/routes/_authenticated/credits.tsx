@@ -6,7 +6,15 @@ import { Check, Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { confirmarPago, crearOrden, type Checkout } from "@/lib/pagos.functions";
-import { estadoOrden, textoCuenta, useCuenta, usePaquetes, useSinEstrenar } from "@/lib/cuenta";
+import { medirCompra } from "@/lib/analitica";
+import {
+  compraDeOrden,
+  estadoOrden,
+  textoCuenta,
+  useCuenta,
+  usePaquetes,
+  useSinEstrenar,
+} from "@/lib/cuenta";
 import { guardarOrden, olvidarOrden, ordenPendiente } from "@/lib/regreso";
 import { cn } from "@/lib/utils";
 
@@ -111,6 +119,11 @@ function Creditos() {
         if (!vivo) return;
         if (estado === "aprobado") {
           olvidarOrden(orden);
+          // Sin esperar: medir la venta no puede retrasar la entrada al panel.
+          void compraDeOrden(orden).then(
+            (compra) => compra && medirCompra(orden, compra),
+            () => undefined,
+          );
           await qc.invalidateQueries({ queryKey: ["cuenta"] });
           if (vivo) navigate({ to: "/panel", search: { pago: "aprobado" }, replace: true });
           return;

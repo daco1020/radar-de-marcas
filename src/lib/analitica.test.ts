@@ -32,7 +32,11 @@ describe("page views", () => {
     const win: { dataLayer?: ArrayLike<unknown>[] } = {};
     vi.stubGlobal("window", win);
     vi.stubGlobal("navigator", { userAgent: "Mozilla/5.0 Safari/605", webdriver: false });
-    vi.stubGlobal("localStorage", { getItem: () => (noContar ? "1" : null) });
+    const guardado = new Map<string, string>(noContar ? [["rea-no-contar", "1"]] : []);
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => guardado.get(k) ?? null,
+      setItem: (k: string, v: string) => guardado.set(k, v),
+    });
     vi.stubGlobal("document", {
       title: "Nike · Informe",
       referrer: "",
@@ -63,6 +67,35 @@ describe("page views", () => {
     const ultimo = JSON.stringify(n.win.dataLayer?.slice(-2));
     expect(ultimo).not.toContain("Nike");
     expect(ultimo).not.toContain(ID);
+  });
+  it("counts sign-up and each purchase once, without the order number", async () => {
+    const n = navegador();
+    const m = await import("./analitica");
+    n.ir("/credits");
+    m.registrarPagina("/credits", "G-ABC123");
+    m.medirRegistro("G-ABC123");
+    m.medirRegistro("G-ABC123");
+    const compra = { monto: 19, moneda: "USD", informes: 30 };
+    await m.medirCompra("REA-SECRETA-1", compra, "G-ABC123");
+    await m.medirCompra("REA-SECRETA-1", compra, "G-ABC123");
+    await m.medirCompra("REA-SECRETA-2", compra, "G-ABC123");
+    const eventos = (n.win.dataLayer ?? []).map((a) => Array.from(a));
+    expect(eventos.filter((a) => a[1] === "sign_up")).toHaveLength(1);
+    const ventas = eventos.filter((a) => a[1] === "purchase");
+    expect(ventas).toHaveLength(2);
+    expect(ventas[0]?.[2]).toMatchObject({ value: 19, currency: "USD" });
+    expect(JSON.stringify(eventos)).not.toContain("SECRETA");
+  });
+  it("does not measure sales for browsers that opted out, even if Ads loaded the tag", async () => {
+    const n = navegador(true);
+    const m = await import("./analitica");
+    const { cargarGtag } = await import("./gtag");
+    n.ir("/credits");
+    m.registrarPagina("/credits", "G-ABC123");
+    cargarGtag("AW-1");
+    m.medirRegistro("G-ABC123");
+    await m.medirCompra("X", { monto: 19, moneda: "USD", informes: 30 }, "G-ABC123");
+    expect(JSON.stringify(n.win.dataLayer)).not.toMatch(/sign_up|purchase/);
   });
   it("loads nothing for browsers that opted out", async () => {
     const n = navegador(true);

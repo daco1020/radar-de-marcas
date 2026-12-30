@@ -92,6 +92,22 @@ export async function estadoOrden(orderId: string): Promise<string | null> {
   return (data?.estado as string | undefined) ?? null;
 }
 
+/** Lo que se pagó en una orden, para medir la venta. */
+export async function compraDeOrden(orderId: string) {
+  const { data } = await db
+    .from("pagos")
+    .select("monto, moneda, informes")
+    .eq("order_id", orderId)
+    .maybeSingle();
+  return data
+    ? {
+        monto: Number(data.monto),
+        moneda: String(data.moneda),
+        informes: Number(data.informes),
+      }
+    : null;
+}
+
 export function usePaquetes() {
   return useQuery({
     queryKey: ["paquetes"],

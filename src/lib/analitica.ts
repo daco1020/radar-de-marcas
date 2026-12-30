@@ -1,4 +1,4 @@
-import { cargarGtag } from "./gtag";
+import { cargarGtag, type VentanaGtag } from "./gtag";
 import { visitaExcluida } from "./visitas";
 
 // Google Analytics 4: page views for every visitor, next to our own count in visitas.ts.
@@ -63,5 +63,65 @@ export function registrarPagina(ruta: string, id: string = GA_ID): void {
     gtag("event", "page_view", { send_to: id });
   } catch {
     // Tracking must never break the page.
+  }
+}
+
+const CLAVE_REGISTRO = "rea-ga-registro";
+const CLAVE_COMPRAS = "rea-ga-compras";
+
+/** gtag, only where page views are being counted. Google Ads may load it on its own. */
+function gtagActivo() {
+  return ultima === null || visitaExcluida() ? undefined : (window as VentanaGtag).gtag;
+}
+
+/** Call once the account exists. Counts at most once per browser. */
+export function medirRegistro(id: string = GA_ID): void {
+  if (typeof window === "undefined") return;
+  try {
+    const gtag = gtagActivo();
+    if (!gtag || localStorage.getItem(CLAVE_REGISTRO) === "1") return;
+    gtag("event", "sign_up", { send_to: id, method: "email" });
+    localStorage.setItem(CLAVE_REGISTRO, "1");
+  } catch {
+    // Tracking must never break sign-up.
+  }
+}
+
+export type Compra = { monto: number; moneda: string; informes: number };
+
+/** One-way code for an order, so Google can discard repeats without knowing the order number. */
+async function codigoDeOrden(orden: string): Promise<string> {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(orden));
+  return Array.from(new Uint8Array(h).slice(0, 10), (b) => b.toString(16).padStart(2, "0")).join(
+    "",
+  );
+}
+
+/** Call once Bold's payment is approved. Reopening the return address does not count it again. */
+export async function medirCompra(orden: string, c: Compra, id: string = GA_ID): Promise<void> {
+  if (typeof window === "undefined") return;
+  try {
+    const gtag = gtagActivo();
+    if (!gtag || !(c.monto > 0) || !c.moneda) return;
+    const codigo = await codigoDeOrden(orden);
+    const contadas = (localStorage.getItem(CLAVE_COMPRAS) ?? "").split(",").filter(Boolean);
+    if (contadas.includes(codigo)) return;
+    gtag("event", "purchase", {
+      send_to: id,
+      transaction_id: codigo,
+      value: c.monto,
+      currency: c.moneda,
+      items: [
+        {
+          item_id: "plan-mensual",
+          item_name: `Plan mensual · ${c.informes} créditos`,
+          price: c.monto,
+          quantity: 1,
+        },
+      ],
+    });
+    localStorage.setItem(CLAVE_COMPRAS, [...contadas, codigo].slice(-20).join(","));
+  } catch {
+    // Tracking must never break the purchase.
   }
 }

@@ -11,7 +11,7 @@ No vendemos tus datos personales. El servicio es para negocios y no está dirigi
 
 ## Google Analytics
 
-Usamos Google Analytics en todas las visitas para saber cuántas personas llegan, desde dónde y qué páginas leen. Instala cookies que empiezan por `_ga` y duran hasta dos años. Google recibe un identificador aleatorio, tu dirección IP, datos del navegador y del dispositivo, y las páginas que ves. Antes de enviarlas quitamos de la dirección la marca que analizas, el número del informe y los datos del pago. No le enviamos tu nombre, tu correo ni tu empresa, y desactivamos los anuncios personalizados.
+Usamos Google Analytics en todas las visitas para saber cuántas personas llegan, desde dónde y qué páginas leen. Instala cookies que empiezan por `_ga` y duran hasta dos años. Google recibe un identificador aleatorio, tu dirección IP, datos del navegador y del dispositivo, y las páginas que ves. También le avisamos cuando se crea una cuenta y cuando se aprueba una compra, con el plan, el monto y un código que no revela tu número de orden. Antes de enviarlas quitamos de la dirección la marca que analizas, el número del informe y los datos del pago. No le enviamos tu nombre, tu correo ni tu empresa, y desactivamos los anuncios personalizados.
 
 Puedes bloquear estas cookies en tu navegador o instalar el [complemento de inhabilitación de Google Analytics](https://tools.google.com/dlpage/gaoptout?hl=es), y el sitio seguirá funcionando.
 

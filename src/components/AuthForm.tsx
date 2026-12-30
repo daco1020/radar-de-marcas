@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
+import { medirRegistro } from "@/lib/analitica";
 import { contarCuentaCreada, esCuentaNueva } from "@/lib/anuncios";
 import { mensajeAuth } from "@/lib/auth-errors";
 import { paginaAlEntrar } from "@/lib/cuenta";
@@ -54,7 +55,10 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
       });
       setLoading(false);
       if (error) return setErr(mensajeAuth(error));
-      if (esCuentaNueva(data.user)) contarCuentaCreada();
+      if (esCuentaNueva(data.user)) {
+        contarCuentaCreada();
+        medirRegistro();
+      }
       if (data.session) navigate({ to: "/credits", search: { motivo: "bienvenida" } });
       else setMsg("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
     }
