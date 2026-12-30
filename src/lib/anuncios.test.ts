@@ -6,6 +6,7 @@ import {
   iniciarAnuncios,
   vieneDeAnuncio,
 } from "./anuncios";
+import { cargarGtag } from "./gtag";
 
 const C = { id: "AW-123456789", etiquetaCuenta: "AbC-d_1" };
 
@@ -61,6 +62,22 @@ describe("Google Ads measurement", () => {
     const sinIds = navegador("?gclid=x");
     iniciarAnuncios({ id: "", etiquetaCuenta: "" });
     expect(sinIds.scripts).toHaveLength(0);
+  });
+  it("ignores organic sign-ups even when Analytics already loaded the tag", () => {
+    const n = navegador("");
+    cargarGtag("G-ABC123");
+    iniciarAnuncios(C);
+    contarCuentaCreada(C);
+    expect(n.conversiones()).toEqual([]);
+    expect(JSON.stringify(n.win.dataLayer)).not.toContain("AW-");
+  });
+  it("still measures ad clicks when Analytics loaded the tag first, with one script", () => {
+    const n = navegador("?gclid=x");
+    cargarGtag("G-ABC123");
+    iniciarAnuncios(C);
+    contarCuentaCreada(C);
+    expect(n.scripts).toHaveLength(1);
+    expect(n.conversiones()).toHaveLength(1);
   });
   it("counts one conversion per browser after an ad click, with no personal data", () => {
     const n = navegador("?gclid=x");

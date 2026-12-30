@@ -9,18 +9,24 @@
 
 No vendemos tus datos personales. El servicio es para negocios y no está dirigido a menores de 18 años.
 
+## Google Analytics
+
+Usamos Google Analytics en todas las visitas para saber cuántas personas llegan, desde dónde y qué páginas leen. Instala cookies que empiezan por `_ga` y duran hasta dos años. Google recibe un identificador aleatorio, tu dirección IP, datos del navegador y del dispositivo, y las páginas que ves. Antes de enviarlas quitamos de la dirección la marca que analizas, el número del informe y los datos del pago. No le enviamos tu nombre, tu correo ni tu empresa, y desactivamos los anuncios personalizados.
+
+Puedes bloquear estas cookies en tu navegador o instalar el [complemento de inhabilitación de Google Analytics](https://tools.google.com/dlpage/gaoptout?hl=es), y el sitio seguirá funcionando.
+
 ## Google Ads
 
-Si llegas desde uno de nuestros anuncios de Google, cargamos la etiqueta de Google. Esta instala cookies que empiezan por `_gcl` y le dice a Google si creas una cuenta, para saber qué anuncios funcionan. Google recibe el identificador del clic, tu dirección IP y datos del navegador y de la página. No le enviamos tu nombre, tu correo ni tu empresa, y en nuestra etiqueta desactivamos los anuncios personalizados.
+Si llegas desde uno de nuestros anuncios de Google, activamos también la medición de Google Ads. Esta instala cookies que empiezan por `_gcl` y le dice a Google si creas una cuenta, para saber qué anuncios funcionan. Google recibe el identificador del clic, tu dirección IP y datos del navegador y de la página. No le enviamos tu nombre, tu correo ni tu empresa, y en nuestra etiqueta desactivamos los anuncios personalizados.
 
-La etiqueta también se carga en visitas posteriores hasta que esas cookies vencen o las borras. Si nunca has llegado desde un anuncio de Google, no se carga. Puedes bloquear estas cookies en tu navegador y el sitio seguirá funcionando. Lee [cómo usa Google estos datos](https://policies.google.com/technologies/partner-sites?hl=es).
+Esta medición sigue activa en visitas posteriores hasta que esas cookies vencen o las borras. Si nunca has llegado desde un anuncio de Google, no se activa. Puedes bloquear estas cookies en tu navegador y el sitio seguirá funcionando. Lee [cómo usa Google estos datos](https://policies.google.com/technologies/partner-sites?hl=es).
 
 ## Quién recibe tus datos
 
 - **Lovable y sus proveedores de nube:** alojamiento, base de datos e inicio de sesión.
 - **Cloudflare:** entrega del sitio.
 - **Bold:** pagos.
-- **Google:** medición de anuncios y fuentes tipográficas. Al cargar las fuentes, Google recibe tu dirección IP.
+- **Google:** medición de visitas y de anuncios, y fuentes tipográficas. Al cargar las fuentes, Google recibe tu dirección IP.
 - **treg:** datos públicos de publicidad para los informes. Recibe la marca que analizas, no los datos de tu cuenta.
 
 Algunos procesan datos fuera de Colombia, incluso en Estados Unidos. También podemos compartir datos cuando la ley lo exija.

@@ -14,6 +14,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { registrarPagina } from "../lib/analitica";
 import { iniciarAnuncios } from "../lib/anuncios";
 import { registrarVisita } from "../lib/visitas";
 
@@ -129,7 +130,12 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const ruta = useRouterState({ select: (s) => s.location.pathname });
+  // Changes once the new page has rendered, so Analytics reads its address and title, not the old ones.
+  const lista = useRouterState({
+    select: (s) => (s.resolvedLocation ?? s.location).pathname,
+  });
   useEffect(() => iniciarAnuncios(), []);
+  useEffect(() => registrarPagina(lista), [lista]);
   useEffect(() => registrarVisita(ruta), [ruta]);
 
   return (

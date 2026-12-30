@@ -1,8 +1,11 @@
+import { cargarGtag, type VentanaGtag } from "./gtag";
+
 // Google Ads conversion measurement: counts accounts created from ad clicks.
 //
-// The Google tag loads only for people who arrived from a Google ad (click id in the URL, or the
-// cookie the tag left on an earlier ad click). Everyone else never contacts Google, so organic
-// visits stay cookie-free, as in visitas.ts. No name, email or user id is ever sent.
+// Google Ads is configured only for people who arrived from a Google ad (click id in the URL, or the
+// cookie the tag left on an earlier ad click). The tag itself also loads for everyone else, for
+// Analytics (analitica.ts), so its presence says nothing about ads: `reaAnuncios` does. No name, email
+// or user id is ever sent.
 
 /** Public ids from Google Ads > Goals > Conversions. While either is empty, nothing loads. */
 export const GOOGLE_ADS = {
@@ -15,7 +18,7 @@ export const GOOGLE_ADS = {
 const CLAVE_CONTADA = "rea-ads-cuenta";
 
 type Config = typeof GOOGLE_ADS;
-type VentanaGtag = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+type VentanaAnuncios = VentanaGtag & { reaAnuncios?: boolean };
 
 export function configValida(c: Config): boolean {
   return /^AW-\d+$/.test(c.id) && /^[\w-]+$/.test(c.etiquetaCuenta);
@@ -35,24 +38,12 @@ export function esCuentaNueva(user: { identities?: unknown[] | null } | null): b
 export function iniciarAnuncios(c: Config = GOOGLE_ADS): void {
   if (typeof window === "undefined") return;
   try {
-    const w = window as VentanaGtag;
-    if (w.gtag || !configValida(c)) return;
+    const w = window as VentanaAnuncios;
+    if (w.reaAnuncios || !configValida(c)) return;
     if (!vieneDeAnuncio(location.search, document.cookie)) return;
 
-    const cola: unknown[] = (w.dataLayer ??= []);
-    // gtag.js only understands the `arguments` object, not a plain array.
-    w.gtag = function () {
-      // eslint-disable-next-line prefer-rest-params
-      cola.push(arguments);
-    };
-    w.gtag("js", new Date());
-    w.gtag("set", "allow_ad_personalization_signals", false);
-    w.gtag("config", c.id);
-
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${c.id}`;
-    document.head.appendChild(s);
+    cargarGtag(c.id)("config", c.id);
+    w.reaAnuncios = true;
   } catch {
     // Tracking must never break the page.
   }
@@ -62,8 +53,9 @@ export function iniciarAnuncios(c: Config = GOOGLE_ADS): void {
 export function contarCuentaCreada(c: Config = GOOGLE_ADS): void {
   if (typeof window === "undefined") return;
   try {
-    const { gtag } = window as VentanaGtag;
-    if (!gtag || !configValida(c) || localStorage.getItem(CLAVE_CONTADA) === "1") return;
+    const { gtag, reaAnuncios } = window as VentanaAnuncios;
+    if (!gtag || !reaAnuncios || !configValida(c) || localStorage.getItem(CLAVE_CONTADA) === "1")
+      return;
     gtag("event", "conversion", { send_to: `${c.id}/${c.etiquetaCuenta}` });
     localStorage.setItem(CLAVE_CONTADA, "1");
   } catch {

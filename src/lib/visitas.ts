@@ -58,16 +58,21 @@ function id(store: Storage, clave: string): string {
   return v;
 }
 
+/** Browsers that opted out, bots and local development are never counted. */
+export function visitaExcluida(): boolean {
+  if (localStorage.getItem(CLAVE_NO_CONTAR) === "1") return true;
+  if (esBot(navigator.userAgent, navigator.webdriver === true)) return true;
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  return local && localStorage.getItem("rea-contar-local") !== "1";
+}
+
 let primera = true;
 let ultima = "";
 
 export function registrarVisita(ruta: string): void {
   if (typeof window === "undefined") return;
   try {
-    if (localStorage.getItem(CLAVE_NO_CONTAR) === "1") return;
-    if (esBot(navigator.userAgent, navigator.webdriver === true)) return;
-    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    if (local && localStorage.getItem("rea-contar-local") !== "1") return;
+    if (visitaExcluida()) return;
     if (ruta === ultima) return;
     ultima = ruta;
 
