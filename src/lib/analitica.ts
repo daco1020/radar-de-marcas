@@ -99,7 +99,7 @@ export function medirRegistro(id: string = GA_ID): void {
 export type Compra = { monto: number; moneda: string; informes: number };
 
 /** One-way code for an order, so Google can discard repeats without knowing the order number. */
-async function codigoDeOrden(orden: string): Promise<string> {
+export async function codigoDeOrden(orden: string): Promise<string> {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(orden));
   return Array.from(new Uint8Array(h).slice(0, 10), (b) => b.toString(16).padStart(2, "0")).join(
     "",

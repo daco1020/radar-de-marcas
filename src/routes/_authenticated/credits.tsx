@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { confirmarPago, crearOrden, type Checkout } from "@/lib/pagos.functions";
 import { medirCompra } from "@/lib/analitica";
+import { contarCompra } from "@/lib/anuncios";
 import {
   compraDeOrden,
   estadoOrden,
@@ -121,7 +122,11 @@ function Creditos() {
           olvidarOrden(orden);
           // Sin esperar: medir la venta no puede retrasar la entrada al panel.
           void compraDeOrden(orden).then(
-            (compra) => compra && medirCompra(orden, compra),
+            (compra) => {
+              if (!compra) return;
+              void medirCompra(orden, compra);
+              void contarCompra(orden, compra);
+            },
             () => undefined,
           );
           await qc.invalidateQueries({ queryKey: ["cuenta"] });

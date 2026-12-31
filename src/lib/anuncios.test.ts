@@ -1,8 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registrarPagina } from "./analitica";
-import { configValida, contarCuentaCreada, esCuentaNueva, iniciarAnuncios } from "./anuncios";
+import {
+  configValida,
+  contarCompra,
+  contarCuentaCreada,
+  esCuentaNueva,
+  iniciarAnuncios,
+} from "./anuncios";
 
-const C = { contenedor: "GTM-ABC123", id: "AW-123456789", etiquetaCuenta: "AbC-d_1" };
+const C = {
+  contenedor: "GTM-ABC123",
+  id: "AW-123456789",
+  etiquetaCuenta: "AbC-d_1",
+  etiquetaCompra: "Com-p_1",
+};
 const W = "https://reamarketing.co";
 
 function navegador(ruta = "/", { noContar = false, hostname = "reamarketing.co" } = {}) {
@@ -35,6 +46,7 @@ describe("Google Ads measurement", () => {
     expect(configValida(C)).toBe(true);
     expect(configValida({ ...C, contenedor: "" })).toBe(false);
     expect(configValida({ ...C, etiquetaCuenta: "" })).toBe(false);
+    expect(configValida({ ...C, etiquetaCompra: "" })).toBe(false);
     expect(configValida({ ...C, id: "G-ABC123" })).toBe(false);
   });
   it("tells a new account from an email that already existed", () => {
@@ -87,5 +99,28 @@ describe("Google Ads measurement", () => {
     expect(n.conversiones()).toEqual([
       ["event", "conversion", { send_to: "AW-123456789/AbC-d_1" }],
     ]);
+  });
+  it("counts each purchase once with its amount, without the order number", async () => {
+    const n = navegador("/credits?bold-order-id=REA-SECRETA-1");
+    iniciarAnuncios(C);
+    const compra = { monto: 19, moneda: "USD", informes: 30 };
+    await contarCompra("REA-SECRETA-1", compra, C);
+    await contarCompra("REA-SECRETA-1", compra, C);
+    await contarCompra("REA-SECRETA-2", compra, C);
+    await contarCompra("REA-SECRETA-3", { ...compra, monto: 0 }, C);
+    expect(n.conversiones()).toHaveLength(2);
+    expect(n.conversiones()[0]?.[2]).toMatchObject({
+      send_to: "AW-123456789/Com-p_1",
+      value: 19,
+      currency: "USD",
+      transaction_id: expect.stringMatching(/^[0-9a-f]{20}$/),
+    });
+    expect(JSON.stringify(n.cola())).not.toContain("SECRETA");
+  });
+  it("counts no purchase in browsers that opted out", async () => {
+    const n = navegador("/credits", { noContar: true });
+    iniciarAnuncios(C);
+    await contarCompra("X", { monto: 19, moneda: "USD", informes: 30 }, C);
+    expect(n.cola()).toEqual([]);
   });
 });
