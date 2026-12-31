@@ -10,6 +10,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -121,6 +122,8 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        {/* In the shell, not in RootComponent, so error and 404 pages show it too. */}
+        <BotonWhatsApp />
         <Scripts />
       </body>
     </html>
