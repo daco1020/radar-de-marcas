@@ -17,9 +17,9 @@ Puedes bloquear estas cookies en tu navegador o instalar el [complemento de inha
 
 ## Google Ads
 
-Si llegas desde uno de nuestros anuncios de Google, activamos también la medición de Google Ads. Esta instala cookies que empiezan por `_gcl` y le dice a Google si creas una cuenta, para saber qué anuncios funcionan. Google recibe el identificador del clic, tu dirección IP y datos del navegador y de la página. No le enviamos tu nombre, tu correo ni tu empresa, y en nuestra etiqueta desactivamos los anuncios personalizados.
+Usamos la medición de Google Ads en todas las visitas, mediante Google Tag Manager, para saber qué anuncios funcionan. Le dice a Google qué páginas ves y si creas una cuenta. Si llegas desde uno de nuestros anuncios, instala además cookies que empiezan por `_gcl`. Google recibe el identificador del clic, si lo hay, tu dirección IP y datos del navegador y de la página, con la dirección limpia como en Google Analytics. No le enviamos tu nombre, tu correo ni tu empresa, y en nuestra etiqueta desactivamos los anuncios personalizados.
 
-Esta medición sigue activa en visitas posteriores hasta que esas cookies vencen o las borras. Si nunca has llegado desde un anuncio de Google, no se activa. Puedes bloquear estas cookies en tu navegador y el sitio seguirá funcionando. Lee [cómo usa Google estos datos](https://policies.google.com/technologies/partner-sites?hl=es).
+Puedes bloquear estas cookies en tu navegador y el sitio seguirá funcionando. Lee [cómo usa Google estos datos](https://policies.google.com/technologies/partner-sites?hl=es).
 
 ## Quién recibe tus datos
 

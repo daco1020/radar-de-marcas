@@ -1,14 +1,18 @@
-import { cargarGtag, type VentanaGtag } from "./gtag";
+import { paginaLimpia, referenteLimpio } from "./analitica";
+import { cargarScript, prepararGtag, type VentanaGtag } from "./gtag";
+import { navegadorExcluido } from "./visitas";
 
-// Google Ads conversion measurement: counts accounts created from ad clicks.
+// Google Ads conversion measurement: tells Google when an account is created.
 //
-// Google Ads is configured only for people who arrived from a Google ad (click id in the URL, or the
-// cookie the tag left on an earlier ad click). The tag itself also loads for everyone else, for
-// Analytics (analitica.ts), so its presence says nothing about ads: `reaAnuncios` does. No name, email
-// or user id is ever sent.
+// Loads for every visitor, through the Google Tag Manager container Google gave us. The container
+// holds the Google Ads tag and configures it, so there is no "config" call here: a second one would
+// count twice. Anything added to the container later runs on the site without touching this code.
+// Bots are let in on purpose, so Google can detect the tag. No name, email or user id is ever sent.
 
-/** Public ids from Google Ads > Goals > Conversions. While either is empty, nothing loads. */
+/** Public ids from Google Ads > Goals > Conversions. While any is empty, nothing loads. */
 export const GOOGLE_ADS = {
+  /** Google Tag Manager container that carries the Google Ads tag. */
+  contenedor: "GTM-TBQG9MZ6",
   /** "AW-123456789" */
   id: "AW-11484363259",
   /** Label of the "Account created" conversion: the part after the slash in send_to. */
@@ -21,13 +25,11 @@ type Config = typeof GOOGLE_ADS;
 type VentanaAnuncios = VentanaGtag & { reaAnuncios?: boolean };
 
 export function configValida(c: Config): boolean {
-  return /^AW-\d+$/.test(c.id) && /^[\w-]+$/.test(c.etiquetaCuenta);
-}
-
-export function vieneDeAnuncio(search: string, cookies: string): boolean {
-  const p = new URLSearchParams(search);
-  if (["gclid", "gbraid", "wbraid"].some((k) => p.get(k))) return true;
-  return /(?:^|;\s*)_gcl_(?:aw|gb)=/.test(cookies);
+  return (
+    /^GTM-[A-Z0-9]+$/.test(c.contenedor) &&
+    /^AW-\d+$/.test(c.id) &&
+    /^[\w-]+$/.test(c.etiquetaCuenta)
+  );
 }
 
 /** Supabase answers an already registered email without an error, but with no identities. */
@@ -39,10 +41,10 @@ export function iniciarAnuncios(c: Config = GOOGLE_ADS): void {
   if (typeof window === "undefined") return;
   try {
     const w = window as VentanaAnuncios;
-    if (w.reaAnuncios || !configValida(c)) return;
-    if (!vieneDeAnuncio(location.search, document.cookie)) return;
+    if (w.reaAnuncios || !configValida(c) || navegadorExcluido()) return;
 
-    cargarGtag(c.id)("config", c.id);
+    prepararGtag(paginaLimpia(referenteLimpio(document.referrer, location.origin)));
+    cargarScript("gtm.js", c.contenedor);
     w.reaAnuncios = true;
   } catch {
     // Tracking must never break the page.

@@ -58,12 +58,16 @@ function id(store: Storage, clave: string): string {
   return v;
 }
 
-/** Browsers that opted out, bots and local development are never counted. */
-export function visitaExcluida(): boolean {
+/** Browsers that opted out, and local development. */
+export function navegadorExcluido(): boolean {
   if (localStorage.getItem(CLAVE_NO_CONTAR) === "1") return true;
-  if (esBot(navigator.userAgent, navigator.webdriver === true)) return true;
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   return local && localStorage.getItem("rea-contar-local") !== "1";
+}
+
+/** Browsers that opted out, bots and local development are never counted. */
+export function visitaExcluida(): boolean {
+  return navegadorExcluido() || esBot(navigator.userAgent, navigator.webdriver === true);
 }
 
 let primera = true;

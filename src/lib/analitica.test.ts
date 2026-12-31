@@ -89,10 +89,10 @@ describe("page views", () => {
   it("does not measure sales for browsers that opted out, even if Ads loaded the tag", async () => {
     const n = navegador(true);
     const m = await import("./analitica");
-    const { cargarGtag } = await import("./gtag");
+    const { prepararGtag } = await import("./gtag");
     n.ir("/credits");
     m.registrarPagina("/credits", "G-ABC123");
-    cargarGtag("AW-1");
+    prepararGtag({});
     m.medirRegistro("G-ABC123");
     await m.medirCompra("X", { monto: 19, moneda: "USD", informes: 30 }, "G-ABC123");
     expect(JSON.stringify(n.win.dataLayer)).not.toMatch(/sign_up|purchase/);

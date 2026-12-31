@@ -1,23 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  configValida,
-  contarCuentaCreada,
-  esCuentaNueva,
-  iniciarAnuncios,
-  vieneDeAnuncio,
-} from "./anuncios";
-import { cargarGtag } from "./gtag";
+import { registrarPagina } from "./analitica";
+import { configValida, contarCuentaCreada, esCuentaNueva, iniciarAnuncios } from "./anuncios";
 
-const C = { id: "AW-123456789", etiquetaCuenta: "AbC-d_1" };
+const C = { contenedor: "GTM-ABC123", id: "AW-123456789", etiquetaCuenta: "AbC-d_1" };
+const W = "https://reamarketing.co";
 
-function navegador(search: string, cookie = "") {
+function navegador(ruta = "/", { noContar = false, hostname = "reamarketing.co" } = {}) {
   const scripts: { src?: string }[] = [];
-  const guardado = new Map<string, string>();
+  const guardado = new Map<string, string>(noContar ? [["rea-no-contar", "1"]] : []);
   const win: { dataLayer?: ArrayLike<unknown>[]; gtag?: unknown } = {};
   vi.stubGlobal("window", win);
-  vi.stubGlobal("location", { search });
+  vi.stubGlobal("location", { href: W + ruta, origin: W, hostname });
+  vi.stubGlobal("navigator", { userAgent: "Mozilla/5.0 Safari/605", webdriver: false });
   vi.stubGlobal("document", {
-    cookie,
+    title: "Título",
+    referrer: "",
     createElement: () => ({}),
     head: { appendChild: (s: { src?: string }) => scripts.push(s) },
   });
@@ -25,67 +22,68 @@ function navegador(search: string, cookie = "") {
     getItem: (k: string) => guardado.get(k) ?? null,
     setItem: (k: string, v: string) => guardado.set(k, v),
   });
-  const conversiones = () =>
-    (win.dataLayer ?? []).map((a) => Array.from(a)).filter((a) => a[1] === "conversion");
-  return { scripts, win, conversiones };
+  const cola = () => (win.dataLayer ?? []).map((a) => Array.from(a));
+  const conversiones = () => cola().filter((a) => a[1] === "conversion");
+  return { scripts, cola, conversiones };
 }
 
 describe("Google Ads measurement", () => {
   beforeEach(() => vi.unstubAllGlobals());
   afterEach(() => vi.unstubAllGlobals());
 
-  it("needs both ids", () => {
+  it("needs every id", () => {
     expect(configValida(C)).toBe(true);
-    expect(configValida({ id: "", etiquetaCuenta: "" })).toBe(false);
+    expect(configValida({ ...C, contenedor: "" })).toBe(false);
     expect(configValida({ ...C, etiquetaCuenta: "" })).toBe(false);
     expect(configValida({ ...C, id: "G-ABC123" })).toBe(false);
-  });
-  it("recognises ad clicks by click id or by an earlier click's cookie", () => {
-    expect(vieneDeAnuncio("?gclid=x", "")).toBe(true);
-    expect(vieneDeAnuncio("?gbraid=x", "")).toBe(true);
-    expect(vieneDeAnuncio("", "a=1; _gcl_aw=GCL.1.x")).toBe(true);
-    expect(vieneDeAnuncio("?utm_source=google", "")).toBe(false);
-    expect(vieneDeAnuncio("?gclid=", "not_gcl_aw=1")).toBe(false);
   });
   it("tells a new account from an email that already existed", () => {
     expect(esCuentaNueva({ identities: [{}] })).toBe(true);
     expect(esCuentaNueva({ identities: [] })).toBe(false);
     expect(esCuentaNueva(null)).toBe(false);
   });
-  it("loads nothing for organic visits or without ids", () => {
-    const organica = navegador("?utm_source=google");
+  it("loads the container once, with a clean address set before it starts", () => {
+    const n = navegador("/confirm?name=Nike&gclid=x#access_token=s");
+    iniciarAnuncios(C);
+    iniciarAnuncios(C);
+    expect(n.scripts.map((s) => s.src)).toEqual([
+      "https://www.googletagmanager.com/gtm.js?id=GTM-ABC123",
+    ]);
+    expect(n.cola()[0]?.[1]).toMatchObject({
+      page_location: `${W}/confirm?gclid=x`,
+      allow_ad_personalization_signals: false,
+      allow_enhanced_conversions: false,
+    });
+    expect(n.cola()[1]?.[0]).toBe("js");
+    expect(JSON.stringify(n.cola())).not.toMatch(/Nike|access_token/);
+  });
+  it("shares one queue with Analytics", () => {
+    const n = navegador();
+    registrarPagina("/", "G-ABC123");
+    iniciarAnuncios(C);
+    expect(n.scripts).toHaveLength(2);
+    expect(n.cola().filter((a) => a[0] === "js")).toHaveLength(1);
+  });
+  it("loads nothing for browsers that opted out, local development or missing ids", () => {
+    const fuera = navegador("/", { noContar: true });
     iniciarAnuncios(C);
     contarCuentaCreada(C);
-    expect(organica.scripts).toHaveLength(0);
-    expect(organica.win.dataLayer).toBeUndefined();
+    expect(fuera.scripts).toHaveLength(0);
+    expect(fuera.cola()).toEqual([]);
 
-    const sinIds = navegador("?gclid=x");
-    iniciarAnuncios({ id: "", etiquetaCuenta: "" });
-    expect(sinIds.scripts).toHaveLength(0);
+    const local = navegador("/", { hostname: "localhost" });
+    iniciarAnuncios(C);
+    expect(local.scripts).toHaveLength(0);
+
+    const sinId = navegador();
+    iniciarAnuncios({ ...C, contenedor: "" });
+    expect(sinId.scripts).toHaveLength(0);
   });
-  it("ignores organic sign-ups even when Analytics already loaded the tag", () => {
-    const n = navegador("");
-    cargarGtag("G-ABC123");
-    iniciarAnuncios(C);
-    contarCuentaCreada(C);
-    expect(n.conversiones()).toEqual([]);
-    expect(JSON.stringify(n.win.dataLayer)).not.toContain("AW-");
-  });
-  it("still measures ad clicks when Analytics loaded the tag first, with one script", () => {
-    const n = navegador("?gclid=x");
-    cargarGtag("G-ABC123");
-    iniciarAnuncios(C);
-    contarCuentaCreada(C);
-    expect(n.scripts).toHaveLength(1);
-    expect(n.conversiones()).toHaveLength(1);
-  });
-  it("counts one conversion per browser after an ad click, with no personal data", () => {
-    const n = navegador("?gclid=x");
-    iniciarAnuncios(C);
+  it("counts one conversion per browser, with no personal data", () => {
+    const n = navegador();
     iniciarAnuncios(C);
     contarCuentaCreada(C);
     contarCuentaCreada(C);
-    expect(n.scripts).toHaveLength(1);
     expect(n.conversiones()).toEqual([
       ["event", "conversion", { send_to: "AW-123456789/AbC-d_1" }],
     ]);

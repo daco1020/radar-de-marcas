@@ -1,4 +1,4 @@
-import { cargarGtag, type VentanaGtag } from "./gtag";
+import { cargarScript, prepararGtag, type VentanaGtag } from "./gtag";
 import { visitaExcluida } from "./visitas";
 
 // Google Analytics 4: page views for every visitor, next to our own count in visitas.ts.
@@ -37,6 +37,17 @@ export function referenteLimpio(referrer: string, origen: string): string {
   }
 }
 
+/** What Google may know about the page on screen. Report titles name a brand. */
+export function paginaLimpia(referente: string) {
+  return {
+    page_location: direccionLimpia(location.href),
+    page_referrer: referente,
+    page_title: ES_INFORME.test(new URL(location.href).pathname)
+      ? "Informe · REA Marketing"
+      : document.title,
+  };
+}
+
 let ultima: string | null = null;
 
 export function registrarPagina(ruta: string, id: string = GA_ID): void {
@@ -44,22 +55,20 @@ export function registrarPagina(ruta: string, id: string = GA_ID): void {
   try {
     if (!/^G-[A-Z0-9]+$/.test(id) || ruta === ultima || visitaExcluida()) return;
     const primera = ultima === null;
-    const actual = direccionLimpia(location.href);
     const referente = primera
       ? referenteLimpio(document.referrer, location.origin)
       : direccionLimpia(location.origin + ultima);
     ultima = ruta;
 
-    // `set` also covers the events GA sends by itself, such as scroll. Report titles name a brand.
-    const pagina = {
-      page_location: actual,
-      page_referrer: referente,
-      page_title: ES_INFORME.test(ruta) ? "Informe · REA Marketing" : document.title,
-    };
+    // `set` also covers the events the tags send by themselves, such as scroll.
+    const pagina = paginaLimpia(referente);
     const opciones = { send_page_view: false, allow_google_signals: false };
-    const gtag = cargarGtag(id, { ...pagina, ...opciones });
+    const gtag = prepararGtag({ ...pagina, ...opciones });
     gtag("set", pagina);
-    if (primera) gtag("config", id, opciones);
+    if (primera) {
+      cargarScript("gtag/js", id);
+      gtag("config", id, opciones);
+    }
     gtag("event", "page_view", { send_to: id });
   } catch {
     // Tracking must never break the page.
