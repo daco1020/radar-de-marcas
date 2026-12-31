@@ -64,7 +64,7 @@ Cópiala en una hoja. Cada competidor tiene una columna; cada fila es algo que h
 | Su vacío                              |     |              |              |              |
 | Qué hacemos nosotros                  |     |              |              |              |
 
-Las tres últimas filas son las que más importan. Una plantilla que termina en «lo que hacen» es un montón de datos. Una que termina en «qué hacemos nosotros» es un plan.
+Las tres últimas filas son las que más importan. Una plantilla que termina en «lo que hacen» es un montón de datos. Una que termina en «qué hacemos nosotros» es un plan. Si además quieres un puntaje por marca, pasa los datos a una [matriz de perfil competitivo](/blog/matriz-de-perfil-competitivo).
 
 ## Cómo llenarla, paso a paso
 

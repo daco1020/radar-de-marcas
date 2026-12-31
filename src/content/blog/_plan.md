@@ -21,12 +21,12 @@ KD = dificultad 0-100. No es un post: los archivos que empiezan por "_" no se pu
 | 2026-12-28 | valentines-day-marketing-ideas        | ideas de marketing para san valentín    | sin datos de Serpstat           | n/a   |
 | 2026-12-29 | youtube-ad-library-guide              | biblioteca de anuncios de youtube       | sin datos de Serpstat           | n/a   |
 | 2026-12-30 | benchmarking                          | benchmarking                            | CO 14.800, MX 33.100, ES 18.100 | 22-33 |
+| 2026-12-31 | matriz-de-perfil-competitivo          | matriz de perfil competitivo            | CO 210, MX 390                  | 7-17  |
 
 ## Siguientes (primero lo de más valor)
 
 | Palabra clave                           | Volumen                | KD    | Enfoque                                                                                       |
 | --------------------------------------- | ---------------------- | ----- | --------------------------------------------------------------------------------------------- |
-| matriz de perfil competitivo            | CO 210, MX 390         | 7-17  | Qué es, cómo se llena y un ejemplo resuelto; enlazar la plantilla                             |
 | cinco fuerzas de porter                 | CO 480, MX 590, ES 480 | 15-25 | Las cinco fuerzas aplicadas a una marca de moda en Colombia, con datos públicos               |
 | cuanto cuesta la publicidad en facebook | MX 320                 | 20    | Cómo se calcula, tarifas de referencia y cómo estimar el gasto de un competidor               |
 | promociones día de la madre             | MX 110                 | 8     | Ideas de anuncios reales, con el método del post de San Valentín; publicar a finales de marzo |
