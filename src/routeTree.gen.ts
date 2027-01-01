@@ -15,6 +15,7 @@ import { Route as ConfirmarRouteImport } from './routes/confirmar'
 import { Route as CreditosRouteImport } from './routes/creditos'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SignupRouteImport } from './routes/signup'
@@ -60,6 +61,11 @@ const LoginRoute = LoginRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegistroRoute = RegistroRouteImport.update({
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/recuperar': typeof RecuperarRoute
   '/registro': typeof RegistroRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/recuperar': typeof RecuperarRoute
   '/registro': typeof RegistroRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/creditos': typeof CreditosRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/recuperar': typeof RecuperarRoute
   '/registro': typeof RegistroRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signup': typeof SignupRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/login'
     | '/privacy'
+    | '/recuperar'
     | '/registro'
     | '/rss.xml'
     | '/signup'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/login'
     | '/privacy'
+    | '/recuperar'
     | '/registro'
     | '/rss.xml'
     | '/signup'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
     | '/creditos'
     | '/login'
     | '/privacy'
+    | '/recuperar'
     | '/registro'
     | '/rss.xml'
     | '/signup'
@@ -305,6 +317,7 @@ export interface RootRouteChildren {
   CreditosRoute: typeof CreditosRoute
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
+  RecuperarRoute: typeof RecuperarRoute
   RegistroRoute: typeof RegistroRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SignupRoute: typeof SignupRoute
@@ -359,6 +372,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/registro': {
@@ -513,6 +533,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreditosRoute: CreditosRoute,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
+  RecuperarRoute: RecuperarRoute,
   RegistroRoute: RegistroRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SignupRoute: SignupRoute,

@@ -3,6 +3,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useNavigate,
   useRouter,
   useRouterState,
   HeadContent,
@@ -10,6 +11,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { ENLACE } from "@/lib/recuperacion";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -140,6 +142,12 @@ function RootComponent() {
   // Analytics goes first: its settings must reach the Google tag before the tag starts.
   useEffect(() => registrarPagina(lista), [lista]);
   useEffect(() => iniciarAnuncios(), []);
+  // Si el enlace del correo cae en otra página, lleva a la de elegir la contraseña.
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (ENLACE && window.location.pathname !== "/recuperar")
+      void navigate({ to: "/recuperar", replace: true });
+  }, [navigate]);
   useEffect(() => registrarVisita(ruta), [ruta]);
 
   return (

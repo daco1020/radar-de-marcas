@@ -23,6 +23,7 @@ const POR_CODIGO: Record<string, string> = {
   over_email_send_rate_limit:
     "Se enviaron demasiados correos. Espera unos minutos e intenta de nuevo.",
   over_request_rate_limit: "Demasiados intentos seguidos. Espera unos minutos e intenta de nuevo.",
+  same_password: "Esa ya es tu contraseña. Escribe una distinta.",
   signup_disabled: "El registro está cerrado por ahora.",
 };
 

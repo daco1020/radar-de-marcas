@@ -172,6 +172,16 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            {mode === "login" && (
+              <p className="text-right text-sm">
+                <Link
+                  to="/recuperar"
+                  className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  ¿Olvidaste tu contraseña?
+                </Link>
+              </p>
+            )}
             {mode === "registro" && (
               <p className="text-xs text-muted-foreground">
                 Mínimo 8 caracteres. No uses contraseñas comunes como "12345678" o "Password123": se
