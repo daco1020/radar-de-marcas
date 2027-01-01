@@ -118,7 +118,7 @@ export function CtaInforme() {
       <p className="mut mt-3 max-w-[560px] text-[16px] leading-relaxed">
         Escribe una marca y su web. REA Marketing reúne sus anuncios de Meta y TikTok, su Instagram,
         sus descuentos y un estimado de su gasto semanal en un solo informe. 30 informes al mes por
-        USD 19.
+        USD 30.
       </p>
       <Link to="/signup" className="btn btn-acc mt-6">
         Crear mi cuenta

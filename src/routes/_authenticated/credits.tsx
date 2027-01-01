@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_authenticated/credits")({
       { title: "Créditos · REA Marketing" },
       {
         name: "description",
-        content: "30 informes de marketing de tu competencia cada mes por USD 19.",
+        content: "30 informes de marketing de tu competencia cada mes por USD 30.",
       },
     ],
   }),

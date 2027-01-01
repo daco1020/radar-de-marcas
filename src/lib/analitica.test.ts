@@ -75,7 +75,7 @@ describe("page views", () => {
     m.registrarPagina("/credits", "G-ABC123");
     m.medirRegistro("G-ABC123");
     m.medirRegistro("G-ABC123");
-    const compra = { monto: 19, moneda: "USD", informes: 30 };
+    const compra = { monto: 30, moneda: "USD", informes: 30 };
     await m.medirCompra("REA-SECRETA-1", compra, "G-ABC123");
     await m.medirCompra("REA-SECRETA-1", compra, "G-ABC123");
     await m.medirCompra("REA-SECRETA-2", compra, "G-ABC123");
@@ -83,7 +83,7 @@ describe("page views", () => {
     expect(eventos.filter((a) => a[1] === "sign_up")).toHaveLength(1);
     const ventas = eventos.filter((a) => a[1] === "purchase");
     expect(ventas).toHaveLength(2);
-    expect(ventas[0]?.[2]).toMatchObject({ value: 19, currency: "USD" });
+    expect(ventas[0]?.[2]).toMatchObject({ value: 30, currency: "USD" });
     expect(JSON.stringify(eventos)).not.toContain("SECRETA");
   });
   it("does not measure sales for browsers that opted out, even if Ads loaded the tag", async () => {
@@ -94,7 +94,7 @@ describe("page views", () => {
     m.registrarPagina("/credits", "G-ABC123");
     prepararGtag({});
     m.medirRegistro("G-ABC123");
-    await m.medirCompra("X", { monto: 19, moneda: "USD", informes: 30 }, "G-ABC123");
+    await m.medirCompra("X", { monto: 30, moneda: "USD", informes: 30 }, "G-ABC123");
     expect(JSON.stringify(n.win.dataLayer)).not.toMatch(/sign_up|purchase/);
   });
   it("loads nothing for browsers that opted out", async () => {

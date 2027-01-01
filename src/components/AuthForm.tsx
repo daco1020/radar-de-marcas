@@ -122,7 +122,7 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
             </h2>
             <p className="text-sm text-muted-foreground">
               {registro
-                ? "Crear la cuenta no cuesta. Los informes vienen con el plan de USD 19 al mes."
+                ? "Crear la cuenta no cuesta. Los informes vienen con el plan de USD 30 al mes."
                 : "Sigue donde quedaste con tus informes."}
             </p>
           </div>

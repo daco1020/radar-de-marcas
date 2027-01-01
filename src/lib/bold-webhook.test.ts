@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { firmaWebhook } from "./bold";
 
 const rpc = vi.fn();
-const pago = { data: { id: 1, monto: 19, moneda: "USD" } as object | null, error: null as unknown };
+const pago = { data: { id: 1, monto: 30, moneda: "USD" } as object | null, error: null as unknown };
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     rpc,
@@ -11,7 +11,7 @@ vi.mock("@/integrations/supabase/client.server", () => ({
 }));
 
 type Post = (c: { request: Request }) => Promise<Response>;
-async function avisar(total = 19, secreto = "s") {
+async function avisar(total = 30, secreto = "s") {
   const { Route } = await import("@/routes/api/public/bold-webhook");
   const post = (Route.options.server!.handlers as unknown as { POST: Post }).POST;
   const cuerpo = new TextEncoder().encode(
@@ -46,7 +46,7 @@ describe("webhook de Bold", () => {
     expect((await avisar()).status).toBe(500);
   });
   it("no suma con firma inválida ni con otro monto", async () => {
-    expect((await avisar(19, "otro")).status).toBe(401);
+    expect((await avisar(30, "otro")).status).toBe(401);
     await avisar(1);
     expect(rpc).not.toHaveBeenCalled();
   });

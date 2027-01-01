@@ -124,7 +124,7 @@ Debajo, agrega una fila con la fórmula `=MEDIANA()` para cada columna numérica
 
 ## Cuándo te conviene un informe
 
-Lo que más tiempo quita es reunir los datos de cada marca con la misma ventana y el mismo criterio. [REA Marketing](/) lo hace por marca: lee sus anuncios de Meta y TikTok, su Instagram y sus descuentos, compara de uno a tres meses con los mismos meses del año anterior y estima el gasto semanal en anuncios con un rango bajo y alto. Con un informe por competidor y el mismo periodo en todos, solo te queda llenar la tabla y calcular la mediana. El plan cuesta USD 19 al mes e incluye 30 informes. [Crea tu cuenta](/signup) y empieza por tu rival más cercano.
+Lo que más tiempo quita es reunir los datos de cada marca con la misma ventana y el mismo criterio. [REA Marketing](/) lo hace por marca: lee sus anuncios de Meta y TikTok, su Instagram y sus descuentos, compara de uno a tres meses con los mismos meses del año anterior y estima el gasto semanal en anuncios con un rango bajo y alto. Con un informe por competidor y el mismo periodo en todos, solo te queda llenar la tabla y calcular la mediana. El plan cuesta USD 30 al mes e incluye 30 informes. [Crea tu cuenta](/signup) y empieza por tu rival más cercano.
 
 ## Preguntas frecuentes
 

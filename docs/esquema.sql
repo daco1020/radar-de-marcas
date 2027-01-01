@@ -162,6 +162,9 @@ update public.paquetes set informes = 30, precio_usd = 199 where id = 'mensual';
 update public.paquetes set informes = 30, precio_usd = 19 where id = 'mensual';
 update public.paquetes set activo = false where id <> 'mensual';
 
+-- 1 ene 2027: el plan mensual sube a USD 30 (mismos 30 informes).
+update public.paquetes set precio_usd = 30 where id = 'mensual';
+
 -- ---------- sin informe gratis (29 dic 2026) ----------
 -- Cada informe usa 1 crédito desde el primero. 'gratis' sigue permitido en reports.uso solo por los informes viejos.
 create or replace function public.cobrar_informe()

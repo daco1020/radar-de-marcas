@@ -103,7 +103,7 @@ describe("Google Ads measurement", () => {
   it("counts each purchase once with its amount, without the order number", async () => {
     const n = navegador("/credits?bold-order-id=REA-SECRETA-1");
     iniciarAnuncios(C);
-    const compra = { monto: 19, moneda: "USD", informes: 30 };
+    const compra = { monto: 30, moneda: "USD", informes: 30 };
     await contarCompra("REA-SECRETA-1", compra, C);
     await contarCompra("REA-SECRETA-1", compra, C);
     await contarCompra("REA-SECRETA-2", compra, C);
@@ -111,7 +111,7 @@ describe("Google Ads measurement", () => {
     expect(n.conversiones()).toHaveLength(2);
     expect(n.conversiones()[0]?.[2]).toMatchObject({
       send_to: "AW-123456789/Com-p_1",
-      value: 19,
+      value: 30,
       currency: "USD",
       transaction_id: expect.stringMatching(/^[0-9a-f]{20}$/),
     });
@@ -120,7 +120,7 @@ describe("Google Ads measurement", () => {
   it("counts no purchase in browsers that opted out", async () => {
     const n = navegador("/credits", { noContar: true });
     iniciarAnuncios(C);
-    await contarCompra("X", { monto: 19, moneda: "USD", informes: 30 }, C);
+    await contarCompra("X", { monto: 30, moneda: "USD", informes: 30 }, C);
     expect(n.cola()).toEqual([]);
   });
 });

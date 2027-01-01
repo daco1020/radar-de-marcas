@@ -180,7 +180,7 @@ Se complementan. El benchmarking te da los datos, la MPC los pondera y el FODA l
 
 La parte de marketing se puede llenar gratis con la [biblioteca de anuncios de Meta](/blog/meta-ad-library-guide), la de [TikTok](/blog/tiktok-ad-library-guide) y los perfiles públicos. Lo pesado es repetir la lectura para cada rival, con las mismas fechas.
 
-[REA Marketing](/) hace esa lectura por marca: anuncios de Meta y TikTok, Instagram, descuentos y un estimado del gasto semanal en anuncios con rango bajo y alto. Pide un informe por rival con el mismo periodo y pasa los números a tu matriz. El plan cuesta USD 19 al mes e incluye 30 informes. [Crea tu cuenta](/signup) y empieza por el rival que más te preocupa.
+[REA Marketing](/) hace esa lectura por marca: anuncios de Meta y TikTok, Instagram, descuentos y un estimado del gasto semanal en anuncios con rango bajo y alto. Pide un informe por rival con el mismo periodo y pasa los números a tu matriz. El plan cuesta USD 30 al mes e incluye 30 informes. [Crea tu cuenta](/signup) y empieza por el rival que más te preocupa.
 
 ## Preguntas frecuentes
 

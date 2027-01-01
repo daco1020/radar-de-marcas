@@ -234,7 +234,7 @@ function Panel() {
               <p className="text-sm">
                 <b>Necesitas créditos para pedir un informe.</b>{" "}
                 <span className="text-muted-foreground">
-                  Con el plan mensual recibes 30 créditos por USD 19.
+                  Con el plan mensual recibes 30 créditos por USD 30.
                 </span>
               </p>
               <Button asChild size="sm" variant="accent">

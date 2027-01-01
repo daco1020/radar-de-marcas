@@ -107,7 +107,7 @@ const FAQ = [
   },
   {
     q: "¿Cuánto cuesta?",
-    a: "Hay un solo plan: USD 19 al mes por 30 créditos, y cada informe usa 1. Pagas con Bold (tarjeta, PSE o Nequi) y tú renuevas cada mes, sin cobros automáticos. Los créditos vencen al terminar el mes que pagaste y, si un informe falla, el crédito vuelve a tu cuenta.",
+    a: "Hay un solo plan: USD 30 al mes por 30 créditos, y cada informe usa 1. Pagas con Bold (tarjeta, PSE o Nequi) y tú renuevas cada mes, sin cobros automáticos. Los créditos vencen al terminar el mes que pagaste y, si un informe falla, el crédito vuelve a tu cuenta.",
   },
   {
     q: "¿En qué formato llega?",
@@ -368,7 +368,7 @@ function Landing() {
             className="mt-5 flex items-center justify-center gap-2 text-[13.5px]"
           >
             <ShieldCheck className="size-4 shrink-0" style={{ color: "var(--acc)" }} aria-hidden />
-            30 informes al mes por USD 19. Solo usamos datos públicos y nunca pedimos acceso a las
+            30 informes al mes por USD 30. Solo usamos datos públicos y nunca pedimos acceso a las
             cuentas de nadie.
           </p>
           <div className="stage mx-auto max-w-[1040px] text-left">

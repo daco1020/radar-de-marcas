@@ -70,9 +70,11 @@ select r.brand_name, r.status, j.fase, j.intentos, j.actualizado from report_job
 - Cada informe usa **1 crédito** desde el primero (el informe gratis se quitó el 29/12/2026); sin créditos, la base
   de datos rechaza el informe (`SIN_CREDITOS`, trigger `cobrar_informe`) y la app lleva a `/credits`.
   Si un informe pagado termina en error, el crédito vuelve solo (`devolver_credito`).
-- Un solo plan activo desde el 29/12/2026: suscripción mensual, USD 19 por 30 créditos
+- Un solo plan activo desde el 29/12/2026: suscripción mensual, USD 30 por 30 créditos
+  desde el 01/01/2027 (antes USD 19)
   (`paquetes.tipo = 'mensual'`). Los paquetes sueltos quedaron inactivos. El precio también está escrito en la
-  portada (`src/routes/index.tsx`), el panel (`panel.tsx`) y `/credits` (`credits.tsx`). El plan mensual no cobra solo: cada pago suma 30 créditos y extiende
+  portada (`src/routes/index.tsx`), el registro (`AuthForm.tsx`), el panel (`panel.tsx`), `/credits` (`credits.tsx`),
+  el blog (`BlogShell.tsx` y artículos de `src/content/blog/`): buscar "USD 30". El plan mensual no cobra solo: cada pago suma 30 créditos y extiende
   `creditos.mensual_hasta` un mes.
 - Los créditos vencen en `mensual_hasta`, menos los de `creditos.sin_vencer` (`creditos_disponibles()` en la base,
   `saldoVigente()` en la app). Quien renueva después de vencer empieza de 30; quien renueva antes conserva los que le quedan.
@@ -96,7 +98,7 @@ Para activarlo:
 1. En Lovable → Cloud → Secrets: `BOLD_IDENTITY_KEY` (llave de identidad) y `BOLD_SECRET_KEY` (llave secreta).
    Para probar, usa primero las llaves de prueba de Bold (tarjeta de prueba VISA 4111111111111111).
 2. En panel.bold.co → Integraciones → Webhooks: URL `https://radar-de-marcas-rea.lovable.app/api/public/bold-webhook`.
-3. Cambiar precios: `update paquetes set precio_usd = 19 where id = 'mensual';` y los textos indicados arriba.
+3. Cambiar precios: `update paquetes set precio_usd = 30 where id = 'mensual';` y los textos indicados arriba.
 4. Dar acceso sin límite a una cuenta: `update creditos set ilimitado = true where user_id = '<id>';`
 
 ## Correo: suscriptores y campañas
