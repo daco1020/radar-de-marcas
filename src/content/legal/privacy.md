@@ -6,6 +6,7 @@
 - **Tus informes:** las marcas, las webs y los meses que eliges, y los informes terminados, para prestar el servicio.
 - **Tus pagos:** orden, monto, estado e identificador del pago, para sumar tus créditos. Bold recoge los datos de tu tarjeta, PSE o Nequi. Nosotros nunca los recibimos.
 - **Tus visitas:** páginas vistas, sitio de origen, etiquetas de campaña, tipo de dispositivo y un identificador aleatorio que se guarda en tu navegador, para mejorar el sitio. Si has iniciado sesión, las visitas se asocian a tu cuenta.
+- **Tu suscripción por correo:** si te suscribes o marcas la casilla al crear tu cuenta, tu correo, la página donde lo dejaste y la fecha de tu autorización, para enviarte contenido y ofertas de REA Marketing. También vemos si abres los correos y qué enlaces usas. Es opcional, y cada correo trae un enlace para darte de baja.
 
 No vendemos tus datos personales. El servicio es para negocios y no está dirigido a menores de 18 años.
 
@@ -26,6 +27,7 @@ Puedes bloquear estas cookies en tu navegador y el sitio seguirá funcionando. L
 - **Lovable y sus proveedores de nube:** alojamiento, base de datos e inicio de sesión.
 - **Cloudflare:** entrega del sitio.
 - **Bold:** pagos.
+- **Brevo:** envío de los correos a los que te suscribes y sus estadísticas. Recibe tu correo.
 - **Google:** medición de visitas y de anuncios, y fuentes tipográficas. Al cargar las fuentes, Google recibe tu dirección IP.
 - **treg:** datos públicos de publicidad para los informes. Recibe la marca que analizas, no los datos de tu cuenta.
 
@@ -39,11 +41,13 @@ Los informes usan anuncios, publicaciones, catálogos de tiendas y tendencias de
 
 Guardamos tus datos mientras tu cuenta esté abierta. Si nos pides borrarlos, eliminamos tu perfil, tus informes y las visitas asociadas, salvo lo que la ley nos obligue a conservar, como los registros de pago.
 
+Guardamos tu suscripción por correo hasta que nos pidas borrarla. Si te das de baja, conservamos tu dirección solo para no volver a escribirte.
+
 ## Tus derechos
 
 Según la Ley 1581 de 2012 de Colombia, puedes acceder a tus datos sin costo, actualizarlos o corregirlos, preguntar cómo los hemos usado, pedir prueba de tu autorización, revocarla o pedirnos que los borremos cuando ningún deber legal o contractual nos obligue a conservarlos.
 
-Escribe a {{correo}} desde el correo de tu cuenta. Respondemos las consultas en 10 días hábiles y los reclamos en 15. Si necesitamos más tiempo, dentro de los límites legales, te diremos por qué y cuándo tendrás respuesta. Si no quedas conforme, puedes presentar una queja ante la Superintendencia de Industria y Comercio (SIC).
+Escribe a {{correo}} desde el correo de tu cuenta o de tu suscripción. Respondemos las consultas en 10 días hábiles y los reclamos en 15. Si necesitamos más tiempo, dentro de los límites legales, te diremos por qué y cuándo tendrás respuesta. Si no quedas conforme, puedes presentar una queja ante la Superintendencia de Industria y Comercio (SIC).
 
 ## Cambios
 

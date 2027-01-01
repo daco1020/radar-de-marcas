@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { BlogShell, CtaInforme } from "@/components/BlogShell";
+import { FormularioSuscripcion } from "@/components/FormularioSuscripcion";
 import { fechaLarga, post, posts, SITE } from "@/lib/blog";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -116,6 +117,7 @@ function Articulo() {
           <div className="prose mt-10" dangerouslySetInnerHTML={{ __html: p.html }} />
 
           <CtaInforme />
+          <FormularioSuscripcion origen="articulo" className="mt-6" />
 
           {otros.length > 0 && (
             <section className="mt-16">

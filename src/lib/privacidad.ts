@@ -12,7 +12,7 @@ export const RESPONSABLE = {
   direccion: "Carrera 49A # 76-15",
   correo: "mercadeo@ecomaudit.net",
   /** YYYY-MM-DD the current version took effect. Change it whenever the text changes. */
-  vigente: "2026-12-29",
+  vigente: "2026-12-31",
 };
 
 type Responsable = typeof RESPONSABLE;

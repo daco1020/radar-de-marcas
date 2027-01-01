@@ -233,3 +233,60 @@ begin
   end if;
   return p.informes;
 end; $function$;
+
+-- 31 dic 2026: captación de correos y campañas de email (panel /emails, envío con Brevo).
+create table if not exists public.suscriptores (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (email = lower(email) and length(email) <= 254),
+  origen text not null check (origen in ('portada', 'blog', 'articulo', 'registro')),
+  ruta text,
+  estado text not null default 'activo' check (estado in ('activo', 'baja')),
+  -- Prueba de la autorización (Ley 1581): cuándo se dio y sobre qué versión de la política.
+  autorizado timestamptz not null default now(),
+  version_privacidad text not null,
+  baja timestamptz,
+  en_brevo timestamptz
+);
+create index if not exists suscriptores_autorizado on public.suscriptores (autorizado desc);
+create table if not exists public.campanas_email (
+  id uuid primary key default gen_random_uuid(),
+  asunto text not null default '',
+  preheader text not null default '',
+  cuerpo text not null default '',
+  estado text not null default 'borrador' check (estado in ('borrador', 'enviando', 'enviada')),
+  brevo_id bigint,
+  enviada timestamptz,
+  creado timestamptz not null default now(),
+  actualizado timestamptz not null default now()
+);
+alter table public.suscriptores enable row level security;
+alter table public.campanas_email enable row level security;
+revoke all on public.suscriptores, public.campanas_email from anon, authenticated;
+grant select, update, delete on public.suscriptores to authenticated;
+grant select, insert, update, delete on public.campanas_email to authenticated;
+grant all on public.suscriptores, public.campanas_email to service_role;
+drop policy if exists "solo admins" on public.suscriptores;
+create policy "solo admins" on public.suscriptores for all to authenticated
+  using ((select public.es_admin())) with check ((select public.es_admin()));
+drop policy if exists "solo admins" on public.campanas_email;
+create policy "solo admins" on public.campanas_email for all to authenticated
+  using ((select public.es_admin())) with check ((select public.es_admin()));
+-- Única puerta pública. No revela si el correo ya estaba, y no reactiva a quien se dio de baja.
+create or replace function public.suscribir(p_email text, p_origen text, p_ruta text, p_version text)
+ returns void language plpgsql security definer set search_path to ''
+as $function$
+declare e text := lower(trim(p_email));
+begin
+  if e is null or length(e) > 254 or e !~ '^[a-z0-9][a-z0-9._%+-]*@([a-z0-9-]+\.)+[a-z]{2,}$' then
+    raise exception 'CORREO_INVALIDO' using errcode = 'P0001';
+  end if;
+  if coalesce(p_version, '') = '' then raise exception 'SIN_AUTORIZACION' using errcode = 'P0001'; end if;
+  if (select count(*) from public.suscriptores where autorizado > now() - interval '1 hour') >= 200 then
+    raise exception 'DEMASIADOS' using errcode = 'P0001';
+  end if;
+  insert into public.suscriptores (email, origen, ruta, version_privacidad)
+  values (e, p_origen, left(p_ruta, 200), left(p_version, 20))
+  on conflict (email) do nothing;
+end; $function$;
+revoke all on function public.suscribir(text, text, text, text) from public;
+grant execute on function public.suscribir(text, text, text, text) to anon, authenticated, service_role;

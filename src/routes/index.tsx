@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ArrowRight, Check, FileDown, Plus, ShieldCheck, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { FormularioSuscripcion } from "@/components/FormularioSuscripcion";
 import { PRIVACIDAD_VISIBLE } from "@/lib/privacidad";
 
 // Landing pública de REA Marketing. Estilo SaaS clásico (referencia de oficio: Linear, Vercel), elegido por el usuario.
@@ -556,7 +557,7 @@ function Landing() {
           </div>
         </section>
 
-        <section className="wrap mt-24 pb-24 sm:mt-32 sm:pb-32">
+        <section className="wrap mt-24 sm:mt-32">
           <div
             className="relative overflow-hidden rounded-3xl px-6 py-20 text-center sm:px-12"
             style={{
@@ -595,6 +596,10 @@ function Landing() {
             </p>
           </div>
         </section>
+
+        <div className="wrap pt-6 pb-24 sm:pb-32">
+          <FormularioSuscripcion origen="portada" />
+        </div>
       </main>
 
       <footer style={{ borderTop: "1px solid var(--line)" }}>

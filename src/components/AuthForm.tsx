@@ -11,6 +11,7 @@ import { contarCuentaCreada, esCuentaNueva } from "@/lib/anuncios";
 import { mensajeAuth } from "@/lib/auth-errors";
 import { paginaAlEntrar } from "@/lib/cuenta";
 import { PRIVACIDAD_VISIBLE, RESPONSABLE } from "@/lib/privacidad";
+import { suscribir } from "@/lib/suscripcion";
 
 export function AuthForm({ mode }: { mode: "login" | "registro" }) {
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
+  const [novedades, setNovedades] = useState(false);
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -58,6 +60,8 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
       if (esCuentaNueva(data.user)) {
         contarCuentaCreada();
         medirRegistro();
+        // Aparte de la cuenta: si falla, el registro sigue igual.
+        if (novedades) await suscribir(email, "registro");
       }
       if (data.session) navigate({ to: "/credits", search: { motivo: "bienvenida" } });
       else setMsg("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
@@ -194,6 +198,18 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
                 </Link>{" "}
                 y autorizo a REA Marketing a tratar mis datos personales como allí se describe.
               </span>
+            </label>
+          )}
+          {registro && PRIVACIDAD_VISIBLE && (
+            <label className="flex items-start gap-3 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                name="novedades"
+                checked={novedades}
+                onChange={(e) => setNovedades(e.target.checked)}
+                className="mt-0.5 size-4 shrink-0 accent-primary"
+              />
+              <span>Quiero recibir contenido y ofertas por correo (opcional).</span>
             </label>
           )}
           {err && (

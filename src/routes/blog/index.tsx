@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BlogShell } from "@/components/BlogShell";
+import { FormularioSuscripcion } from "@/components/FormularioSuscripcion";
 import { fechaLarga, posts, SITE } from "@/lib/blog";
 
 const TITULO = "Cómo analizar los anuncios de tu competencia · Blog REA Marketing";
@@ -104,6 +105,7 @@ function Indice() {
             ))}
           </ul>
         )}
+        <FormularioSuscripcion origen="blog" className="mt-14" />
       </section>
     </BlogShell>
   );

@@ -98,3 +98,14 @@ Para activarlo:
 2. En panel.bold.co → Integraciones → Webhooks: URL `https://radar-de-marcas-rea.lovable.app/api/public/bold-webhook`.
 3. Cambiar precios: `update paquetes set precio_usd = 19 where id = 'mensual';` y los textos indicados arriba.
 4. Dar acceso sin límite a una cuenta: `update creditos set ilimitado = true where user_id = '<id>';`
+
+## Correo: suscriptores y campañas
+
+- El formulario (`src/components/FormularioSuscripcion.tsx`) está en la portada, el índice del blog y cada artículo; el
+  registro tiene una casilla opcional. Todos llaman al RPC `suscribir`, la única puerta pública a la tabla `suscriptores`.
+- `/emails` (solo `public.admins`) muestra la lista y las campañas (`campanas_email`), que se escriben en Markdown.
+- Los envíos salen por Brevo (plan gratuito) con el secreto `BREVO_API_KEY`. Sin esa llave se captan correos y se escriben
+  campañas, pero no se envía. `src/lib/brevo.ts` es el cliente y `src/lib/emails.functions.ts`, las funciones del servidor.
+- La base manda: antes de cada envío se pasan a Brevo los cambios (`en_brevo` vacío = pendiente) y se traen las bajas.
+- Una campaña en estado `enviando` es un envío que Brevo no confirmó: hay que mirarlo en Brevo antes de repetirlo.
+- Las cuentas creadas antes del 31 dic 2026 no autorizaron correos comerciales: no importarlas a la lista.
