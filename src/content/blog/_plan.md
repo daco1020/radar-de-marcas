@@ -22,17 +22,23 @@ KD = dificultad 0-100. No es un post: los archivos que empiezan por "_" no se pu
 | 2026-12-29 | youtube-ad-library-guide              | biblioteca de anuncios de youtube       | sin datos de Serpstat           | n/a   |
 | 2026-12-30 | benchmarking                          | benchmarking                            | CO 14.800, MX 33.100, ES 18.100 | 22-33 |
 | 2026-12-31 | matriz-de-perfil-competitivo          | matriz de perfil competitivo            | CO 210, MX 390                  | 7-17  |
+| 2027-01-01 | 5-fuerzas-de-porter                   | 5 fuerzas de porter                     | CO 2.400                        | 24    |
 
 ## Siguientes (primero lo de más valor)
 
-| Palabra clave                           | Volumen                | KD    | Enfoque                                                                                       |
-| --------------------------------------- | ---------------------- | ----- | --------------------------------------------------------------------------------------------- |
-| cinco fuerzas de porter                 | CO 480, MX 590, ES 480 | 15-25 | Las cinco fuerzas aplicadas a una marca de moda en Colombia, con datos públicos               |
-| cuanto cuesta la publicidad en facebook | MX 320                 | 20    | Cómo se calcula, tarifas de referencia y cómo estimar el gasto de un competidor               |
-| promociones día de la madre             | MX 110                 | 8     | Ideas de anuncios reales, con el método del post de San Valentín; publicar a finales de marzo |
-| amor y amistad colombia                 | CO 9.900               | 24    | Qué hacen las marcas en septiembre; publicar en julio de 2027                                 |
-| campañas de navidad                     | CO 2.900, ES 2.400     | 16-23 | Desmonte de campañas reales; publicar en octubre de 2027                                      |
-| hot sale colombia                       | CO 720                 | 15    | Fechas y ofertas de las marcas; publicar 6 a 8 semanas antes                                  |
+| Palabra clave                           | Volumen            | KD    | Enfoque                                                                                                       |
+| --------------------------------------- | ------------------ | ----- | ------------------------------------------------------------------------------------------------------------- |
+| cuanto cuesta la publicidad en facebook | MX 320             | 20    | Cómo se calcula, tarifas de referencia y cómo estimar el gasto de un competidor                               |
+| analisis dofa                           | CO 1.600           | 17    | DOFA de marketing de una marca real: amenazas y oportunidades con datos públicos; enlazar con 5 fuerzas y MPC |
+| propuesta de valor                      | CO 2.400           | 24    | Qué prometen las marcas en sus anuncios activos y cómo encontrar un espacio libre                             |
+| estudio de mercado                      | CO 1.600           | 17    | Cómo hacerlo con fuentes públicas: anuncios, búsquedas, precios y reseñas                                     |
+| segmentacion de mercado                 | CO 1.600           | 17    | Tipos y cómo leer a qué segmento le habla un competidor en sus anuncios                                       |
+| estrategias de marketing                | CO 1.000           | 15    | Estrategias vistas en marcas colombianas, con la evidencia; cubre "ejemplos de estrategias"                   |
+| posicionamiento de marca                | CO 390             | 13    | Mapa de posicionamiento con precio y mensaje de varias marcas                                                 |
+| promociones día de la madre             | MX 110             | 8     | Ideas de anuncios reales, con el método del post de San Valentín; publicar a finales de marzo                 |
+| amor y amistad colombia                 | CO 9.900           | 24    | Qué hacen las marcas en septiembre; publicar en julio de 2027                                                 |
+| campañas de navidad                     | CO 2.900, ES 2.400 | 16-23 | Desmonte de campañas reales; publicar en octubre de 2027                                                      |
+| hot sale colombia                       | CO 720             | 15    | Fechas y ofertas de las marcas; publicar 6 a 8 semanas antes                                                  |
 
 ## Ideas y notas
 
@@ -46,3 +52,5 @@ KD = dificultad 0-100. No es un post: los archivos que empiezan por "_" no se pu
 - Método para Google y YouTube: con la región en un país de la UE, el Centro de transparencia muestra la primera fecha, categorías de
   audiencia y (después de 90 días) un rango de veces mostrado.
 - "benchmarking competitivo" (CO 70, KD 4) va dentro del post de benchmarking; no escribir otro.
+- "cinco fuerzas de porter" (CO 480, KD 15), "fuerzas de porter" (CO 1.000, KD 16) y "5 fuerzas de porter ejemplo" (CO 170, KD 6) van dentro del
+  post 5-fuerzas-de-porter; no escribir otro.

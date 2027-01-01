@@ -174,7 +174,7 @@ Si tu hoja usa coma para separar argumentos, cambia el punto y coma por una coma
 | FODA                               | ¿Qué tengo a favor y en contra, adentro y afuera?  | Quieres pensar en tu propia empresa         |
 | [Benchmarking](/blog/benchmarking) | ¿Qué tan lejos estoy de un punto de referencia?    | Quieres una meta numérica para una métrica  |
 
-Se complementan. El benchmarking te da los datos, la MPC los pondera y el FODA los lleva a tu estrategia.
+Se complementan. El benchmarking te da los datos, la MPC los pondera y el FODA los lleva a tu estrategia. Si todavía no sabes qué tan difícil es tu sector, empieza un paso antes, con las [5 fuerzas de Porter](/blog/5-fuerzas-de-porter).
 
 ## De dónde sacar los datos de marketing
 
